@@ -59,7 +59,7 @@ const setupDirectContact=()=>{
   if(document.querySelector("[data-frontier-whatsapp]"))return;
   const link=document.createElement("a");
   link.setAttribute("data-frontier-whatsapp","");
-  link.href="https://wa.me/996998066098";
+  link.href="mailto:rootfrontier.office@gmail.com?subject="+encodeURIComponent("ROOT FRONTIER SYSTEMS — Request")+"&body="+encodeURIComponent("Source: "+location.origin+location.pathname);
   link.target="_blank";link.rel="noopener noreferrer";
   const style=document.createElement("style");
   style.textContent=`
@@ -71,8 +71,8 @@ const setupDirectContact=()=>{
   @media print{[data-frontier-whatsapp]{display:none!important}}`;
   document.head.appendChild(style);
   document.body.appendChild(link);
-  const labels={ru:"Связаться · WhatsApp",en:"Contact · WhatsApp",de:"Kontakt · WhatsApp",zh:"联系 · WhatsApp",ja:"連絡 · WhatsApp",ko:"문의 · WhatsApp",fr:"Contact · WhatsApp",es:"Contacto · WhatsApp",pt:"Contato · WhatsApp",ar:"تواصل · WhatsApp",tr:"İletişim · WhatsApp",hi:"संपर्क · WhatsApp"};
-  const update=()=>{const label=labels[detect()]||labels.en;link.textContent=label;link.setAttribute("aria-label",label+" +996 998 066 098")};
+  const labels={ru:"Связаться · Email",en:"Contact · Email",de:"Kontakt · Email",zh:"联系 · Email",ja:"連絡 · Email",ko:"문의 · Email",fr:"Contact · Email",es:"Contacto · Email",pt:"Contato · Email",ar:"تواصل · Email",tr:"İletişim · Email",hi:"संपर्क · Email"};
+  const update=()=>{const label=labels[detect()]||labels.en;link.textContent=label;link.setAttribute("aria-label",label+" rootfrontier.office@gmail.com")};
   document.addEventListener("frontier:language",update);update();
 };
 const boot=()=>{injectStyles();setupDirectContact();setupViewport();setupReducedMotion();setupTheme();setupLanguage();setupAnchorMotion();setupCommand();setupPointer();document.documentElement.dataset.frontierRuntime="1.1"};
