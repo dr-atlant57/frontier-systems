@@ -199,7 +199,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;font-size:.79rem;col
 <div class="field wide"><label for="problem" data-en="Main task *">Главная задача *</label><textarea name="problem" id="problem" minlength="10" maxlength="900" required placeholder="Что не работает сейчас и какого результата вы хотите добиться?" data-en-placeholder="What is not working and what result would matter?"></textarea></div>
 </div>
 <button class="button form-action" type="submit" data-en="Continue to WhatsApp →">Продолжить в WhatsApp →</button>
-<p class="form-footnote" data-en="Pressing Continue opens WhatsApp with your text: WhatsApp may receive the text when the link opens, while the recipient receives it only after you press Send. This website does not store the form.">Нажатие кнопки откроет WhatsApp с текстом заявки: сервис WhatsApp может получить текст уже при открытии ссылки, а адресат — после вашего нажатия «Отправить». Наш сайт не сохраняет ответы.</p>
+<button class="button form-action" type="button" id="emailLead" data-en="Send request directly →">Отправить заявку напрямую →</button><p id="leadStatus" role="status" aria-live="polite"></p>
+<p class="form-footnote" data-en="Pressing Continue opens WhatsApp with your text: WhatsApp may receive the text when the link opens, while the recipient receives it only after you press Send. The direct request button sends your details through FormSubmit for a response.">Нажатие кнопки откроет WhatsApp с текстом заявки: сервис WhatsApp может получить текст уже при открытии ссылки, а адресат — после вашего нажатия «Отправить». Кнопка прямой отправки передаёт заявку через FormSubmit для обратной связи.</p>
 <div class="handoff" id="handoff" hidden aria-live="polite"><p data-en="WhatsApp should open with your request. Please press Send there. If it did not open, use this link.">WhatsApp должен открыться с вашей заявкой. Нажмите «Отправить» в самом WhatsApp. Если окно не открылось, воспользуйтесь ссылкой:</p><a id="openWhatsApp" href="#" target="_blank" rel="noopener noreferrer" data-en="Open the prepared message ↗">Открыть подготовленное сообщение ↗</a></div>
 </form>
 </div>
@@ -223,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;font-size:.79rem;col
 var buttons={ru:document.getElementById("ru"),en:document.getElementById("en")};
 function setLanguage(lang){
 lang=lang==="en"?"en":"ru";
-document.documentElement.lang=lang;
+document.documentElement.lang=lang;try{localStorage.setItem("frontier-language",lang)}catch(e){};
 document.querySelectorAll("[data-en]").forEach(function(el){
 if(!el.hasAttribute("data-ru-original"))el.setAttribute("data-ru-original",el.innerHTML);
 el.innerHTML=lang==="en"?el.getAttribute("data-en"):el.getAttribute("data-ru-original");
@@ -243,9 +244,11 @@ var storedLanguage="";try{storedLanguage=localStorage.getItem("frontier-language
 var initial=query.get("lang")==="en"||(!query.has("lang")&&((storedLanguage||navigator.language||"ru").toLowerCase().startsWith("en")))?"en":"ru";
 setLanguage(initial);
 var form=document.getElementById("leadForm");
+function cleanLead(){["person","reply","problem"].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});return form.reportValidity()}
+var emailLead=document.getElementById("emailLead");if(emailLead)emailLead.addEventListener("click",async function(){if(!cleanLead())return;var status=document.getElementById("leadStatus"),ru=document.documentElement.lang==="ru";emailLead.disabled=true;status.textContent=ru?"Отправляем заявку…":"Sending request…";try{var payload={_subject:"ROOT FRONTIER SYSTEMS — Enterprise AI inquiry",source_site:"rootfrontier.systems",source_page:location.origin+location.pathname,person:document.getElementById("person").value,reply_contact:document.getElementById("reply").value,company:document.getElementById("company").value,need:document.getElementById("need").value,problem:document.getElementById("problem").value};var response=await fetch("https://formsubmit.co/ajax/rootfrontier.office@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});var result=await response.json();if(!response.ok||!(result.success===true||result.success==="true"))throw Error("Not accepted");status.textContent=ru?"Заявка отправлена.":"Request sent."}catch(e){status.textContent=ru?"Не удалось подтвердить отправку. Используйте WhatsApp или rootfrontier.office@gmail.com.":"Delivery could not be confirmed. Use WhatsApp or rootfrontier.office@gmail.com."}finally{emailLead.disabled=false}});
 form.addEventListener("submit",function(event){
 event.preventDefault();
-if(!form.reportValidity())return;
+if(!cleanLead())return;
 function val(id){return document.getElementById(id).value.trim().replace(/[\u0000-\u001f\u007f]/g," ").slice(0,900)}
 var source=["utm_source","utm_medium","utm_campaign"].map(function(k){
 return query.get(k)?k+"="+query.get(k).replace(/[^a-zA-Z0-9_.\-]/g,"").slice(0,70):""
