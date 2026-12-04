@@ -111,12 +111,12 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 .scanCredit .upgradeMath{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.upgradeMath>div{flex:1 1 235px;border:1px solid #4c7888;background:#07242d;padding:10px 12px}.upgradeMath span{display:block;color:#a6d3dc;font-size:.7rem;letter-spacing:.035em;margin-bottom:5px}.upgradeMath strong{display:block;color:#eaf7ff;font-size:1rem;font-variant-numeric:tabular-nums}.entryDoor .scopeMicro{font-size:.72rem;color:#92b4c2;line-height:1.55;margin:11px 0 0}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ideas on Demand","serviceType":"Business concept development and solution discovery","provider":{"@type":"Organization","name":"ROOT FRONTIER SYSTEMS","url":"https://rootfrontier.systems/"},"url":"https://rootfrontier.systems/ideas/","description":"Original ideas, new products, services, business models, strategies and system architectures across enterprise, human, technology, social and environmental domains.","offers":[{"@type":"Offer","name":"Signal Scan","price":"180","priceCurrency":"USD"},{"@type":"Offer","name":"Idea Signal","price":"190","priceCurrency":"USD"},{"@type":"Offer","name":"Idea Portfolio","price":"590","priceCurrency":"USD"},{"@type":"Offer","name":"Solution Design","price":"1990","priceCurrency":"USD"},{"@type":"Offer","name":"Architecture Blueprint","price":"6990","priceCurrency":"USD"}]}</script>
-</head>
+<style>.rfs-lang-control{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;border:1px solid #69747f;border-radius:6px;color:inherit}.rfs-lang-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.rfs-lang-control:focus-within{outline:2px solid #8fd3ff;outline-offset:2px}.rfs-lang-label{font-size:.72rem;white-space:nowrap;padding:5px;pointer-events:none}</style><script src="/rfs-language.js"></script></head>
 <body>
 <header class="header"><div class="wrap top">
 <a class="brand" href="../" aria-label="ROOT FRONTIER SYSTEMS">ROOT <i>FRONTIER</i> SYSTEMS</a>
 <nav class="topnav" aria-label="Main navigation"><a href="#vectors" data-en="Fields" data-ru="Сферы">Fields</a><a href="#formats" data-en="Results" data-ru="Продукты">Results</a><a href="#offers" data-en="Pricing" data-ru="Цены">Pricing</a><a href="../system-programs/" data-en="System Programs" data-ru="Системные программы">System Programs</a><a href="../frontier-programs/" data-en="Frontier" data-ru="Фронтир">Frontier</a><a class="always" href="#entry" data-en="Start" data-ru="Начать">Start</a></nav>
-<div class="lang" role="group" aria-label="Language"><button type="button" id="en" aria-pressed="true">EN</button><button type="button" id="ru" aria-pressed="false">RU</button></div>
+<div class="lang"><span class="rfs-lang-control"><select id="rfsLanguage" aria-label="Language / Язык"><option value="en">English</option><option value="ru">Русский</option></select></span></div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -496,18 +496,13 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 (function(){
   'use strict';
   var lang='en';
-  try{lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('frontier-language')||localStorage.getItem('rfs-ideas-lang')||((navigator.language||'en').toLowerCase().startsWith('ru')?'ru':'en')}catch(e){lang='en'}
   function setLang(next){
     lang=next==='ru'?'ru':'en';document.documentElement.lang=lang;
     document.querySelectorAll('[data-en][data-ru]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
     document.querySelectorAll('[data-en-placeholder]').forEach(function(el){el.placeholder=el.getAttribute('data-'+lang+'-placeholder')});
-    document.getElementById('en').setAttribute('aria-pressed',String(lang==='en'));
-    document.getElementById('ru').setAttribute('aria-pressed',String(lang==='ru'));
-    try{localStorage.setItem('rfs-ideas-lang',lang);localStorage.setItem('frontier-language',lang)}catch(e){}
+
   }
-  document.getElementById('en').addEventListener('click',function(){setLang('en')});
-  document.getElementById('ru').addEventListener('click',function(){setLang('ru')});
-  setLang(lang);
+  RFSLanguage.mount(document.getElementById('rfsLanguage'),['en','ru'],setLang);
   var form=document.getElementById('ideaForm'),status=document.getElementById('formStatus');
   var product=new URLSearchParams(location.search).get('product');if(product){document.getElementById('goal').value=(lang==='ru'?'Интересует разработка: ':'I am interested in: ')+product.slice(0,180);}
   form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('email').click()});
