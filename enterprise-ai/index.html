@@ -110,13 +110,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;font-size:.79rem;col
 @media(max-width:700px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:54px;padding-bottom:57px}.brand{font-size:.74rem}.nav{gap:10px}.nav .button.mini{display:none}.lang{margin-left:auto}.wrap{width:calc(100% - 28px)}h1{font-size:clamp(2.6rem,11vw,4.6rem)}.demo{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.form-card{padding:20px 15px}.mobile-cta{display:block;position:sticky;bottom:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(8,13,21,.96);border-top:1px solid var(--line);z-index:22}.mobile-cta .button{width:100%;min-height:44px}.section{padding:62px 0}.footerline{display:block}.footerline>*{display:block;margin:8px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 </style>
-</head>
+<style>.rfs-lang-control{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;border:1px solid #69747f;border-radius:6px;color:inherit}.rfs-lang-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.rfs-lang-control:focus-within{outline:2px solid #8fd3ff;outline-offset:2px}.rfs-lang-label{font-size:.72rem;white-space:nowrap;padding:5px;pointer-events:none}</style><script src="/rfs-language.js"></script></head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
 <header><div class="wrap nav">
 <a class="brand" href="../">ROOT <span>FRONTIER</span> SYSTEMS</a>
 <nav class="navlinks" aria-label="Навигация"><a href="#solutions" data-en="Services">Услуги</a><a href="#approach" data-en="Approach">Подход</a><a href="../audit/" data-en="AI audit">AI-аудит</a></nav>
-<div class="lang" role="group" aria-label="Язык / Language"><button type="button" id="ru" aria-pressed="true">RU</button><button type="button" id="en" aria-pressed="false">EN</button></div>
+<div class="lang"><span class="rfs-lang-control"><select id="rfsLanguage" aria-label="Language / Язык"><option value="en">English</option><option value="ru">Русский</option></select></span></div>
 <a class="button mini" href="#contact" data-en="Discuss a project">Обсудить проект</a>
 </div></header>
 <main id="main">
@@ -221,10 +221,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;font-size:.79rem;col
 <script>
 (function(){
 "use strict";
-var buttons={ru:document.getElementById("ru"),en:document.getElementById("en")};
+
 function setLanguage(lang){
 lang=lang==="en"?"en":"ru";
-document.documentElement.lang=lang;try{localStorage.setItem("frontier-language",lang)}catch(e){};
+document.documentElement.lang=lang;
 document.querySelectorAll("[data-en]").forEach(function(el){
 if(!el.hasAttribute("data-ru-original"))el.setAttribute("data-ru-original",el.innerHTML);
 el.innerHTML=lang==="en"?el.getAttribute("data-en"):el.getAttribute("data-ru-original");
@@ -233,16 +233,11 @@ document.querySelectorAll("[data-en-placeholder]").forEach(function(el){
 if(!el.hasAttribute("data-ru-placeholder"))el.setAttribute("data-ru-placeholder",el.getAttribute("placeholder"));
 el.setAttribute("placeholder",lang==="en"?el.getAttribute("data-en-placeholder"):el.getAttribute("data-ru-placeholder"));
 });
-buttons.ru.setAttribute("aria-pressed",String(lang==="ru"));
-buttons.en.setAttribute("aria-pressed",String(lang==="en"));
+
 document.title=lang==="en"?"Enterprise AI Architecture — ROOT FRONTIER SYSTEMS":"Разработка корпоративной AI-архитектуры — ROOT FRONTIER SYSTEMS";
 }
-buttons.ru.addEventListener("click",function(){setLanguage("ru")});
-buttons.en.addEventListener("click",function(){setLanguage("en")});
 var query=new URLSearchParams(location.search);
-var storedLanguage="";try{storedLanguage=localStorage.getItem("frontier-language")||""}catch(e){};
-var initial=query.get("lang")==="en"||(!query.has("lang")&&((storedLanguage||navigator.language||"ru").toLowerCase().startsWith("en")))?"en":"ru";
-setLanguage(initial);
+RFSLanguage.mount(document.getElementById('rfsLanguage'),['en','ru'],setLanguage);
 var form=document.getElementById("leadForm");
 function cleanLead(){["person","reply","problem"].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});return form.reportValidity()}
 var emailLead=document.getElementById("emailLead");if(emailLead)emailLead.addEventListener("click",async function(){if(!cleanLead())return;var status=document.getElementById("leadStatus"),ru=document.documentElement.lang==="ru";emailLead.disabled=true;status.textContent=ru?"Отправляем заявку…":"Sending request…";try{var payload={_subject:"ROOT FRONTIER SYSTEMS — Enterprise AI inquiry",source_site:"rootfrontier.systems",source_page:location.origin+location.pathname,person:document.getElementById("person").value,reply_contact:document.getElementById("reply").value,company:document.getElementById("company").value,need:document.getElementById("need").value,problem:document.getElementById("problem").value};var response=await fetch("https://formsubmit.co/ajax/rootfrontier.office@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});var result=await response.json();if(!response.ok||!(result.success===true||result.success==="true"))throw Error("Not accepted");status.textContent=ru?"Заявка отправлена.":"Request sent."}catch(e){status.textContent=ru?"Не удалось подтвердить отправку. Используйте WhatsApp или rootfrontier.office@gmail.com.":"Delivery could not be confirmed. Use WhatsApp or rootfrontier.office@gmail.com."}finally{emailLead.disabled=false}});
