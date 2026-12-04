@@ -462,11 +462,11 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 <ul><li data-en="What value is hidden or missing today?" data-ru="Какая ценность сейчас не раскрыта?">What value is hidden or missing today?</li><li data-en="What useful result would change the situation?" data-ru="Какой полезный результат изменит ситуацию?">What useful result would change the situation?</li><li data-en="Which ideas, capabilities or constraints should we consider?" data-ru="Какие идеи, ресурсы или ограничения важно учесть?">Which ideas, capabilities or constraints should we consider?</li></ul>
 <p data-en="We use your initial description to discuss scope, not to promise a complete solution for free. Please do not send trade secrets or sensitive personal information in an initial message." data-ru="Первичное описание нужно для согласования задания, а не для бесплатной передачи полного решения. Не отправляйте на первом этапе коммерческие тайны и чувствительные персональные данные.">We use your initial description to discuss scope, not to promise a complete solution for free. Please do not send trade secrets or sensitive personal information in an initial message.</p>
 </div>
-<form class="form" id="ideaForm" novalidate><h3 data-en="Describe your goal, idea or challenge" data-ru="Расскажите о цели, идее или задаче">Describe your goal, idea or challenge</h3><p data-en="Choose WhatsApp or email to open your prepared message. It will not be submitted to a website server." data-ru="Выберите WhatsApp или почту, чтобы открыть подготовленное сообщение. Данные не отправляются на сервер сайта.">Choose WhatsApp or email to open your prepared message. It will not be submitted to a website server.</p>
+<form class="form" id="ideaForm" novalidate><h3 data-en="Describe your goal, idea or challenge" data-ru="Расскажите о цели, идее или задаче">Describe your goal, idea or challenge</h3><p data-en="To send the brief from this page, enter an email address or WhatsApp number for our reply. If you open WhatsApp, review the prepared message and send it there." data-ru="Для отправки заявки с сайта укажите email или номер WhatsApp для ответа. Если откроете WhatsApp, проверьте подготовленный текст и отправьте его в чате.">To send the brief from this page, enter an email address or WhatsApp number for our reply. If you open WhatsApp, review the prepared message and send it there.</p>
 <div class="fields">
 <div class="f"><label for="person" data-en="Your name *" data-ru="Ваше имя *">Your name *</label><input id="person" name="person" maxlength="90" autocomplete="name" required></div>
 <div class="f"><label for="company" data-en="Company / project (optional)" data-ru="Компания / проект (необязательно)">Company / project (optional)</label><input id="company" maxlength="120" autocomplete="organization"></div>
-<div class="f"><label for="contact" data-en="Reply email or messenger (optional)" data-ru="Почта или мессенджер для ответа (необязательно)">Reply email or messenger (optional)</label><input id="contact" maxlength="130" autocomplete="email"></div>
+<div class="f"><label for="contact" data-en="Reply email or WhatsApp number" data-ru="Email или номер WhatsApp для ответа">Reply email or WhatsApp number</label><input id="contact" name="contact" maxlength="130" autocapitalize="none" aria-describedby="contactHelp" required><small id="contactHelp" data-en="Required to send from this page. Use an email address or a WhatsApp number starting with +." data-ru="Обязательно при отправке с сайта. Укажите email или номер WhatsApp начиная с +.">Required to send from this page. Use an email address or a WhatsApp number starting with +.</small></div>
 <div class="f"><label for="sector" data-en="Field (optional)" data-ru="Сфера (необязательно)">Field (optional)</label>
 <select id="sector"><option value="" data-en="Any field / help me choose" data-ru="Любая сфера / помогите выбрать">Any field / help me choose</option><option value="Business &amp; Growth" data-en="Business &amp; Growth" data-ru="Бизнес и рост">Business &amp; Growth</option><option value="Products &amp; Services" data-en="Products &amp; Services" data-ru="Продукты и услуги">Products &amp; Services</option><option value="Technology &amp; AI" data-en="Technology &amp; AI" data-ru="Технологии и AI">Technology &amp; AI</option><option value="Organizations &amp; Operations" data-en="Organizations &amp; Operations" data-ru="Организации и процессы">Organizations &amp; Operations</option><option value="Finance &amp; Investment" data-en="Finance &amp; Investment" data-ru="Финансы и инвестиции">Finance &amp; Investment</option><option value="Industry &amp; Infrastructure" data-en="Industry &amp; Infrastructure" data-ru="Производство и инфраструктура">Industry &amp; Infrastructure</option><option value="Human Potential &amp; Wellbeing" data-en="Human Potential &amp; Wellbeing" data-ru="Человек и его потенциал">Human Potential &amp; Wellbeing</option><option value="Education &amp; Knowledge" data-en="Education &amp; Knowledge" data-ru="Образование и знания">Education &amp; Knowledge</option><option value="Society &amp; Social Impact" data-en="Society &amp; Social Impact" data-ru="Общество и социальные системы">Society &amp; Social Impact</option><option value="Energy &amp; Environment" data-en="Energy &amp; Environment" data-ru="Экология, энергия и ресурсы">Energy &amp; Environment</option><option value="Markets &amp; Ecosystems" data-en="Markets &amp; Ecosystems" data-ru="Новые рынки и экосистемы">Markets &amp; Ecosystems</option><option value="Research &amp; Invention" data-en="Research &amp; Invention" data-ru="Исследования и изобретения">Research &amp; Invention</option></select></div>
 <div class="f"><label for="requestType" data-en="Desired result (optional)" data-ru="Желаемый результат (необязательно)">Desired result (optional)</label>
@@ -476,10 +476,10 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 <div class="f wide"><label for="barrier" data-en="Existing context or constraints (optional)" data-ru="Контекст и ограничения (если есть)">Existing context or constraints (optional)</label><textarea id="barrier" maxlength="900" data-en-placeholder="Current situation, existing resources, obstacles, constraints..." data-ru-placeholder="Текущая ситуация, ресурсы, препятствия и ограничения..."></textarea></div>
 <div class="f wide"><label for="stake" data-en="Potential value / expected benefit (optional)" data-ru="Потенциальная ценность / ожидаемая польза (необязательно)">Potential value / expected benefit (optional)</label><textarea id="stake" maxlength="550" data-en-placeholder="Revenue, savings, time, wellbeing, access, impact or strategic potential" data-ru-placeholder="Доход, экономия, время, благополучие, доступность, социальный эффект или стратегический потенциал"></textarea></div>
 </div>
-<div class="checkline"><input id="consent" type="checkbox" required><label for="consent" data-en="I understand that this opens my chosen messaging app and that the initial information will be sent through that provider, subject to its privacy terms. I will not include confidential details at this stage. *" data-ru="Я понимаю, что откроется выбранный мессенджер или почта, а информация будет передана через этот сервис по его правилам конфиденциальности. Не буду включать конфиденциальные сведения на первом этапе. *">I understand that this opens my chosen messaging app and that the initial information will be sent through that provider, subject to its privacy terms. I will not include confidential details at this stage. *</label></div>
+<div class="checkline"><input id="consent" type="checkbox" required><label for="consent" data-en="I agree to send my brief to RFS through FormSubmit or WhatsApp, depending on the option I choose. I will not include confidential details. *" data-ru="Я согласен передать заявку RFS через FormSubmit или WhatsApp в зависимости от выбранного способа. Я не указываю конфиденциальные сведения. *">I agree to send my brief to RFS through FormSubmit or WhatsApp, depending on the option I choose. I will not include confidential details. *</label></div>
 <div class="send"><button type="button" id="wa" class="btn" data-en="Open WhatsApp →" data-ru="Открыть WhatsApp →">Open WhatsApp →</button><button type="button" id="email" class="btn outline" data-en="Send request →" data-ru="Отправить заявку →">Send request →</button><button type="button" id="copy" class="btn outline" data-en="Copy brief" data-ru="Скопировать заявку">Copy brief</button></div>
 <div class="statusmsg" id="formStatus" role="status" aria-live="polite"></div>
-<p class="fallback" data-en="If neither app opens, copy your brief and send it to rootfrontier.office@gmail.com or WhatsApp +996 600 808 600. Package selection is a request, not a purchase or payment confirmation." data-ru="Если приложения не открылись, скопируйте заявку и отправьте на rootfrontier.office@gmail.com или WhatsApp +996 600 808 600. Выбор пакета не означает оплату или подтверждённый заказ.">If neither app opens, copy your brief and send it to rootfrontier.office@gmail.com or WhatsApp +996 600 808 600. Package selection is a request, not a purchase or payment confirmation.</p>
+<p class="fallback" data-en="If you cannot send the brief here, copy it and send it to rootfrontier.office@gmail.com or WhatsApp +996 998 066 098. Selecting a package does not place an order or confirm payment." data-ru="Если не получается отправить заявку с сайта, скопируйте её и отправьте на rootfrontier.office@gmail.com или в WhatsApp +996 998 066 098. Выбор пакета не означает подтверждение заказа или оплаты.">If you cannot send the brief here, copy it and send it to rootfrontier.office@gmail.com or WhatsApp +996 998 066 098. Selecting a package does not place an order or confirm payment.</p>
 </form>
 </div></section>
 <section class="section faq" id="faq"><div class="wrap"><div class="eyebrow">FAQ</div><h2 data-en="Before we begin" data-ru="Перед началом работы">Before we begin</h2>
@@ -491,7 +491,7 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 <details><summary data-en="Can we start without a finished specification?" data-ru="Можно обратиться без готового технического задания?">Can we start without a finished specification?</summary><p data-en="Yes. Start with an ambition, an idea, available resources or a challenge. Clarifying the opportunity and defining the intended value are part of our process." data-ru="Да. Начните с цели, идеи, доступных ресурсов или проблемы. Уточнение самой возможности и её предполагаемой ценности входит в процесс нашей работы.">Yes. Start with an ambition, an idea, available resources or a challenge. Clarifying the opportunity and defining the intended value are part of our process.</p></details>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footrow"><span>© 2026 ROOT FRONTIER SYSTEMS / IDEAS ON DEMAND</span><div><a href="../" data-en="Home" data-ru="Главная">Home</a><a href="../audit/" data-en="AI Architecture Audit" data-ru="AI-аудит">AI Architecture Audit</a><a href="../system-programs/" data-en="System Programs" data-ru="Системные программы">System Programs</a><a href="../frontier-programs/" data-en="Frontier Programs" data-ru="Фронтирные программы">Frontier Programs</a><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a><a href="https://wa.me/996600808600" target="_blank" rel="noopener noreferrer">WhatsApp: +996 600 808 600</a></div></div><p class="confidential" data-en="This site does not store or transmit form entries to a website backend. Messages are handled by your chosen third-party messaging or mail provider if you choose to send them. All services are subject to a separately agreed scope and contract." data-ru="Сайт не сохраняет и не отправляет поля формы на собственный сервер. Сообщения передаются через выбранное почтовое приложение или мессенджер только после вашего подтверждения отправки. Услуги оказываются на основании отдельно согласованного задания и договора.">This site does not store or transmit form entries to a website backend. Messages are handled by your chosen third-party messaging or mail provider if you choose to send them. All services are subject to a separately agreed scope and contract.</p></div></footer>
+<footer class="footer"><div class="wrap"><div class="footrow"><span>© 2026 ROOT FRONTIER SYSTEMS / IDEAS ON DEMAND</span><div><a href="../" data-en="Home" data-ru="Главная">Home</a><a href="../audit/" data-en="AI Architecture Audit" data-ru="AI-аудит">AI Architecture Audit</a><a href="../system-programs/" data-en="System Programs" data-ru="Системные программы">System Programs</a><a href="../frontier-programs/" data-en="Frontier Programs" data-ru="Фронтирные программы">Frontier Programs</a><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a><a href="https://wa.me/996998066098" target="_blank" rel="noopener noreferrer">WhatsApp: +996 998 066 098</a></div></div><p class="confidential" data-en="Requests sent from this page go to the RFS office via FormSubmit. WhatsApp opens a prepared message for you to send. Services are subject to a separately agreed scope and contract." data-ru="Заявки с этой страницы поступают в офис RFS через FormSubmit. В WhatsApp открывается сообщение, которое вы отправляете сами. Объём и условия услуг согласовываются отдельно.">Requests sent from this page go to the RFS office via FormSubmit. WhatsApp opens a prepared message for you to send. Services are subject to a separately agreed scope and contract.</p></div></footer>
 <script>
 (function(){
   'use strict';
@@ -520,27 +520,56 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
     +'\n\nContext, resources and constraints:\n'+val('barrier')+'\n\nValue at stake:\n'+val('stake')
     +'\n\nPlease confirm scope, price, terms and next steps.';
   }
-  function valid(){form.noValidate=false;var ok=form.reportValidity();form.noValidate=true;if(!ok){status.textContent=lang==='ru'?'Заполните обязательные поля и подтвердите согласие.':'Complete the required fields and consent checkbox.'}return ok}
-  document.getElementById('wa').addEventListener('click',function(){if(!valid())return;status.textContent=lang==='ru'?'Открываем WhatsApp. Отправьте подготовленное сообщение в чате.':'Opening WhatsApp. Please send the prepared message in chat.';window.open('https://wa.me/996600808600?text='+encodeURIComponent(brief()),'_blank','noopener,noreferrer')});
+  var reply=document.getElementById('contact');
+  function contactMessage(value){
+    value=value.trim();
+    if(!value)return lang==='ru'?'Укажите email или номер WhatsApp для ответа.':'Enter an email address or WhatsApp number for our reply.';
+    var email=/^[^\s@<>(),;:"\[\]\\]+@[^\s@<>(),;:"\[\]\\.]+(?:\.[^\s@<>(),;:"\[\]\\.]+)+$/u.test(value)&&!value.includes('..')&&!value.startsWith('.')&&!value.includes('.@');
+    var phone=/^\+[1-9]\d{6,14}$/.test(value.replace(/[\s().-]/g,''));
+    return email||phone?'':lang==='ru'?'Проверьте email или введите номер WhatsApp в международном формате, начиная с +.':'Check the email address or enter a WhatsApp number in international format, starting with +.';
+  }
+  function clearReplyError(){reply.setCustomValidity('');reply.removeAttribute('aria-invalid')}
+  reply.addEventListener('input',clearReplyError);
+  function valid(requireReply){
+    clearReplyError();
+    var message=requireReply?contactMessage(reply.value):'';
+    if(message){reply.setCustomValidity(message);reply.setAttribute('aria-invalid','true')}
+    // Reply details are required for a request sent from the site, not for opening WhatsApp or copying the brief.
+    var required=reply.required;
+    try{
+      reply.required=requireReply===true;
+      if(!form.reportValidity()){
+        status.textContent=message||(lang==='ru'?'Заполните обязательные поля и подтвердите согласие.':'Complete the required fields and consent checkbox.');
+        return false;
+      }
+      return true;
+    }finally{reply.required=required}
+  }
+  document.getElementById('wa').addEventListener('click',function(){if(!valid())return;status.textContent=lang==='ru'?'Открываем WhatsApp. Отправьте подготовленное сообщение в чате.':'Opening WhatsApp. Please send the prepared message in chat.';window.open('https://wa.me/996998066098?text='+encodeURIComponent(brief()),'_blank','noopener,noreferrer')});
   document.getElementById('email').addEventListener('click',async function(){
-    if(!valid())return;
     var button=this;
+    if(button.disabled||!valid(true))return;
     button.disabled=true;
     status.textContent=lang==='ru'?'Отправляем заявку…':'Sending request…';
+    var controller=new AbortController();
+    var timer=setTimeout(function(){controller.abort()},15000);
     try{
       var response=await fetch('https://formsubmit.co/ajax/rootfrontier.office@gmail.com',{
         method:'POST',
+        signal:controller.signal,
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({_subject:'ROOT FRONTIER SYSTEMS — website request',source_site:'rootfrontier.systems',source_page:location.origin+location.pathname,message:brief(),submitted_at:new Date().toISOString()})
       });
       var result=await response.json();
       var accepted=response.ok&&(result.success===true||result.success==='true');
       if(!accepted)throw new Error('FormSubmit did not accept the request');
-      status.textContent=lang==='ru'?'Заявка отправлена.':'Request sent.';
+      status.textContent=lang==='ru'?'Сервис отправки принял заявку.':'The submission service accepted your request.';
     }catch(error){
       status.textContent=lang==='ru'?'Не удалось подтвердить отправку. Напишите на rootfrontier.office@gmail.com.':'Delivery could not be confirmed. Email rootfrontier.office@gmail.com.';
-      console.error('RFS request submission failed:',error);
-    }finally{button.disabled=false}
+    }finally{
+      clearTimeout(timer);
+      button.disabled=false;
+    }
   });
   document.getElementById('copy').addEventListener('click',function(){if(!valid())return;if(!navigator.clipboard||!navigator.clipboard.writeText){status.textContent=lang==='ru'?'Используйте WhatsApp, почту или скопируйте данные вручную.':'Please use WhatsApp or email, or copy the text manually.';return}navigator.clipboard.writeText(brief()).then(function(){status.textContent=lang==='ru'?'Заявка скопирована.':'Brief copied.'}).catch(function(){status.textContent=lang==='ru'?'Не удалось скопировать — откройте WhatsApp.':'Could not copy — try WhatsApp.'})});
 
