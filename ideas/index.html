@@ -462,7 +462,7 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 <ul><li data-en="What value is hidden or missing today?" data-ru="Какая ценность сейчас не раскрыта?">What value is hidden or missing today?</li><li data-en="What useful result would change the situation?" data-ru="Какой полезный результат изменит ситуацию?">What useful result would change the situation?</li><li data-en="Which ideas, capabilities or constraints should we consider?" data-ru="Какие идеи, ресурсы или ограничения важно учесть?">Which ideas, capabilities or constraints should we consider?</li></ul>
 <p data-en="We use your initial description to discuss scope, not to promise a complete solution for free. Please do not send trade secrets or sensitive personal information in an initial message." data-ru="Первичное описание нужно для согласования задания, а не для бесплатной передачи полного решения. Не отправляйте на первом этапе коммерческие тайны и чувствительные персональные данные.">We use your initial description to discuss scope, not to promise a complete solution for free. Please do not send trade secrets or sensitive personal information in an initial message.</p>
 </div>
-<form class="form" id="ideaForm" novalidate><h3 data-en="Describe your goal, idea or challenge" data-ru="Расскажите о цели, идее или задаче">Describe your goal, idea or challenge</h3><p data-en="Send your request directly or continue in WhatsApp." data-ru="Отправьте заявку напрямую или продолжите в WhatsApp.">Send your request directly or continue in WhatsApp.</p>
+<form class="form" id="ideaForm" method="post" novalidate><h3 data-en="Describe your goal, idea or challenge" data-ru="Расскажите о цели, идее или задаче">Describe your goal, idea or challenge</h3><p data-en="Send your request directly or continue in WhatsApp." data-ru="Отправьте заявку напрямую или продолжите в WhatsApp.">Send your request directly or continue in WhatsApp.</p>
 <div class="fields">
 <div class="f"><label for="person" data-en="Your name *" data-ru="Ваше имя *">Your name *</label><input id="person" name="person" maxlength="90" autocomplete="name" required></div>
 <div class="f"><label for="company" data-en="Company / project (optional)" data-ru="Компания / проект (необязательно)">Company / project (optional)</label><input id="company" maxlength="120" autocomplete="organization"></div>
@@ -477,7 +477,7 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 <div class="f wide"><label for="stake" data-en="Potential value / expected benefit (optional)" data-ru="Потенциальная ценность / ожидаемая польза (необязательно)">Potential value / expected benefit (optional)</label><textarea id="stake" maxlength="550" data-en-placeholder="Revenue, savings, time, wellbeing, access, impact or strategic potential" data-ru-placeholder="Доход, экономия, время, благополучие, доступность, социальный эффект или стратегический потенциал"></textarea></div>
 </div>
 <div class="checkline"><input id="consent" type="checkbox" required><label for="consent" data-en="I agree to send my contact details and request for a response. Please do not include confidential information. *" data-ru="Согласен на передачу контактных данных и заявки для обратной связи. Не включайте конфиденциальную информацию. *">I agree to send my contact details and request for a response. Please do not include confidential information. *</label></div>
-<div class="send"><button type="button" id="wa" class="btn" data-en="Open WhatsApp →" data-ru="Открыть WhatsApp →">Open WhatsApp →</button><button type="button" id="email" class="btn outline" data-en="Send request →" data-ru="Отправить заявку →">Send request →</button><button type="button" id="copy" class="btn outline" data-en="Copy brief" data-ru="Скопировать заявку">Copy brief</button></div>
+<div class="send"><button type="button" id="wa" disabled class="btn" data-en="Open WhatsApp →" data-ru="Открыть WhatsApp →">Open WhatsApp →</button><button type="button" id="email" disabled class="btn outline" data-en="Send request →" data-ru="Отправить заявку →">Send request →</button><button type="button" id="copy" disabled class="btn outline" data-en="Copy brief" data-ru="Скопировать заявку">Copy brief</button></div>
 <div class="statusmsg" id="formStatus" role="status" aria-live="polite"></div>
 <p class="fallback" data-en="If neither app opens, copy your brief and send it to rootfrontier.office@gmail.com or WhatsApp +996 998 066 098. Package selection is a request, not a purchase or payment confirmation." data-ru="Если приложения не открылись, скопируйте заявку и отправьте на rootfrontier.office@gmail.com или WhatsApp +996 998 066 098. Выбор пакета не означает оплату или подтверждённый заказ.">If neither app opens, copy your brief and send it to rootfrontier.office@gmail.com or WhatsApp +996 998 066 098. Package selection is a request, not a purchase or payment confirmation.</p>
 </form>
@@ -492,7 +492,7 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
 </div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footrow"><span>© 2026 ROOT FRONTIER SYSTEMS / IDEAS ON DEMAND</span><div><a href="../" data-en="Home" data-ru="Главная">Home</a><a href="../audit/" data-en="AI Architecture Audit" data-ru="AI-аудит">AI Architecture Audit</a><a href="../system-programs/" data-en="System Programs" data-ru="Системные программы">System Programs</a><a href="../frontier-programs/" data-en="Frontier Programs" data-ru="Фронтирные программы">Frontier Programs</a><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a><a href="https://wa.me/996998066098" target="_blank" rel="noopener noreferrer">WhatsApp: +996 998 066 098</a></div></div><p class="confidential" data-en="Direct requests are delivered through FormSubmit; WhatsApp messages are sent through WhatsApp. Contact details are used to respond to your inquiry." data-ru="Прямые заявки передаются через FormSubmit, сообщения WhatsApp — через WhatsApp. Контактные данные используются для ответа на обращение.">Direct requests are delivered through FormSubmit; WhatsApp messages are sent through WhatsApp. Contact details are used to respond to your inquiry.</p></div></footer>
-<script>
+<script src="/rfs-inquiry.js"></script><script>
 (function(){
   'use strict';
   var lang='en';
@@ -517,29 +517,11 @@ main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-sp
     +'\n\nContext, resources and constraints:\n'+val('barrier')+'\n\nValue at stake:\n'+val('stake')
     +'\n\nPlease confirm scope, price, terms and next steps.';
   }
-  function valid(){['person','contact','goal'].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});form.noValidate=false;var ok=form.reportValidity();form.noValidate=true;if(!ok){status.textContent=lang==='ru'?'Заполните обязательные поля и подтвердите согласие.':'Complete the required fields and consent checkbox.'}return ok}
-  document.getElementById('wa').addEventListener('click',function(){if(!valid())return;status.textContent=lang==='ru'?'Открываем WhatsApp. Отправьте подготовленное сообщение в чате.':'Opening WhatsApp. Please send the prepared message in chat.';window.open('https://wa.me/996998066098?text='+encodeURIComponent(brief()),'_blank','noopener,noreferrer')});
-  document.getElementById('email').addEventListener('click',async function(){
-    if(!valid())return;
-    var button=this;
-    button.disabled=true;
-    status.textContent=lang==='ru'?'Отправляем заявку…':'Sending request…';
-    try{
-      var response=await fetch('https://formsubmit.co/ajax/rootfrontier.office@gmail.com',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({_subject:'ROOT FRONTIER SYSTEMS — website request',source_site:'rootfrontier.systems',source_page:location.origin+location.pathname,reply_contact:document.getElementById('contact').value.trim(),message:brief(),submitted_at:new Date().toISOString()})
-      });
-      var result=await response.json();
-      var accepted=response.ok&&(result.success===true||result.success==='true');
-      if(!accepted)throw new Error('FormSubmit did not accept the request');
-      status.textContent=lang==='ru'?'Заявка отправлена.':'Request sent.';
-    }catch(error){
-      status.textContent=lang==='ru'?'Не удалось подтвердить отправку. Напишите на rootfrontier.office@gmail.com.':'Delivery could not be confirmed. Email rootfrontier.office@gmail.com.';
-      console.error('RFS request submission failed:',error);
-    }finally{button.disabled=false}
-  });
-  document.getElementById('copy').addEventListener('click',function(){if(!valid())return;if(!navigator.clipboard||!navigator.clipboard.writeText){status.textContent=lang==='ru'?'Используйте WhatsApp, почту или скопируйте данные вручную.':'Please use WhatsApp or email, or copy the text manually.';return}navigator.clipboard.writeText(brief()).then(function(){status.textContent=lang==='ru'?'Заявка скопирована.':'Brief copied.'}).catch(function(){status.textContent=lang==='ru'?'Не удалось скопировать — откройте WhatsApp.':'Could not copy — try WhatsApp.'})});
+  const language=()=>lang;const validateReply=RFSInquiry.bindContact(document.getElementById('contact'),language,true);const actions=['wa','email','copy'].map(id=>document.getElementById(id));const sender=RFSInquiry.createSender(actions,(state,id)=>status.textContent=RFSInquiry.message(language(),state,id));function valid(){['person','contact','goal'].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});validateReply();form.noValidate=false;var ok=form.reportValidity();form.noValidate=true;if(!ok){status.textContent=lang==='ru'?'Заполните обязательные поля, укажите корректный контакт и подтвердите согласие.':'Complete the required fields, provide a valid reply contact and confirm consent.'}return ok}
+document.getElementById('wa').addEventListener('click',function(){if(sender.busy||!valid())return;status.textContent=lang==='ru'?'Открываем WhatsApp. Отправьте подготовленное сообщение в чате.':'Opening WhatsApp. Please send the prepared message in chat.';window.open('https://wa.me/996998066098?text='+encodeURIComponent(brief()),'_blank','noopener,noreferrer')});
+document.getElementById('email').addEventListener('click',function(){if(sender.busy||!valid())return;sender.send({_subject:'ROOT FRONTIER SYSTEMS — website request',source_site:'rootfrontier.systems',source_page:location.origin+location.pathname,language:language(),reply_contact:document.getElementById('contact').value.trim(),message:brief()})});
+actions.forEach(button=>button.disabled=false);
+document.getElementById('copy').addEventListener('click',function(){if(!valid())return;if(!navigator.clipboard||!navigator.clipboard.writeText){status.textContent=lang==='ru'?'Используйте WhatsApp, почту или скопируйте данные вручную.':'Please use WhatsApp or email, or copy the text manually.';return}navigator.clipboard.writeText(brief()).then(function(){status.textContent=lang==='ru'?'Заявка скопирована.':'Brief copied.'}).catch(function(){status.textContent=lang==='ru'?'Не удалось скопировать — откройте WhatsApp.':'Could not copy — try WhatsApp.'})});
 
   // Carousel navigation: mouse, touch, keyboard, buttons and hero-sector shortcuts.
   var carouselIds=['vectors','formats','example'], carStates={};
