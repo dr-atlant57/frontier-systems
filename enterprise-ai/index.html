@@ -233,15 +233,16 @@ function val(id){return document.getElementById(id).value.trim().replace(/[\u000
 var source=["utm_source","utm_medium","utm_campaign"].map(function(k){
 return query.get(k)?k+"="+query.get(k).replace(/[^a-zA-Z0-9_.\-]/g,"").slice(0,70):""
 }).filter(Boolean).join(", ");
+const fieldLabel=id=>document.querySelector('label[for="'+id+'"]')?.textContent.trim().replace(/\s*\*\s*$/,'')||id;
 var message=[
-"Здравствуйте! Заявка на архитектурный проект ROOT FRONTIER SYSTEMS / Enterprise AI.",
-"Имя: "+val("person"),
-"Связь: "+val("reply"),
-"Компания: "+(val("company")||"не указана"),
-"Направление: "+val("need"),
-"Задача: "+val("problem"),
-source?"Источник: "+source:"",
-"Прошу связаться для обсуждения задачи и определения следующего шага."
+"ROOT FRONTIER SYSTEMS / Enterprise AI",
+"Language: "+language(),
+fieldLabel("person")+": "+val("person"),
+fieldLabel("reply")+": "+val("reply"),
+val("company")?fieldLabel("company")+": "+val("company"):"",
+fieldLabel("need")+": "+document.getElementById("need").selectedOptions[0].textContent.trim()+" ["+val("need")+"]",
+fieldLabel("problem")+": "+val("problem"),
+source?"Source: "+source:""
 ].filter(Boolean).join("\n");
 var url="https://wa.me/996998066098?text="+encodeURIComponent(message);
 document.getElementById("openWhatsApp").href=url;
@@ -250,6 +251,7 @@ if(Array.isArray(window.dataLayer))window.dataLayer.push({event:"rfs_lead_handof
 window.open(url,"_blank","noopener,noreferrer");
 document.getElementById("openWhatsApp").focus();
 });
+const clearHandoff=()=>{document.getElementById("handoff").hidden=true;document.getElementById("openWhatsApp").removeAttribute("href")};form.addEventListener("input",clearHandoff);form.addEventListener("change",clearHandoff);
 })();
 </script>
 </body>
