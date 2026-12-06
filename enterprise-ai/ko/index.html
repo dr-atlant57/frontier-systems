@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<meta name="description" content="실제 업무 프로세스에 맞춰 기업 AI 아키텍처를 설계합니다. 병목을 찾고 데이터와 에이전트의 권한을 정의하며 기술 설계와 통제된 파일럿을 준비합니다. 획일적인 챗봇을 하나 더 만드는 일이 아닙니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기업 AI 아키텍처 — ROOT FRONTIER SYSTEMS">
+<meta property="og:description" content="실제 업무 프로세스에 맞춰 기업 AI 아키텍처를 설계합니다. 병목을 찾고 데이터와 에이전트의 권한을 정의하며 기술 설계와 통제된 파일럿을 준비합니다. 획일적인 챗봇을 하나 더 만드는 일이 아닙니다.">
+<meta property="og:url" content="https://rootfrontier.systems/enterprise-ai/ko/">
+<link rel="canonical" href="https://rootfrontier.systems/enterprise-ai/ko/">
+<title>기업 AI 아키텍처 — ROOT FRONTIER SYSTEMS</title>
+<style>
+:root{color-scheme:dark;--bg:#080d15;--panel:#111b27;--panel2:#162434;--line:#2b3d51;--text:#f0f6fc;--muted:#adbed0;--a:#a7dcff;--mint:#9ce6c5;--container:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{width:min(var(--container),calc(100% - 40px));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:absolute;left:10px;top:-100px;padding:10px 18px;background:#fff;color:#000;z-index:100}
+.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(165,195,220,.16);background:rgba(8,13,21,.94);backdrop-filter:blur(16px)}
+.nav{min-height:72px;display:flex;align-items:center;gap:22px}
+.brand{font-weight:840;font-size:.83rem;letter-spacing:.105em;white-space:nowrap}
+.brand span{color:var(--a)}
+.navlinks{display:flex;align-items:center;gap:20px;margin-left:auto;font-size:.81rem;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.lang{display:flex;gap:5px;border:1px solid var(--line);padding:4px;border-radius:7px}
+.lang button{background:none;color:var(--muted);border:0;padding:5px 9px;font-size:.72rem;font-weight:800;border-radius:4px}
+.lang button[aria-pressed=true]{background:var(--panel2);color:#fff}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid #84c8fa;background:var(--a);color:#06121c;font-weight:760;font-size:.91rem;border-radius:7px;text-align:center;transition:background .15s,transform .15s}
+.button:hover{background:#d4edff;transform:translateY(-1px)}
+.button.ghost{background:transparent;border-color:#55718d;color:var(--text)}
+.button.ghost:hover{background:#193045}
+.button.mini{min-height:39px;padding:7px 13px;font-size:.79rem}
+.kicker{color:var(--a);font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.hero{position:relative;padding:clamp(64px,9vw,128px) 0 95px;overflow:hidden;background:radial-gradient(ellipse 700px 430px at 82% 18%,rgba(61,132,180,.19),transparent 80%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.72fr);gap:clamp(25px,6vw,75px);align-items:center}
+h1,h2,h3,p{overflow-wrap:break-word}
+h1{font-size:clamp(3rem,6.5vw,6.3rem);line-height:.99;letter-spacing:-.07em;font-weight:820;margin:21px 0 24px}
+h1 em{font-style:normal;color:var(--a)}
+.lead{font-size:clamp(1.06rem,1.55vw,1.27rem);color:#c7d6e5;line-height:1.65;max-width:720px}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin:29px 0}
+.trust{display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.78rem;margin-top:29px}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span:before{content:"✓";color:var(--mint);font-weight:900}
+.hero-aside{background:linear-gradient(145deg,#1b3042,#0e1824);padding:clamp(24px,4vw,36px);border:1px solid #42617b;border-radius:15px;box-shadow:0 28px 90px rgba(0,0,0,.2)}
+.aside-label{font-size:.69rem;letter-spacing:.15em;color:var(--mint);font-weight:780;text-transform:uppercase}
+.hero-aside h2{font-size:clamp(1.4rem,2.5vw,2.15rem);line-height:1.13;margin:13px 0 25px;letter-spacing:-.04em}
+.deliver{padding:15px 0;border-top:1px solid #304556}
+.deliver strong{display:block;font-size:.93rem}
+.deliver small{display:block;color:var(--muted);font-size:.79rem;margin-top:5px;line-height:1.5}
+.section{padding:clamp(67px,8vw,100px) 0;border-top:1px solid #1d2c3b}
+.section h2{font-size:clamp(2.05rem,4.5vw,4rem);line-height:1.06;letter-spacing:-.055em;margin:14px 0 17px;max-width:850px}
+.intro{color:var(--muted);max-width:810px;font-size:1.04rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:30px}
+.card{padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:11px;min-width:0}
+.card .num{color:var(--a);font-size:.73rem;font-weight:850;letter-spacing:.11em}
+.card h3{font-size:1.25rem;line-height:1.26;letter-spacing:-.025em;margin:17px 0 12px}
+.card p{color:var(--muted);font-size:.91rem;margin:0}
+.card ul{padding-left:19px;color:#cfdae6;font-size:.88rem;line-height:1.7;margin:15px 0 0}
+.price{display:inline-block;border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:.79rem;color:var(--mint)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:35px}
+.step{border-top:2px solid #6fb7e5;padding-top:18px}
+.step b{display:block;color:var(--a);font-size:.8rem;margin-bottom:8px}
+.step h3{font-size:1.09rem;margin:0 0 9px}
+.step p{color:var(--muted);font-size:.86rem;line-height:1.6}
+.demo{background:linear-gradient(120deg,rgba(77,150,198,.12),rgba(35,71,93,.09));border:1px solid #355065;border-radius:13px;padding:clamp(20px,4vw,38px);display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;margin-top:28px}
+.demo strong{font-size:1.18rem}
+.demo p{color:var(--muted);font-size:.91rem;margin:8px 0}
+.metric{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+.metric span{font-size:.83rem;color:var(--muted)}
+.metric b{font-size:1.43rem;color:var(--text)}
+.note{font-size:.79rem;color:var(--muted);line-height:1.6}
+.form-section{background:radial-gradient(ellipse at 13% 18%,rgba(72,143,188,.12),transparent 50%)}
+.form-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(25px,6vw,80px);align-items:start}
+.form-copy h2{margin-bottom:25px}
+.form-copy p{color:var(--muted);font-size:1.02rem}
+.contact-line{display:block;margin-top:24px;font-size:.92rem;color:var(--a);text-decoration:underline;text-underline-offset:4px}
+.form-card{background:#142230;border:1px solid #43627b;border-radius:14px;padding:clamp(18px,3vw,31px)}
+.form-card h3{margin:0 0 20px;font-size:1.42rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{display:block;margin-bottom:7px;font-size:.81rem;font-weight:720;color:#d8e6f4}
+.field input,.field select,.field textarea{display:block;width:100%;min-height:46px;background:#0b1521;border:1px solid #4b6075;border-radius:6px;color:#fff;padding:12px 13px;outline-offset:2px}
+.field textarea{min-height:96px;resize:vertical;line-height:1.45}
+.field input::placeholder,.field textarea::placeholder{color:#8ba1b6}
+.field select{appearance:auto}
+.form-action{width:100%;margin-top:20px}
+.form-footnote{font-size:.76rem;color:#b7c9d8;line-height:1.55;margin:13px 0 0}
+.handoff{margin-top:17px;border:1px solid #4b8976;background:#183c37;border-radius:9px;padding:15px;color:#e4fff1}
+.handoff p{margin:0 0 11px;font-size:.83rem}
+.handoff a{display:inline-flex;color:#fff;text-decoration:underline;font-weight:750;min-height:32px;align-items:center}
+.faq{margin-top:22px;max-width:920px}
+.faq details{border-bottom:1px solid var(--line);padding:15px 4px}
+.faq summary{cursor:pointer;font-weight:650;font-size:1rem}
+.faq p{color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:28px 0 35px;font-size:.79rem;color:var(--muted)}
+.footerline{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.footerline a{text-decoration:underline;text-underline-offset:3px;color:#c7ddec}
+.mobile-cta{display:none}
+@media(max-width:920px){.hero-grid,.form-layout{grid-template-columns:1fr}.hero-aside{max-width:720px}.steps{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:700px){.cards,.steps{grid-template-columns:1fr}.hero{padding-top:54px;padding-bottom:57px}.brand{font-size:.74rem}.nav{gap:10px}.nav .button.mini{display:none}.lang{margin-left:auto}.wrap{width:calc(100% - 28px)}h1{font-size:clamp(2.6rem,11vw,4.6rem)}.demo{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.form-card{padding:20px 15px}.mobile-cta{display:block;position:sticky;bottom:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:rgba(8,13,21,.96);border-top:1px solid var(--line);z-index:22}.mobile-cta .button{width:100%;min-height:44px}.section{padding:62px 0}.footerline{display:block}.footerline>*{display:block;margin:8px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
+<style>.rfs-lang-control{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;border:1px solid #69747f;border-radius:6px;color:inherit}.rfs-lang-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.rfs-lang-control:focus-within{outline:2px solid #8fd3ff;outline-offset:2px}.rfs-lang-label{font-size:.72rem;white-space:nowrap;padding:5px;pointer-events:none}</style><script src="/rfs-language.js"></script><link rel="alternate" hreflang="en" href="https://rootfrontier.systems/enterprise-ai/"><link rel="alternate" hreflang="ru" href="https://rootfrontier.systems/enterprise-ai/ru/"><link rel="alternate" hreflang="zh" href="https://rootfrontier.systems/enterprise-ai/zh/"><link rel="alternate" hreflang="ja" href="https://rootfrontier.systems/enterprise-ai/ja/"><link rel="alternate" hreflang="ko" href="https://rootfrontier.systems/enterprise-ai/ko/"><link rel="alternate" hreflang="de" href="https://rootfrontier.systems/enterprise-ai/de/"><link rel="alternate" hreflang="fr" href="https://rootfrontier.systems/enterprise-ai/fr/"><link rel="alternate" hreflang="es" href="https://rootfrontier.systems/enterprise-ai/es/"><link rel="alternate" hreflang="pt" href="https://rootfrontier.systems/enterprise-ai/pt/"><link rel="alternate" hreflang="ar" href="https://rootfrontier.systems/enterprise-ai/ar/"><link rel="alternate" hreflang="tr" href="https://rootfrontier.systems/enterprise-ai/tr/"><link rel="alternate" hreflang="hi" href="https://rootfrontier.systems/enterprise-ai/hi/"><link rel="alternate" hreflang="x-default" href="https://rootfrontier.systems/enterprise-ai/"></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header><div class="wrap nav">
+<a class="brand" href="/?lang=ko">ROOT <span>FRONTIER</span> SYSTEMS</a>
+<nav class="navlinks" aria-label="Навигация"><a href="#solutions">서비스</a><a href="#approach">접근 방식</a><a href="/audit/?lang=ko">AI 감사</a></nav>
+<div class="lang"><span class="rfs-lang-control"><select id="rfsLanguage" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option></select></span></div>
+<a class="button mini" href="#contact">프로젝트 상담</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<div class="kicker">ROOT FRONTIER SYSTEMS · 기업 AI 아키텍처</div>
+<h1>기업에 이미 AI가 있습니다.<br>그렇다면 <em>측정 가능한 성과</em>는 어디에 있습니까?</h1>
+<p class="lead">실제 업무 프로세스에 맞춰 기업 AI 아키텍처를 설계합니다. 병목을 찾고 데이터와 에이전트의 권한을 정의하며 기술 설계와 통제된 파일럿을 준비합니다. 획일적인 챗봇을 하나 더 만드는 일이 아닙니다.</p>
+<div class="actions"><a class="button" href="#contact">내 프로젝트 상담 →</a><a class="button ghost" href="/audit/?lang=ko">AI 감사 살펴보기 →</a></div>
+<div class="trust"><span>통합보다 아키텍처가 먼저</span><span>측정 가능한 파일럿 기준</span><span>중요한 작업에 대한 사람의 승인</span></div>
+</div>
+<aside class="hero-aside" aria-label="Результат работы">
+<div class="aside-label">제공하는 결과물</div>
+<h2>팀에서 구현하고 검증할 수 있는 설계도.</h2>
+<div class="deliver"><strong>01 / 실제 제약 요인 지도</strong><small>프로세스, 시스템, 의존성, 위험 및 기준값.</small></div>
+<div class="deliver"><strong>02 / 목표 설계 및 명세</strong><small>데이터, 통합, AI 에이전트, 접근 권한, 승인 지점.</small></div>
+<div class="deliver"><strong>03 / 파일럿과 경제성</strong><small>단계별 로드맵, 인수 기준, 비용 가정 및 의사결정 지점.</small></div>
+</aside>
+</div></section>
+<section class="section" id="problems"><div class="wrap">
+<div class="kicker">01 / 비즈니스 문제의 징후</div>
+<h2>AI 도구는 늘어나지만<br>운영 역량은 늘어나지 않습니다.</h2>
+<p class="intro">실제 문제는 모델이 아니라 사람, 정보, 의사결정, 실행을 연결하는 아키텍처인 경우가 많습니다.</p>
+<div class="cards">
+<article class="card"><span class="num">01</span><h3>파일럿을 확장하지 못함</h3><p>챗봇이 시연에서는 작동하지만 실제 프로세스, 권한 또는 팀 간 협업에서는 실패합니다.</p></article>
+<article class="card"><span class="num">02</span><h3>지식이 파편화된 상태</h3><p>의사결정이 채팅, 문서, 직원에게 흩어져 조직이 같은 답을 반복해서 찾아야 합니다.</p></article>
+<article class="card"><span class="num">03</span><h3>성과의 근거 없이 비용 증가</h3><p>구독과 자동화는 늘어나지만 기준값, 책임자, 테스트 또는 책임 있는 사업 성과가 없습니다.</p></article>
+</div>
+</div></section>
+<section class="section" id="solutions"><div class="wrap">
+<div class="kicker">02 / 상용 서비스</div>
+<h2>명확한 출발점.<br>세 단계의 협력 방식.</h2>
+<p class="intro">상황에 맞는 깊이를 선택하세요. 범위, 비용, 일정은 초기 검토 후 합의합니다.</p>
+<div class="cards">
+<article class="card"><span class="num">레벨 01 / 탐색</span><h3>아키텍처 탐색</h3><p>실제로 사업을 제한하는 요인과 먼저 투자할 가치가 있는 개선 사항을 파악합니다.</p><ul><li>문제 및 의존성 지도</li><li>현재 시스템 검토</li><li>우선순위별 개선 계획</li></ul><span class="price">비용: 범위 확정 후 견적</span></article>
+<article class="card"><span class="num">레벨 02 / 설계</span><h3>AI 아키텍처 설계도</h3><p>서로 단절된 AI 도구를 모으는 대신 일관된 목표 아키텍처를 설계합니다.</p><ul><li>목표 아키텍처 및 통합</li><li>지식, 보안 및 에이전트 통제</li><li>명세서 및 인수 기준</li></ul><span class="price">비용: 범위 확정 후 견적</span></article>
+<article class="card"><span class="num">레벨 03 / 검증</span><h3>파일럿 및 구축 감독</h3><p>대규모 도입을 결정하기 전에 제한된 업무 흐름에서 아키텍처를 시험합니다.</p><ul><li>범위를 제한한 개념 검증</li><li>성능, 비용 및 위험 테스트</li><li>구축 감독</li></ul><span class="price">비용: 범위 확정 후 견적</span></article>
+</div>
+<div class="actions"><a href="#contact" class="button">아키텍처 검토 요청 →</a></div>
+</div></section>
+<section class="section" id="approach"><div class="wrap">
+<div class="kicker">03 / 실행 방법</div>
+<h2>사업의 제약에서<br>검증 가능한 해결책으로.</h2>
+<div class="steps">
+<div class="step"><b>01 / 현실</b><h3>사업 이해</h3><p>목표, 손실, 운영 모델, 가용 데이터 및 제약.</p></div>
+<div class="step"><b>02 / 설계</b><h3>목표 상태 설계</h3><p>아키텍처 대안, 책임, 인터페이스 및 우선순위.</p></div>
+<div class="step"><b>03 / 실험</b><h3>제한된 파일럿 실행</h3><p>사업 성과, 운영 위험 및 비용을 측정합니다.</p></div>
+<div class="step"><b>04 / 확장</b><h3>검증된 것만 확장</h3><p>인수 기준을 충족한 후에만 개선하고 복제합니다.</p></div>
+</div>
+<div class="demo">
+<div>
+<strong>이미 개발된 아키텍처 도구 살펴보기</strong>
+<p>대화형 AI 아키텍처 감사는 기업 위험을 구조화하고 예비 명세서를 작성하는 데 도움을 줍니다. 잠재적 협력의 초기 평가와 범위 설정을 지원합니다.</p>
+<div class="metric"><span><b>48</b> <span>위험 신호</span></span><span><b>12</b> <span>준비도 질문</span></span><span>AI 아키텍처 명세 초안</span></div>
+</div><a class="button ghost" href="/audit/?lang=ko">대화형 감사 열기 →</a>
+</div>
+</div></section>
+<section class="section form-section" id="contact"><div class="wrap form-layout">
+<div class="form-copy">
+<div class="kicker">04 / 상담 시작</div>
+<h2>무엇을 바꿔야 하는지 알려주세요.</h2>
+<p>시작할 때 긴 설문지는 필요하지 않습니다. 중요한 사업 문제 하나를 설명해 주세요. 아키텍처 작업이 적절한지, 무엇부터 검토할지 함께 논의하겠습니다.</p>
+<p class="note">이 공개 양식으로 비밀번호, 기밀 문서, 개인 데이터 세트 또는 비공개 AI 채팅 기록을 보내지 마세요.</p>
+<a id="directWA" class="contact-line" href="https://wa.me/996998066098?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20AI-%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D1%83%20%D0%BD%D0%B0%D1%88%D0%B5%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8." target="_blank" rel="noopener noreferrer">WhatsApp으로 직접 문의: +996 998 066 098 ↗</a>
+</div>
+<div class="form-card">
+<h3>초기 프로젝트 요청</h3>
+<form id="leadForm" method="post">
+<div class="fields">
+<div class="field"><label for="person">성함 *</label><input name="person" id="person" type="text" autocomplete="name" maxlength="80" required placeholder="어떻게 불러 드릴까요?"></div>
+<div class="field"><label for="reply">전화번호 또는 이메일 *</label><input name="reply" id="reply" type="text" maxlength="160" required placeholder="어떻게 연락드리면 될까요?"></div>
+<div class="field wide"><label for="company">회사명 (선택)</label><input name="company" id="company" type="text" maxlength="120" autocomplete="organization" placeholder="회사명 및 업종"></div>
+<div class="field wide"><label for="need">무엇이 필요하십니까? *</label><select name="need" id="need" required>
+<option value="">하나를 선택하세요</option>
+<option value="Audit">기존 시스템 감사</option>
+<option value="Architecture">목표 AI 아키텍처 및 명세</option>
+<option value="Pilot">파일럿 및 구축</option>
+<option value="Unsure">아직 모름; 상담 필요</option>
+</select></div>
+<div class="field wide"><label for="problem">주요 과제 *</label><textarea name="problem" id="problem" minlength="10" maxlength="900" required placeholder="무엇이 작동하지 않으며 어떤 결과가 중요합니까?"></textarea></div>
+</div>
+<label style="display:flex;align-items:flex-start;gap:8px;margin:12px 0"><input id="leadConsent" type="checkbox" required><span>답변을 받기 위해 FormSubmit 또는 WhatsApp으로 정보를 전송하는 데 동의합니다. 기밀 정보를 입력하지 마세요.</span></label><button class="button form-action" disabled type="submit">WhatsApp으로 계속 →</button>
+<button class="button form-action" type="button" id="emailLead" disabled>요청 직접 전송 →</button><p id="leadStatus" role="status" aria-live="polite"></p><p class="form-footnote"><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a> · <a href="https://wa.me/996998066098" target="_blank" rel="noopener noreferrer">WhatsApp</a></p><noscript><p>JavaScript is unavailable. Please use email or WhatsApp. / JavaScript отключён. Напишите по почте или в WhatsApp. <a href="mailto:rootfrontier.office@gmail.com">Email</a> · <a href="https://wa.me/996998066098">WhatsApp</a></p></noscript>
+<p class="form-footnote">계속을 누르면 입력한 내용과 함께 WhatsApp이 열립니다. 링크를 열 때 WhatsApp이 내용을 받을 수 있지만 수신자에게는 전송 버튼을 누른 후에만 전달됩니다. 직접 전송 버튼은 답변을 위해 FormSubmit을 통해 정보를 전송합니다.</p>
+<div class="handoff" id="handoff" hidden aria-live="polite"><p>WhatsApp에 요청이 표시됩니다. 앱에서 전송을 누르세요. 열리지 않으면 이 링크를 이용하세요.</p><a id="openWhatsApp" href="#" target="_blank" rel="noopener noreferrer">준비된 메시지 열기 ↗</a></div>
+</form>
+</div>
+</div></section>
+<section class="section" id="faq"><div class="wrap">
+<div class="kicker">05 / 실무 질문</div>
+<h2>문의하기 전에</h2>
+<div class="faq">
+<details><summary>기존 AI 솔루션이 있어야 하나요?</summary><p>아닙니다. 기존 파일럿이 있는 기업과 첫 활용 사례를 계획하는 기업 모두와 협력합니다. 먼저 사업 목표, 제약 및 합리적인 범위를 정합니다.</p></details>
+<details><summary>기존 시스템 및 공급업체와 함께 작동할 수 있나요?</summary><p>그렇습니다. 검증된 인터페이스, 보안 요구사항 및 기존 기술 환경을 바탕으로 설계합니다. 공급업체 독립성은 설계 목표이며 실현 가능성은 탐색 단계에서 평가합니다.</p></details>
+<details><summary>비용과 기간은 얼마나 되나요?</summary><p>합리적인 견적은 관련 시스템, 접근 경계, 파일럿 범위 및 기대 성과에 따라 달라집니다. 초기 범위 설정 후 결과물, 마일스톤 및 상용 제안을 정의합니다.</p></details>
+<details><summary>AI가 회사 데이터에 무제한 접근하나요?</summary><p>기본적으로 그렇지 않습니다. 접근, 승인, 감사 추적 및 중지 기능은 명시적인 아키텍처 요구사항입니다. 민감한 자료는 합의된 보안 채널을 통해서만 교환해야 합니다.</p></details>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap footerline"><span>© 2026 ROOT FRONTIER SYSTEMS · 복잡성의 근원에서 작업합니다.</span><span><a href="/?lang=ko">메인 사이트</a> · <a href="/audit/?lang=ko">AI 아키텍처 감사</a> · <a href="/why-architecture/?lang=ko">왜 아키텍처인가</a></span></div></footer>
+<div class="mobile-cta"><a class="button" href="#contact">프로젝트 상담 →</a></div>
+<script src="/enterprise-ai/locales.js"></script><script src="/rfs-inquiry.js"></script><script>
+(function(){
+"use strict";
+
+const locale=window.RFSEnterpriseLocales;const languages=['en','ru',...Object.keys(locale.translations)];const decode=s=>{const e=document.createElement('textarea');e.innerHTML=s;return e.value};const index=new Map(locale.keys.map((k,i)=>[decode(k),i]));const placeholderKeys=["How should we address you?","How can we reach you?","Name and industry","What is not working and what result would matter?"];function setLanguage(lang){if(!languages.includes(lang))lang='en';const a=locale.translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>{if(!el.hasAttribute('data-ru-original'))el.setAttribute('data-ru-original',el.innerHTML);const k=el.getAttribute('data-en');el.innerHTML=lang==='ru'?el.getAttribute('data-ru-original'):a?.[index.get(k)]??k});document.querySelectorAll('[data-en-placeholder]').forEach(el=>{if(!el.hasAttribute('data-ru-placeholder'))el.setAttribute('data-ru-placeholder',el.getAttribute('placeholder'));const k=el.getAttribute('data-en-placeholder');el.setAttribute('placeholder',lang==='ru'?el.getAttribute('data-ru-placeholder'):locale.placeholders[lang]?.[placeholderKeys.indexOf(k)]??k)});document.title=(locale.titles[lang]||(lang==='ru'?'Разработка корпоративной AI-архитектуры':'Enterprise AI Architecture'))+' — ROOT FRONTIER SYSTEMS';document.querySelector('.navlinks')?.setAttribute('aria-label',({ru:'Навигация',ar:'التنقل',zh:'导航',hi:'नेविगेशन'})[lang]||'Navigation');document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname){u.searchParams.set('lang',lang);a.href=u.href}}catch(e){}});const d=document.getElementById('directWA');if(d)d.href='https://wa.me/996998066098?text='+encodeURIComponent('ROOT FRONTIER SYSTEMS — Enterprise AI / '+lang)}
+var query=new URLSearchParams(location.search);
+const fixedLanguage="ko";const languageSelect=document.getElementById('rfsLanguage');languageSelect.value=fixedLanguage;languageSelect.addEventListener('change',()=>{const x=languageSelect.value;RFSLanguage.save(x);location.href='/enterprise-ai/'+(x==='en'?'?lang=en':x+'/')});const direct=document.getElementById('directWA');if(direct)direct.href='https://wa.me/996998066098?text='+encodeURIComponent('ROOT FRONTIER SYSTEMS — Enterprise AI / '+fixedLanguage);
+var form=document.getElementById("leadForm");var emailLead=document.getElementById("emailLead"),waLead=form.querySelector('button[type="submit"]'),status=document.getElementById("leadStatus");const language=()=>document.documentElement.lang;const validateReply=RFSInquiry.bindContact(document.getElementById("reply"),language);const sender=RFSInquiry.createSender([emailLead,waLead],(state,id)=>status.textContent=RFSInquiry.message(language(),state,id));function cleanLead(){["person","reply","problem"].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});validateReply();return form.reportValidity()}emailLead.addEventListener("click",function(){if(sender.busy||!cleanLead())return;sender.send({_subject:"ROOT FRONTIER SYSTEMS — Enterprise AI inquiry",source_site:"rootfrontier.systems",source_page:location.origin+location.pathname,language:language(),person:document.getElementById("person").value,reply_contact:document.getElementById("reply").value,company:document.getElementById("company").value,need:document.getElementById("need").value,problem:document.getElementById("problem").value})});emailLead.disabled=false;waLead.disabled=false;
+form.addEventListener("submit",function(event){
+event.preventDefault();
+if(sender.busy||!cleanLead())return;
+function val(id){return document.getElementById(id).value.trim().replace(/[\u0000-\u001f\u007f]/g," ").slice(0,900)}
+var source=["utm_source","utm_medium","utm_campaign"].map(function(k){
+return query.get(k)?k+"="+query.get(k).replace(/[^a-zA-Z0-9_.\-]/g,"").slice(0,70):""
+}).filter(Boolean).join(", ");
+const fieldLabel=id=>document.querySelector('label[for="'+id+'"]')?.textContent.trim().replace(/\s*\*\s*$/,'')||id;
+var message=[
+"ROOT FRONTIER SYSTEMS / Enterprise AI",
+"Language: "+language(),
+fieldLabel("person")+": "+val("person"),
+fieldLabel("reply")+": "+val("reply"),
+val("company")?fieldLabel("company")+": "+val("company"):"",
+fieldLabel("need")+": "+document.getElementById("need").selectedOptions[0].textContent.trim()+" ["+val("need")+"]",
+fieldLabel("problem")+": "+val("problem"),
+source?"Source: "+source:""
+].filter(Boolean).join("\n");
+var url="https://wa.me/996998066098?text="+encodeURIComponent(message);
+document.getElementById("openWhatsApp").href=url;
+document.getElementById("handoff").hidden=false;
+if(Array.isArray(window.dataLayer))window.dataLayer.push({event:"rfs_lead_handoff",lead_channel:"whatsapp",lead_offer:"enterprise_ai"});
+window.open(url,"_blank","noopener,noreferrer");
+document.getElementById("openWhatsApp").focus();
+});
+const clearHandoff=()=>{document.getElementById("handoff").hidden=true;document.getElementById("openWhatsApp").removeAttribute("href")};form.addEventListener("input",clearHandoff);form.addEventListener("change",clearHandoff);
+})();
+</script>
+<nav aria-label="Languages" style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:18px auto;max-width:1180px;padding:0 16px"><a data-rfs-static-language href="/enterprise-ai/?lang=en" hreflang="en" lang="en">English</a><a data-rfs-static-language href="/enterprise-ai/ru/" hreflang="ru" lang="ru">Русский</a><a data-rfs-static-language href="/enterprise-ai/zh/" hreflang="zh" lang="zh">简体中文</a><a data-rfs-static-language href="/enterprise-ai/ja/" hreflang="ja" lang="ja">日本語</a><a data-rfs-static-language href="/enterprise-ai/ko/" hreflang="ko" lang="ko">한국어</a><a data-rfs-static-language href="/enterprise-ai/de/" hreflang="de" lang="de">Deutsch</a><a data-rfs-static-language href="/enterprise-ai/fr/" hreflang="fr" lang="fr">Français</a><a data-rfs-static-language href="/enterprise-ai/es/" hreflang="es" lang="es">Español</a><a data-rfs-static-language href="/enterprise-ai/pt/" hreflang="pt" lang="pt">Português</a><a data-rfs-static-language href="/enterprise-ai/ar/" hreflang="ar" lang="ar">العربية</a><a data-rfs-static-language href="/enterprise-ai/tr/" hreflang="tr" lang="tr">Türkçe</a><a data-rfs-static-language href="/enterprise-ai/hi/" hreflang="hi" lang="hi">हिन्दी</a></nav></body>
+</html>
