@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a0e">
+<meta name="description" content="Desde una primera idea hasta una arquitectura de sistema completa: conceptos originales, productos, servicios, modelos de negocio y estrategias para sus objetivos, retos y oportunidades. Mostramos qué valor concreto podría liberar cada dirección.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ideas, soluciones y arquitectura de sistemas bajo demanda | ROOT FRONTIER SYSTEMS">
+<meta property="og:description" content="Desde una primera idea hasta una arquitectura de sistema completa: conceptos originales, productos, servicios, modelos de negocio y estrategias para sus objetivos, retos y oportunidades. Mostramos qué valor concreto podría liberar cada dirección.">
+<meta property="og:url" content="https://rootfrontier.systems/ideas/es/">
+<link rel="canonical" href="https://rootfrontier.systems/ideas/es/">
+<title>Ideas, soluciones y arquitectura de sistemas bajo demanda | ROOT FRONTIER SYSTEMS</title>
+<style>
+:root{color-scheme:dark;--bg:#070a0e;--panel:#0e141c;--panel2:#111a25;--stroke:#2b3848;--txt:#f2f6fb;--dim:#acbbc9;--muted:#899aaa;--ice:#91d6ff;--mint:#a8e5cc;--gold:#f5d6a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--txt);background:var(--bg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 8%,#15354b9c,transparent 39%),radial-gradient(ellipse at 8% 26%,#11203595,transparent 30%),linear-gradient(#9bd1f206 1px,transparent 1px),linear-gradient(90deg,#9bd1f206 1px,transparent 1px);background-size:auto,auto,72px 72px,72px 72px}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.header{position:sticky;top:0;z-index:30;border-bottom:1px solid #29394a;background:#070b10ec;backdrop-filter:blur(15px)}.top{min-height:72px;display:flex;align-items:center;gap:16px;justify-content:space-between}.brand{font-weight:800;font-size:.75rem;letter-spacing:.14em;white-space:nowrap}.brand i{font-style:normal;color:var(--ice)}.topnav{display:flex;gap:22px;align-items:center;color:#b9c9d6;font-size:.75rem}.topnav a:hover,.footer a:hover{color:var(--ice)}.lang{display:flex;align-items:center;border:1px solid var(--stroke);border-radius:6px;overflow:hidden}.lang button{font-size:.68rem;font-weight:700;background:transparent;color:var(--muted);border:0;padding:7px 10px}.lang button[aria-pressed=true]{background:#233b51;color:#fff}
+main{overflow:hidden}.eyebrow{font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;color:var(--ice);font-weight:700}.hero{position:relative;padding:104px 0 92px}.hero:after{content:"";position:absolute;right:8%;top:70px;width:clamp(190px,28vw,360px);aspect-ratio:1;border:1px solid #7acaff2e;border-radius:50%;box-shadow:0 0 0 32px #8bd4ff08,0 0 0 75px #8bd4ff06;pointer-events:none}.hero h1{font-size:clamp(3rem,8vw,7.5rem);line-height:.97;letter-spacing:-.075em;max-width:1050px;margin:22px 0 26px;position:relative;z-index:1}.productkicker{display:inline-block;border:1px solid #41617a;color:#b8dff8;padding:6px 10px;font-size:.68rem;letter-spacing:.14em;font-weight:800;margin-top:20px}.hero h1.productline{font-size:clamp(2.45rem,5.7vw,5.7rem);line-height:1.045;letter-spacing:-.058em;max-width:1110px;margin:17px 0 22px}.valueformula{display:inline-block;max-width:100%;border-left:3px solid var(--ice);padding:9px 0 9px 18px;margin:0 0 16px;background:linear-gradient(90deg,#152d3d80,transparent)}.valueformula strong{display:block;font-size:clamp(.95rem,1.7vw,1.24rem);letter-spacing:-.015em;color:#c8eaff;line-height:1.55}.valueformula p{font-size:.83rem;color:#a7bed0;margin:3px 0 0;line-height:1.45}.hero h1 .accent{color:var(--ice)}.lead{font-size:clamp(1.08rem,2vw,1.4rem);color:#c6d4df;max-width:760px;line-height:1.56}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #79bdeb;background:#9ad9ff;color:#07121c;padding:12px 21px;font-size:.83rem;font-weight:750;text-align:center;transition:.2s;line-height:1.3}.btn:hover{background:#d8efff}.btn.outline{color:#e0edf7;background:transparent;border-color:#52687d}.btn.outline:hover{background:#1c2b39}.micro{margin-top:24px;font-size:.78rem;color:#98aabd;display:flex;gap:16px;flex-wrap:wrap}.micro span:before{content:"✓";color:var(--mint);margin-right:6px}.vectorblock{margin-top:32px;max-width:1090px;position:relative;z-index:1}.vectortitle{font-size:.68rem;font-weight:700;color:#9bb9d0;letter-spacing:.13em;margin-bottom:12px}.vectorgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vector{display:flex;align-items:center;min-height:41px;border:1px solid #385269;background:#0f1a25d9;padding:9px 12px;font-size:.82rem;line-height:1.32;color:#d8e7f2}.vector:before{content:"";width:5px;height:5px;margin-right:9px;flex:none;border-radius:50%;background:var(--ice);box-shadow:0 0 8px #84d0ff4d}
+.section{padding:86px 0;border-top:1px solid var(--stroke)}.sectionhead{display:flex;align-items:start;justify-content:space-between;gap:40px;margin-bottom:38px}.section h2{font-size:clamp(2rem,4.6vw,4rem);letter-spacing:-.06em;line-height:1.05;margin:15px 0}.intro{max-width:720px;color:var(--dim);font-size:1.02rem;line-height:1.75}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.four .card{padding:23px}.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:27px 0 24px;border:1px solid #38546b;background:#101b26}.journey>div{padding:18px 19px;position:relative;border-right:1px solid #38546b}.journey>div:last-child{border-right:0}.journey>div:not(:last-child):after{content:"→";position:absolute;right:-8px;top:25px;color:var(--ice);z-index:2;background:#101b26}.journey b{display:block;font-size:.67rem;letter-spacing:.09em;color:var(--ice)}.journey strong{display:block;font-size:.82rem;margin-top:7px;line-height:1.4;font-weight:600}.journey .stepPrice{display:block;font-size:1rem;font-weight:750;margin-top:14px;color:#d2e9fa;font-variant-numeric:tabular-nums}.card{background:linear-gradient(150deg,#111b25,#0c121a);border:1px solid var(--stroke);padding:30px;min-width:0}.card .n{color:var(--ice);font-size:.68rem;letter-spacing:.16em}.card h3{font-size:1.34rem;letter-spacing:-.025em;line-height:1.18;margin:33px 0 12px}.card p{font-size:.9rem;color:var(--dim);line-height:1.7;margin:0}.price{font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin:29px 0 6px}.price small{font-size:.76rem;font-weight:500;color:var(--muted);letter-spacing:0}.features{margin:19px 0 26px;padding:0;list-style:none;min-height:125px}.features li{padding:7px 0 7px 18px;font-size:.84rem;color:#c6d4e0;position:relative}.features li:before{content:"—";position:absolute;left:0;color:var(--ice)}.card .btn{width:100%;font-size:.8rem}.card.emphasis{border-color:#599bc5;background:linear-gradient(160deg,#172a3b,#0c151e);box-shadow:0 0 36px #2d92d014}.tag{font-size:.63rem;text-transform:uppercase;letter-spacing:.11em;color:#b8eaff}.fine{font-size:.77rem;color:var(--muted);margin-top:16px}
+.benefit{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.benefit article{padding:29px 30px;border:1px solid var(--stroke);background:#0b1118}.benefit h3{margin:0 0 10px;font-size:1.12rem}.benefit p{margin:0;color:var(--dim);font-size:.88rem}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--stroke);border:1px solid var(--stroke)}.flow>div{padding:25px;background:#0b1118}.flow b{display:block;font-size:.72rem;color:var(--ice);letter-spacing:.12em}.flow strong{display:block;margin:24px 0 8px}.flow p{color:var(--dim);font-size:.82rem;margin:0}
+.example{border:1px solid #36536b;padding:36px;background:radial-gradient(circle at 95% 0,#173951,transparent 48%),#101924}.example .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}.example h3{font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.04em;line-height:1.14;margin:9px 0 14px}.example p{color:#c6d4e1;line-height:1.75;margin:0}.example ul{padding-left:20px;color:#c6d4e1}.example li{margin:7px 0}.example .note{font-size:.74rem;color:var(--muted);margin-top:20px}
+.briefgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:38px;align-items:start}.briefaside{position:sticky;top:110px}.briefaside p{color:var(--dim);line-height:1.8}.briefaside ul{padding-left:20px;color:var(--dim)}.briefaside li{margin:10px 0}.form{background:#101720;border:1px solid #3c5367;padding:30px}.form h3{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.03em}.form>p{font-size:.87rem;color:var(--dim);margin:0 0 26px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.f{min-width:0}.f.wide{grid-column:1/-1}label{display:block;font-size:.78rem;color:#d3dfe9;margin-bottom:7px}label .optional{color:var(--muted)}input,textarea,select{width:100%;padding:12px;background:#080e15;color:var(--txt);border:1px solid #3a4b5b;border-radius:5px;outline:0;min-height:44px}textarea{min-height:102px;resize:vertical}input::placeholder,textarea::placeholder{color:#788b9d}input:focus,textarea:focus,select:focus{border-color:var(--ice)}.checkline{display:flex;align-items:flex-start;gap:11px;margin:21px 0}.checkline input{width:18px;min-height:18px;flex:0 0 18px;accent-color:var(--ice);margin-top:3px}.checkline label{font-size:.78rem;color:var(--dim);line-height:1.6;margin:0}.send{display:flex;flex-wrap:wrap;gap:9px}.send button{flex:1;white-space:normal}.fallback{font-size:.73rem;color:var(--muted);line-height:1.6;margin-top:15px}.statusmsg{font-size:.82rem;min-height:24px;margin-top:12px;color:var(--mint)}.faq details{border-bottom:1px solid var(--stroke);padding:20px 0}.faq summary{cursor:pointer;font-weight:600;font-size:1rem}.faq p{color:var(--dim);font-size:.9rem;margin:10px 0 0;max-width:850px}.footer{border-top:1px solid var(--stroke);padding:33px 0 45px;color:#8fa1b0;font-size:.76rem}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footrow a{margin-left:18px}.confidential{margin-top:15px;max-width:850px;color:#798b9d;font-size:.72rem}
+@media(max-width:1000px){.vectorgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.journey>div:nth-child(2){border-right:0}.journey>div:nth-child(-n+2){border-bottom:1px solid #38546b}.features{min-height:0}.benefit{grid-template-columns:1fr}.briefgrid{grid-template-columns:1fr}.briefaside{position:static}.topnav{gap:12px}.hero:after{opacity:.3}.flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.vectorgrid{gap:6px}.vector{font-size:.73rem;min-height:43px;padding:8px}.vectorblock{margin-top:24px}.hero{padding-top:58px}.four,.journey{grid-template-columns:1fr}.journey>div{border-right:0;border-bottom:1px solid #38546b}.journey>div:last-child{border-bottom:0}.journey>div:not(:last-child):after{display:none}.wrap{width:calc(100% - 26px)}.hero{padding:66px 0}.section{padding:64px 0}.top{min-height:66px}.brand{font-size:.61rem;letter-spacing:.08em}.topnav a:not(.always){display:none}.topnav{gap:7px}.hero h1{font-size:clamp(2.9rem,14vw,5rem)}.actions{flex-direction:column}.actions .btn{width:100%}.sectionhead{display:block}.flow,.example .cols,.fields{grid-template-columns:1fr}.f.wide{grid-column:auto}.card,.form,.example{padding:22px}.send{flex-direction:column}.footrow a{margin:0 14px 0 0}.footrow>div{display:flex;flex-wrap:wrap;gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Ideas on Demand: multi-vector discovery and accessible horizontal carousels */
+.origins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:32px 0 77px}
+.origin{background:#0e1822;border:1px solid var(--stroke);padding:23px 20px;min-height:190px}
+.originNum{font-size:.68rem;font-weight:800;color:var(--ice);letter-spacing:.12em}
+.origin h3{margin:24px 0 9px;font-size:1.12rem;line-height:1.18}
+.origin p{font-size:.84rem;line-height:1.5;color:var(--dim);margin:0}
+.methodHead{margin-bottom:27px}.valuePhases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.phase{padding:26px;border:1px solid #33506a;background:linear-gradient(140deg,#142636,#0a121b)}
+.phaseNo span{color:var(--ice);font-size:.67rem;font-weight:700;letter-spacing:.12em}
+.phase h3{font-size:1.3rem;margin:28px 0 10px;letter-spacing:-.025em}
+.phase p{font-size:.89rem;color:var(--dim);margin:0}
+.valuePromise{margin-top:13px;padding:25px;border:1px solid #3a5d74;background:#102331;display:flex;align-items:start;gap:20px}
+.promiseMark{display:flex;align-items:center;justify-content:center;border:1px solid #7cb3d5;border-radius:50%;color:var(--ice);width:42px;height:42px;flex:0 0 42px}
+.valuePromise h3{font-size:1.16rem;margin:0 0 8px}.valuePromise p{margin:0;color:#c1d4e1;font-size:.88rem;line-height:1.75}
+.carouselTop{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:28px}
+.carouselTitle{flex:1}.carouselTitle .intro{margin-bottom:0}.carouselControls{display:flex;gap:8px;align-items:center;flex-shrink:0;padding-bottom:5px}
+.carBtn{background:#101e2b;border:1px solid #4c718b;color:#cdeaff;width:43px;height:43px;display:grid;place-items:center;font-size:1.45rem;line-height:1}
+.carBtn:hover:not(:disabled){background:#244157}.carBtn:disabled{opacity:.3;cursor:default}
+.carCounter{min-width:70px;text-align:center;font-size:.77rem;color:#b1cce0;font-variant-numeric:tabular-nums}
+.carTrack{display:flex;gap:13px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:1px;padding:2px 1px 14px;scrollbar-width:thin;scrollbar-color:#3d627b #08121c}
+.carTrack:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.carSlide{scroll-snap-align:start;scroll-snap-stop:always;flex:0 0 min(370px,calc(100% - 18px));border:1px solid #335068;background:linear-gradient(150deg,#162a3a,#0a141d);padding:27px;min-height:340px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.slideNumber{color:var(--ice);font-size:.68rem;font-weight:750;letter-spacing:.09em}
+.carSlide h3{font-size:clamp(1.35rem,2.3vw,1.88rem);letter-spacing:-.035em;line-height:1.15;margin:12px 0 5px}
+.slideDivider{height:1px;width:100%;background:#365068}
+.slideLabel{font-size:.65rem;font-weight:750;letter-spacing:.09em;color:#9db6c9;margin-top:7px}
+.slideQuestion{font-weight:650;font-size:1rem;line-height:1.5;margin:0;color:#e1eff9}
+.slideBody{font-size:.85rem;color:#c0d2df;line-height:1.65;margin:0}
+.miniCta{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;margin-top:auto;padding:10px 14px;min-height:43px;background:transparent;color:#d8edff;border:1px solid #547b96;font-size:.82rem;font-weight:650}
+.miniCta:hover{background:#243c4d}
+.carouselFoot{font-size:.75rem;color:var(--muted);margin-top:11px}.carouselFoot p{margin:0}
+.formatTrack .carSlide{flex-basis:min(330px,calc(100% - 18px));min-height:305px}.formatBody{color:#cadbe6;font-size:.98rem;line-height:1.7;margin:4px 0 15px}
+.slideOutput{border-top:1px solid #33485a;padding-top:16px;color:#99b4c8;font-size:.75rem;margin-top:auto}
+.exampleTrack .carSlide{flex-basis:min(880px,calc(100% - 12px));min-height:355px}
+.exampleSlide h3{font-size:clamp(1.7rem,4vw,2.6rem);margin:2px 0}.exampleHint{font-size:.85rem;color:#a9c5da;margin:0}
+.exCols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 0}
+.exCols>div{padding:12px 14px;background:#0b1a26;border:1px solid #2f4b60}
+.exCols .slideLabel{margin:0 0 10px}.exCols p{color:#c6d5e1;font-size:.83rem;line-height:1.62;margin:0}
+.exampleDisclaimer{margin-top:auto;color:#89a1b2;font-size:.72rem;line-height:1.5}
+.vector{cursor:pointer;text-align:left;font-family:inherit}
+.vector:hover,.vector:focus-visible{background:#1e364a;border-color:#7baed1;color:#fff}
+@media(max-width:1000px){.origins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.origins{grid-template-columns:1fr 1fr;gap:7px;margin:24px 0 55px}.origin{padding:17px 13px;min-height:172px}.origin h3{font-size:.94rem;margin:14px 0 6px}.origin p{font-size:.73rem}.valuePhases{grid-template-columns:1fr;gap:8px}.phase{padding:18px}.phase h3{font-size:1.1rem;margin:12px 0 6px}.valuePromise{padding:18px;gap:12px}.carouselTop{display:block}.carouselControls{justify-content:flex-end;margin-top:17px}.carSlide,.formatTrack .carSlide{flex-basis:min(87vw,370px);padding:22px}.exampleTrack .carSlide{flex-basis:calc(100% - 4px)}.exCols{grid-template-columns:1fr;gap:6px;margin-top:6px}.exCols>div{padding:10px 12px}.exCols p{font-size:.77rem}.exampleTrack .carSlide{padding:19px}.exampleSlide h3{font-size:1.5rem}}
+.nextPrograms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:30px 0 15px}.nextPrograms article{padding:29px;border:1px solid #476783;background:linear-gradient(140deg,#19344b,#0a151f);display:flex;flex-direction:column;gap:11px;min-width:0}.nextPhase{font-size:.72rem;color:var(--ice);font-weight:750;letter-spacing:.09em}.nextPrograms h3{font-size:1.5rem;letter-spacing:-.034em;margin:6px 0}.nextPrograms p{font-size:.9rem;line-height:1.66;color:#c0d4e0;margin:0}.nextPrices{font-size:1rem;font-weight:750;color:#e6f4ff;letter-spacing:-.015em;margin:10px 0}.nextPrices span{color:#7594ab}.nextPrograms .btn{align-self:start;margin-top:auto}@media(max-width:650px){.nextPrograms{grid-template-columns:1fr}.nextPrograms article{padding:21px}.nextPrograms h3{font-size:1.3rem}}
+
+/* The choice architecture: two entrances, intentionally different questions. */
+.entrySection{background:radial-gradient(ellipse at 50% 22%,#203f5b33,transparent 73%);padding-top:78px}
+.entrySection h2{max-width:1000px}.entrySection .intro{max-width:1020px}
+.doorBranch{display:block;width:min(690px,100%);height:auto;margin:4px auto -2px;overflow:visible}
+.entryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.entryDoor{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;padding:34px 34px 29px;border:1px solid #4c7289;background:linear-gradient(155deg,#133443 0%,#0c1823 65%);min-height:510px;transition:transform .24s,border-color .24s,box-shadow .24s}
+.entryDoor:before{content:"";position:absolute;top:-170px;right:-135px;width:380px;height:380px;border:1px solid #83dce72a;border-radius:50%;box-shadow:0 0 0 35px #83dce70b,0 0 0 75px #83dce708}
+.entryDoor:hover,.entryDoor:focus-within{transform:translateY(-4px);border-color:#95cfe8;box-shadow:0 18px 42px #0007}
+.ideaDoor{background:linear-gradient(155deg,#202f51 0%,#101723 68%);border-color:#667ca2}.ideaDoor:before{border-color:#a3b8f02b;box-shadow:0 0 0 35px #a3b8f00b,0 0 0 75px #a3b8f009}
+.doorTop,.doorCost,.doorCode,.doorSymbol,.entryDoor h3,.doorText,.doorDeliverable,.entryDoor .btn{position:relative;z-index:1}
+.doorTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.doorCode{font-size:.73rem;letter-spacing:.13em;color:#b2d9eb;font-weight:800}.doorCost{font-size:1.65rem;color:#e4f7ff;font-weight:800;letter-spacing:-.03em}
+.doorSymbol{width:84px;height:84px;border:1px solid #567e98;border-radius:18px;display:grid;place-items:center;margin:24px 0 8px;background:#17394b}
+.scanGlyph{width:44px;height:44px;display:block;position:relative;border:2px solid #80dfdd;border-radius:50%}.scanGlyph:before,.scanGlyph:after{content:"";position:absolute;background:#80dfdd}.scanGlyph:before{left:50%;top:-9px;width:2px;height:60px;transform:translateX(-50%)}.scanGlyph:after{top:50%;left:-9px;height:2px;width:60px;transform:translateY(-50%)}.scanGlyph i{position:absolute;width:6px;height:6px;border-radius:50%;background:#cdfcfa;z-index:2}.scanGlyph i:nth-child(1){top:9px;left:11px}.scanGlyph i:nth-child(2){top:29px;left:24px}.scanGlyph i:nth-child(3){top:17px;left:30px}.scanGlyph i:nth-child(4){top:22px;left:7px}
+.ideaDoor .doorSymbol{background:#263b63;border-color:#6f8bbc}.ideaGlyph{position:relative;display:block;width:39px;height:39px;border:2px solid #b7c6ff;transform:rotate(45deg);border-radius:6px}.ideaGlyph:before{content:"";position:absolute;inset:10px;background:#b7c6ff;border-radius:50%}.ideaGlyph i{position:absolute;height:2px;width:13px;background:#b7c6ff;left:12px;top:-11px}.ideaGlyph i:nth-child(2){transform:rotate(90deg);top:18px;left:41px}.ideaGlyph i:nth-child(3){transform:rotate(90deg);top:18px;left:-17px}
+.entryDoor h3{font-size:clamp(1.4rem,2.55vw,2rem);line-height:1.17;letter-spacing:-.033em;margin:18px 0 13px;max-width:425px}
+.doorText{font-size:.95rem;line-height:1.65;color:#c5d5e0;margin:0 0 27px;max-width:425px}.doorDeliverable{border-top:1px solid #45637d;padding-top:19px;margin-top:auto;margin-bottom:19px}.doorLabel{display:block;font-size:.66rem;font-weight:800;letter-spacing:.13em;color:#a1c7dd;margin-bottom:9px}.doorDeliverable strong{display:block;color:#e3f0f6;font-size:.88rem;line-height:1.6;font-weight:550}
+.entryDoor .btn{width:100%;justify-content:center}.ideaDoor .btn{background:#b6cbff;border-color:#b6cbff}
+.doorBottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:17px;color:#9fb3c3;font-size:.8rem}.doorBottom a{color:#b1dcf1;font-weight:700;border-bottom:1px solid #7fbedb}
+/* Diagrams are conceptual models, not empirical measurements. */
+.rfsVisual{background:radial-gradient(ellipse at 50% -20%,#23445b45,transparent 65%),#0b1722;border:1px solid #3f617b;position:relative;overflow:hidden;padding:27px;margin:25px 0 28px}
+.rfsVisual:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(#5085a322 1px,transparent 1px),linear-gradient(90deg,#5085a322 1px,transparent 1px);background-size:37px 37px}
+.rfsVisual .visualCaption{display:flex;align-items:start;justify-content:space-between;gap:25px;position:relative;z-index:1;margin-bottom:13px}
+.rfsVisual .visualCaption h3{font-size:1.2rem;margin:3px 0}.rfsVisual .visualCaption p{font-size:.77rem;color:#a7bdcf;max-width:390px;margin:2px 0}
+.rfsVisual svg{display:block;width:100%;height:auto;position:relative;z-index:1}
+.rfsVisual .visualNote{position:relative;z-index:1;font-size:.73rem;color:#91a8ba;margin:11px 0 0;line-height:1.6}
+.valueDiagram svg{max-width:980px;margin:auto}.valueDiagram .vCircle{fill:#112d3d;stroke:#78b6dd;stroke-width:2}.valueDiagram .vGlow{fill:none;stroke:#83d5ef;stroke-opacity:.19;stroke-width:20}
+.valueDiagram .vName{font-size:19px;font-weight:700;fill:#e7f4fb;text-anchor:middle}.valueDiagram .vDesc{font-size:12px;fill:#a6d8ee;text-anchor:middle}
+.valueDiagram .vArrow{fill:none;stroke:#8fcee9;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ladderViewport{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#547894 #12222f;scrollbar-width:thin}
+.ladderDiagram svg{min-width:890px}.ladderDiagram .gridline{stroke:#38536a;stroke-width:1;stroke-dasharray:5 8;opacity:.55}
+.ladderDiagram .ladderBar{fill:url(#ladderFill);stroke:#7facce;stroke-opacity:.5;stroke-width:1}
+.ladderDiagram .ladderNode{fill:#b8e8ff;stroke:#0b2030;stroke-width:4}.ladderDiagram .ladderPath{fill:none;stroke:#b0dfff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ladderDiagram .ladderNumber{font-size:12px;font-weight:800;fill:#9bc9e6}.ladderDiagram .ladderName{font-size:12px;font-weight:700;fill:#e5f5ff;text-anchor:middle}.ladderDiagram .ladderGroup{font-size:11px;font-weight:700;fill:#afc8d9;letter-spacing:.08em;text-anchor:middle}
+.ladderKey{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:7px 0 0;color:#bdd3e0;font-size:.77rem}.ladderKey span{display:inline-flex;align-items:center;gap:7px}.ladderKey i{width:9px;height:9px;border-radius:2px;background:#8bd0eb;display:inline-block}.ladderKey span:nth-child(2) i{background:#99afee}.ladderKey span:nth-child(3) i{background:#d5c49c}
+@media(max-width:750px){.entryGrid{grid-template-columns:1fr}.doorBranch{display:none}.entryDoor{min-height:auto;padding:26px}.doorText{margin-bottom:19px}.rfsVisual{padding:15px}.rfsVisual .visualCaption{display:block}.rfsVisual .visualCaption h3{font-size:1rem}.valueDiagram svg{min-width:600px}.valueDiagram{overflow-x:auto}.entrySection{padding-top:65px}}
+@media(prefers-reduced-motion:reduce){.entryDoor{transition:none}.entryDoor:hover{transform:none}}
+
+.logicLinks{display:flex;gap:21px;flex-wrap:wrap;font-size:.89rem;font-weight:750;color:#abdaf0}.logicLinks a{border-bottom:1px solid #7bacc6;padding:5px 0}.logicLinks a:hover{color:#ecf9ff}
+.scanCredit{margin:18px 0 5px;border:1px solid #4f8ca5;background:linear-gradient(104deg,#153b48,#0b1c2a);display:flex;gap:17px;align-items:flex-start;padding:22px 25px}.creditIcon{display:grid;place-items:center;flex:none;width:40px;height:40px;color:#c8f7ec;border-radius:50%;border:1px solid #7dc8d2;font-size:1.5rem}.creditTitle{font-size:.79rem;font-weight:800;color:#c6f3e8;letter-spacing:.045em}.scanCredit p{color:#c8dce4;font-size:.85rem;line-height:1.68;margin:9px 0 0}.scanFine{border-left:2px solid #78bfd1;padding:10px 16px;color:#b5d6e1;line-height:1.7;font-size:.85rem;margin:15px 0 20px}@media(max-width:650px){.scanCredit{padding:17px 14px;gap:10px}.creditIcon{width:32px;height:32px;font-size:1.1rem}.creditTitle{font-size:.72rem}}
+.scanCredit .upgradeMath{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.upgradeMath>div{flex:1 1 235px;border:1px solid #4c7888;background:#07242d;padding:10px 12px}.upgradeMath span{display:block;color:#a6d3dc;font-size:.7rem;letter-spacing:.035em;margin-bottom:5px}.upgradeMath strong{display:block;color:#eaf7ff;font-size:1rem;font-variant-numeric:tabular-nums}.entryDoor .scopeMicro{font-size:.72rem;color:#92b4c2;line-height:1.55;margin:11px 0 0}
+html[dir=rtl] .carTrack{direction:ltr}html[dir=rtl] .carSlide{direction:rtl}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ideas on Demand","serviceType":"Business concept development and solution discovery","provider":{"@type":"Organization","name":"ROOT FRONTIER SYSTEMS","url":"https://rootfrontier.systems/"},"url":"https://rootfrontier.systems/ideas/","description":"Original ideas, new products, services, business models, strategies and system architectures across enterprise, human, technology, social and environmental domains.","offers":[{"@type":"Offer","name":"Signal Scan","price":"180","priceCurrency":"USD"},{"@type":"Offer","name":"Idea Signal","price":"190","priceCurrency":"USD"},{"@type":"Offer","name":"Idea Portfolio","price":"590","priceCurrency":"USD"},{"@type":"Offer","name":"Solution Design","price":"1990","priceCurrency":"USD"},{"@type":"Offer","name":"Architecture Blueprint","price":"6990","priceCurrency":"USD"}]}</script>
+<style>.rfs-lang-control{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:36px;border:1px solid #69747f;border-radius:6px;color:inherit}.rfs-lang-control select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.rfs-lang-control:focus-within{outline:2px solid #8fd3ff;outline-offset:2px}.rfs-lang-label{font-size:.72rem;white-space:nowrap;padding:5px;pointer-events:none}</style><script src="/rfs-language.js"></script><link rel="alternate" hreflang="en" href="https://rootfrontier.systems/ideas/"><link rel="alternate" hreflang="ru" href="https://rootfrontier.systems/ideas/ru/"><link rel="alternate" hreflang="zh" href="https://rootfrontier.systems/ideas/zh/"><link rel="alternate" hreflang="ja" href="https://rootfrontier.systems/ideas/ja/"><link rel="alternate" hreflang="ko" href="https://rootfrontier.systems/ideas/ko/"><link rel="alternate" hreflang="de" href="https://rootfrontier.systems/ideas/de/"><link rel="alternate" hreflang="fr" href="https://rootfrontier.systems/ideas/fr/"><link rel="alternate" hreflang="es" href="https://rootfrontier.systems/ideas/es/"><link rel="alternate" hreflang="pt" href="https://rootfrontier.systems/ideas/pt/"><link rel="alternate" hreflang="ar" href="https://rootfrontier.systems/ideas/ar/"><link rel="alternate" hreflang="tr" href="https://rootfrontier.systems/ideas/tr/"><link rel="alternate" hreflang="hi" href="https://rootfrontier.systems/ideas/hi/"><link rel="alternate" hreflang="x-default" href="https://rootfrontier.systems/ideas/"></head>
+<body>
+<header class="header"><div class="wrap top">
+<a class="brand" href="/?lang=es" aria-label="ROOT FRONTIER SYSTEMS">ROOT <i>FRONTIER</i> SYSTEMS</a>
+<nav class="topnav" aria-label="Main navigation"><a href="#vectors">Ámbitos</a><a href="#formats">Resultados</a><a href="#offers">Precios</a><a href="/system-programs/es/">Programas de sistemas</a><a href="/frontier-programs/es/">Frontier</a><a class="always" href="#entry">Empezar</a></nav>
+<div class="lang"><span class="rfs-lang-control"><select id="rfsLanguage" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es" selected>Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option></select></span></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">ROOT FRONTIER SYSTEMS / IDEAS BAJO DEMANDA</div>
+<div class="productkicker">NUESTRO PRODUCTO</div>
+<h1 class="productline">Desarrollo intelectual de nuevas oportunidades, soluciones y sistemas.</h1>
+<div class="valueformula" aria-label="Value Discovery, Value Creation, Value Realization">
+<strong>Value Discovery <span aria-hidden="true">→</span> Value Creation <span aria-hidden="true">→</span> Value Realization</strong>
+<p>Descubrir valor → Crear valor → Materializar valor</p>
+</div>
+<p class="lead">Desde una primera idea hasta una arquitectura de sistema completa: conceptos originales, productos, servicios, modelos de negocio y estrategias para sus objetivos, retos y oportunidades. Mostramos qué valor concreto podría liberar cada dirección.</p>
+<div class="vectorblock" aria-label="Areas of application">
+<div class="vectortitle">DÓNDE DESARROLLAMOS NUEVAS POSIBILIDADES</div>
+<div class="vectorgrid">
+<button type="button" class="vector" data-vector-index="0">Negocios y crecimiento</button>
+<button type="button" class="vector" data-vector-index="1">Productos y servicios</button>
+<button type="button" class="vector" data-vector-index="2">Tecnología e IA</button>
+<button type="button" class="vector" data-vector-index="3">Organizaciones y operaciones</button>
+<button type="button" class="vector" data-vector-index="4">Finanzas e inversión</button>
+<button type="button" class="vector" data-vector-index="5">Industria e infraestructuras</button>
+<button type="button" class="vector" data-vector-index="6">Potencial humano y bienestar</button>
+<button type="button" class="vector" data-vector-index="7">Educación y conocimiento</button>
+<button type="button" class="vector" data-vector-index="8">Sociedad e impacto social</button>
+<button type="button" class="vector" data-vector-index="9">Energía y medio ambiente</button>
+<button type="button" class="vector" data-vector-index="10">Mercados y ecosistemas</button>
+<button type="button" class="vector" data-vector-index="11">Investigación e invención</button>
+</div></div>
+<div class="actions"><a class="btn" href="#entry">Elija cómo empezar →</a><a class="btn outline" href="#offers">Consultar precios de la idea a la arquitectura</a></div>
+<div class="micro"><span>Cualquier etapa: idea → solución → arquitectura</span><span>El descubrimiento de valor es lo primero</span><span>Implementación opcional</span></div>
+</div></section>
+<section class="section entrySection" id="entry"><div class="wrap">
+<div class="eyebrow">DOS FORMAS DISTINTAS DE EMPEZAR</div>
+<h2>¿No sabe qué hacer? Elija lo que necesita.</h2>
+<p class="intro">La diferencia no son 10 USD, sino su intención: descubrir dónde se oculta el valor o recibir una idea original preparada para una primera prueba. Ninguna opción obliga a comprar la siguiente etapa.</p>
+<svg class="doorBranch" viewBox="0 0 800 100" role="img" aria-labelledby="branchTitle branchDesc">
+<title id="branchTitle">Dos formas de empezar con RFS</title><desc id="branchDesc">Una pregunta abre dos opciones iguales: un diagnóstico exploratorio y una idea comprobable.</desc>
+<defs><linearGradient id="rfsBranch" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#73d6df"/><stop offset=".52" stop-color="#a6dbfa"/><stop offset="1" stop-color="#a1bbf1"/></linearGradient></defs>
+<circle cx="400" cy="15" r="10" fill="#a6dbfa"/><circle cx="400" cy="15" r="16" fill="none" stroke="#79b6d8" stroke-opacity=".4"/>
+<path d="M400 26 V42 C400 55 388 55 377 55 H206 C196 55 196 63 196 72 V87 M400 42 C400 55 412 55 423 55 H594 C604 55 604 63 604 72 V87" fill="none" stroke="url(#rfsBranch)" stroke-width="2.5"/>
+<circle cx="196" cy="88" r="6" fill="#73d6df"/><circle cx="604" cy="88" r="6" fill="#a1bbf1"/>
+</svg>
+<div class="entryGrid">
+<article class="entryDoor scanDoor">
+<div class="doorTop"><span class="doorCode">A / SIGNAL SCAN</span><span class="doorCost">$180</span></div>
+<div class="doorSymbol" aria-hidden="true"><span class="scanGlyph"><i></i><i></i><i></i><i></i></span></div>
+<h3>Ayúdenme a descubrir qué merece la pena explorar.</h3>
+<p class="doorText">Diagnóstico rápido de una pregunta, hipótesis o parte delimitada de un sistema.</p>
+<div class="doorDeliverable"><span class="doorLabel">USTED RECIBE</span><strong>Una evaluación inicial de la situación, las restricciones clave y una recomendación para el siguiente paso.</strong><p class="scopeMicro">Alcance fijo: una pregunta, conclusiones breves y una acción siguiente. Sin entrevistas ni investigación ampliada.</p></div>
+<button class="btn choose" type="button" data-pack="Signal Scan — $180">Elegir Signal Scan →</button>
+</article>
+<article class="entryDoor ideaDoor">
+<div class="doorTop"><span class="doorCode">B / IDEA SIGNAL</span><span class="doorCost">$190</span></div>
+<div class="doorSymbol" aria-hidden="true"><span class="ideaGlyph"><i></i><i></i><i></i></span></div>
+<h3>Denme una idea que pueda probar.</h3>
+<p class="doorText">Sé qué quiero mejorar o crear; ahora necesito una posibilidad original y concreta.</p>
+<div class="doorDeliverable"><span class="doorLabel">USTED RECIBE</span><strong>Una idea original, su valor potencial, los supuestos críticos y un método inicial de prueba.</strong></div>
+<button class="btn choose" type="button" data-pack="Idea Signal — $190">Elegir Idea Signal →</button>
+</article>
+</div>
+<div class="scanCredit" aria-label="Signal Scan conditional credit terms"><span class="creditIcon" aria-hidden="true">↗</span><div>
+<div class="creditTitle">SIGNAL SCAN: PRODUCTO INDEPENDIENTE Y CRÉDITO LIMITADO PARA AVANZAR</div>
+<p>SIGNAL SCAN (180 USD) es un diagnóstico independiente de pago. Durante los 30 días posteriores a la recepción del informe, puede aplicar un crédito de 60 USD a IDEA PORTFOLIO (590 USD) o de 100 USD a SOLUTION DESIGN (desde 1.990 USD) para el mismo proyecto. No se aplica a IDEA SIGNAL, ARCHITECTURE BLUEPRINT ni SYSTEM PROGRAMS. Un crédito por diagnóstico, no acumulable ni reembolsable. Las condiciones individuales confirmadas anteriormente siguen vigentes.</p>
+<div class="upgradeMath"><div><span>SCAN + IDEA PORTFOLIO</span><strong>$180 + $530 = $710</strong></div><div><span>SCAN + SOLUTION DESIGN</span><strong>$180 + $1,890 = $2,070+</strong></div></div>
+</div></div>
+<div class="doorBottom"><span>¿Aún no está listo para elegir? El formulario también ofrece «Ayúdenme a elegir».</span><a href="#brief">Describa su situación →</a></div>
+</div></section>
+<section class="section" id="outcomes"><div class="wrap">
+<div class="eyebrow"><span>CUALQUIER PUNTO DE PARTIDA</span></div>
+<h2>No necesita un documento de requisitos terminado.</h2>
+<p class="intro">Partimos de problemas, aspiraciones, recursos o ideas emergentes. La pregunta no es solo qué falta, sino qué nuevo valor puede hacerse posible.</p>
+<div class="origins"><article class="origin"><span class="originNum">01</span><h3>Tiene un problema</h3><p>Un cuello de botella, pérdida, contradicción o proceso que ya no funciona.</p></article>
+<article class="origin"><span class="originNum">02</span><h3>Tiene un objetivo</h3><p>Crecimiento, resiliencia, independencia o un cambio que desea conseguir.</p></article>
+<article class="origin"><span class="originNum">03</span><h3>Tiene un recurso</h3><p>Conocimiento, datos, tecnología, personas o activos que podrían utilizarse de otra manera.</p></article>
+<article class="origin"><span class="originNum">04</span><h3>Tiene una idea</h3><p>Una observación, hipótesis o invención prometedora que necesita una vía de desarrollo.</p></article></div>
+<div class="methodHead"><div class="eyebrow">EL MÉTODO RFS</div><h2>El valor es el punto de partida.</h2></div>
+<div class="valuePhases"><article class="phase"><span class="phaseNo"><span>01 / DESCUBRIR</span></span><h3>Descubrimiento de valor</h3><p>Encontrar potencial invisible, infravalorado o bloqueado.</p></article>
+<article class="phase"><span class="phaseNo"><span>02 / CREAR</span></span><h3>Creación de valor</h3><p>Diseñar nuevas configuraciones, servicios, mecanismos y capacidades.</p></article>
+<article class="phase"><span class="phaseNo"><span>03 / MATERIALIZAR</span></span><h3>Materialización del valor</h3><p>Definir cómo se podría probar, medir y llevar a la práctica un resultado.</p></article></div>
+<div class="rfsVisual valueDiagram"><div class="visualCaption"><div><div class="eyebrow">DESCUBRIMIENTO / CREACIÓN / MATERIALIZACIÓN DEL VALOR</div><h3>El valor como flujo diseñado</h3></div><p>Mapa conceptual: el potencial oculto se convierte en una solución diseñada y después en una vía comprobable hacia un resultado real.</p></div>
+<div class="ladderViewport"><svg viewBox="0 0 980 245" role="img" aria-labelledby="valDiagramTitle valDiagramDesc"><title id="valDiagramTitle">Del descubrimiento a la creación y materialización del valor</title><desc id="valDiagramDesc">Tres círculos conectados representan el descubrimiento del potencial, el diseño de valor y la definición de una materialización medible.</desc><defs><linearGradient id="valueFlow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#75d6e7"/><stop offset=".5" stop-color="#9ccbf0"/><stop offset="1" stop-color="#c3c2fd"/></linearGradient></defs>
+<path d="M278 120 H357 M618 120 H696" class="vArrow"/><path d="M349 112 L359 120 L349 128 M688 112 L698 120 L688 128" class="vArrow"/>
+<circle cx="176" cy="120" r="86" class="vGlow"/><circle cx="176" cy="120" r="87" class="vCircle"/><circle cx="490" cy="120" r="86" class="vGlow"/><circle cx="490" cy="120" r="87" class="vCircle"/><circle cx="804" cy="120" r="86" class="vGlow"/><circle cx="804" cy="120" r="87" class="vCircle"/>
+<g><text x="176" y="105" class="vName">Descubrimiento de valor</text><text x="176" y="132" class="vDesc">Revelar el potencial</text></g>
+<g><text x="490" y="105" class="vName">Creación de valor</text><text x="490" y="132" class="vDesc">Diseñar nuevo valor</text></g>
+<g><text x="804" y="105" class="vName">Materialización del valor</text><text x="804" y="132" class="vDesc">Probar y materializar</text></g>
+<circle cx="176" cy="52" r="5" fill="#82ddec"/><circle cx="490" cy="52" r="5" fill="#a9c7f4"/><circle cx="804" cy="52" r="5" fill="#d4c6fb"/>
+</svg></div><p class="visualNote">Diagrama conceptual del proceso de evaluación del valor económico potencial.</p></div>
+<div class="valuePromise"><span class="promiseMark">↗</span><div><h3>Valor económico mediante el diseño</h3><p>Cada concepto se examina a través de beneficios potenciales concretos: ingresos, costes, tiempo, reducción de pérdidas, nuevas capacidades, resultados humanos o ventaja estratégica. Identificamos el mecanismo de valor, los supuestos y cómo comprobarlos, sin prometer retornos automáticos.</p></div></div>
+</div></section>
+<section class="section" id="vectors"><div class="wrap">
+<div class="carouselTop"><div class="carouselTitle"><div class="eyebrow"><span>12 ÁMBITOS / UNA CAPACIDAD INTELECTUAL</span></div><h2>Identifique su ámbito.</h2><p><a href="/project-lab/#projects">Explorar la tienda de arquitecturas de negocio →</a></p><p class="intro">No nos limitamos a la IA empresarial ni a la consultoría. En estos ámbitos descubrimos valor, diseñamos posibilidades y desarrollamos nuevos sistemas.</p></div>
+<div class="carouselControls" role="group" aria-label="Carousel navigation"><button type="button" class="carBtn" data-carousel-prev="vectors" aria-label="Previous items">←</button><span class="carCounter" id="vectors-counter" aria-live="polite">01 / 12</span><button type="button" class="carBtn" data-carousel-next="vectors" aria-label="Next items">→</button></div></div>
+<div class="carTrack sectorTrack" id="vectors-track" aria-label="12 FIELDS / ONE INTELLECTUAL CAPABILITY" tabindex="0"><article class="carSlide sectorSlide" data-sector-index="0">
+<div class="slideNumber">ÁMBITO 01 / 12</div>
+<h3>Negocios y crecimiento</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Cómo podemos crecer sin repetir las mismas tácticas?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Fuentes de ingresos no descubiertas, relaciones con clientes infrautilizadas y nuevas palancas operativas.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Potencial de ingresos, economía unitaria, conversión y coste del servicio.</p>
+<button type="button" class="miniCta" data-set-vector="Business &amp; Growth">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="1">
+<div class="slideNumber">ÁMBITO 02 / 12</div>
+<h3>Productos y servicios</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Qué podrían necesitar realmente las personas a continuación?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Nuevas ofertas, formatos de servicio, extensiones de producto y propuestas de valor.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Respuesta de los clientes, disposición a pagar, uso repetido y retención.</p>
+<button type="button" class="miniCta" data-set-vector="Products &amp; Services">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="2">
+<div class="slideNumber">ÁMBITO 03 / 12</div>
+<h3>Tecnología e IA</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Dónde podría la tecnología cambiar el modelo operativo?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Oportunidades de automatización, orquestación de IA, nuevas plataformas y patrones de integración.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Coste por tarea, fiabilidad, latencia, calidad y requisitos de supervisión.</p>
+<button type="button" class="miniCta" data-set-vector="Technology &amp; AI">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="3">
+<div class="slideNumber">ÁMBITO 04 / 12</div>
+<h3>Organizaciones y operaciones</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Qué estructuras impiden que la organización rinda adecuadamente?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Mejores funciones, flujos de conocimiento, decisiones y coordinación de procesos.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Tiempo de ciclo, retrabajo, traspasos, capacidad de procesamiento y calidad de las decisiones.</p>
+<button type="button" class="miniCta" data-set-vector="Organizations &amp; Operations">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="4">
+<div class="slideNumber">ÁMBITO 05 / 12</div>
+<h3>Finanzas e inversión</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Qué oportunidades merecen capital y cuáles no?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Tesis de inversión alternativas, mecanismos de cartera y nuevas estructuras de financiación.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Beneficio ajustado al riesgo, intensidad de capital, supuestos de recuperación y riesgo de pérdida.</p>
+<button type="button" class="miniCta" data-set-vector="Finance &amp; Investment">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="5">
+<div class="slideNumber">ÁMBITO 06 / 12</div>
+<h3>Industria e infraestructuras</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Cómo podrían funcionar de otra manera los sistemas físicos?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Nuevos conceptos de dispositivos, infraestructura modular y redes de producción y servicios.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Capacidad, disponibilidad, consumo de materiales y energía y coste total.</p>
+<button type="button" class="miniCta" data-set-vector="Industry &amp; Infrastructure">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="6">
+<div class="slideNumber">ÁMBITO 07 / 12</div>
+<h3>Potencial humano y bienestar</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Cómo pueden los sistemas dar a las personas más capacidad y libertad?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Servicios centrados en las personas, navegación personal y conceptos de bienestar y experiencia.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Usabilidad, accesibilidad, resultados declarados por los usuarios y participación.</p>
+<button type="button" class="miniCta" data-set-vector="Human Potential &amp; Wellbeing">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="7">
+<div class="slideNumber">ÁMBITO 08 / 12</div>
+<h3>Educación y conocimiento</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Cómo convertir el conocimiento útil en una capacidad reproducible?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Arquitecturas de aprendizaje, modelos de mentoría, memoria organizativa y descubrimiento.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Tiempo hasta adquirir competencias, finalización, adopción y reutilización del conocimiento.</p>
+<button type="button" class="miniCta" data-set-vector="Education &amp; Knowledge">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="8">
+<div class="slideNumber">ÁMBITO 09 / 12</div>
+<h3>Sociedad e impacto social</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Se pueden rediseñar los servicios públicos y humanitarios?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Infraestructuras comunitarias, sistemas de acceso a servicios y conceptos de cuidado animal y participación cívica.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Cobertura, acceso, fiabilidad, impacto y coste del ciclo de vida.</p>
+<button type="button" class="miniCta" data-set-vector="Society &amp; Social Impact">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="9">
+<div class="slideNumber">ÁMBITO 10 / 12</div>
+<h3>Energía y medio ambiente</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Cómo diseñar desde el principio para la eficiencia de los recursos?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Arquitecturas energéticamente eficientes, flujos circulares y optimización de recursos.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Energía por unidad, residuos, costes y emisiones de carbono cuando sean medibles.</p>
+<button type="button" class="miniCta" data-set-vector="Energy &amp; Environment">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="10">
+<div class="slideNumber">ÁMBITO 11 / 12</div>
+<h3>Mercados y ecosistemas</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Qué nuevo mercado puede surgir de las capacidades existentes?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Plataformas, redes, mercados digitales, alianzas y nuevos modelos de intercambio.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Acceso al mercado, efectos de red, valor de las transacciones y adopción.</p>
+<button type="button" class="miniCta" data-set-vector="Markets &amp; Ecosystems">Hablar de este ámbito →</button>
+</article>
+<article class="carSlide sectorSlide" data-sector-index="11">
+<div class="slideNumber">ÁMBITO 12 / 12</div>
+<h3>Investigación e invención</h3>
+<div class="slideDivider"></div>
+<p class="slideQuestion">¿Qué no se ha combinado o probado todavía?</p>
+<div class="slideLabel"><span>VALOR POR LIBERAR</span></div>
+<p class="slideBody">Invenciones interdisciplinarias, hipótesis técnicas y nuevas vías de investigación.</p>
+<div class="slideLabel"><span>CÓMO EVALUAR</span></div>
+<p class="slideBody">Posibilidad de prueba, evidencias de viabilidad, riesgo técnico y potencial de valor.</p>
+<button type="button" class="miniCta" data-set-vector="Research &amp; Invention">Hablar de este ámbito →</button>
+</article></div>
+<div class="carouselFoot"><p>Deslice o use las flechas para explorar. Cada ejemplo es una dirección posible, no un resultado prometido.</p></div>
+</div></section>
+<section class="section" id="formats"><div class="wrap">
+<div class="carouselTop"><div class="carouselTitle"><div class="eyebrow"><span>QUÉ DESARROLLAMOS</span></div><h2>Elija el resultado que desea comprar.</h2><p class="intro">Un ámbito no es lo mismo que un entregable. Solicite cualquier tipo de trabajo intelectual en un ámbito pertinente, desde una sola idea hasta un plano completo de sistema.</p></div>
+<div class="carouselControls" role="group" aria-label="Carousel navigation"><button type="button" class="carBtn" data-carousel-prev="formats" aria-label="Previous items">←</button><span class="carCounter" id="formats-counter" aria-live="polite">01 / 08</span><button type="button" class="carBtn" data-carousel-next="formats" aria-label="Next items">→</button></div></div>
+<div class="carTrack formatTrack" id="formats-track" aria-label="WHAT WE DEVELOP" tabindex="0"><article class="carSlide formatSlide"><div class="slideNumber">01 / 08</div><h3>Idea original</h3><p class="formatBody">Un nuevo enfoque con su lógica, hipótesis de valor y preguntas siguientes.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Original idea">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">02 / 08</div><h3>Descubrimiento de oportunidades</h3><p class="formatBody">¿Qué se oculta en sus activos, clientes, tecnologías, competencias o cambios del mercado?</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Opportunity discovery">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">03 / 08</div><h3>Producto o servicio</h3><p class="formatBody">Una nueva oferta, recorrido del usuario o formato de prestación que atiende una necesidad insatisfecha.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Product or service">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">04 / 08</div><h3>Modelo de negocio</h3><p class="formatBody">Formas alternativas de crear, entregar, capturar y ampliar valor.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Business model">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">05 / 08</div><h3>Solución a un problema</h3><p class="formatBody">Causa raíz, alternativas, restricciones y una vía práctica para superar el cuello de botella.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Problem solution">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">06 / 08</div><h3>Estrategia o transformación</h3><p class="formatBody">Escenarios, posicionamiento y arquitectura de un cambio significativo.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Strategy or transformation">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">07 / 08</div><h3>Concepto tecnológico o de IA</h3><p class="formatBody">Posibilidades técnicas, flujos de agentes, interfaces y opciones de solución.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="Technology or AI concept">Solicitar este resultado →</button></article>
+<article class="carSlide formatSlide"><div class="slideNumber">08 / 08</div><h3>Arquitectura de sistema</h3><p class="formatBody">Módulos, funciones, relaciones, dependencias, validación y plano independiente de la implementación.</p><div class="slideOutput"><span>Especifique la profundidad deseada en la sección de precios.</span></div><button class="miniCta" type="button" data-set-type="System architecture">Solicitar este resultado →</button></article></div>
+<div class="carouselFoot"><p>Deslice o use las flechas para explorar. Cada ejemplo es una dirección posible, no un resultado prometido.</p></div>
+</div></section>
+<section class="section" id="offers"><div class="wrap">
+<div class="eyebrow">DE UNA IDEA COMPROBABLE A UNA ARQUITECTURA DE SISTEMA</div>
+<h2>Cuatro pasos. Cada uno le lleva más lejos.</h2>
+<p class="intro">Reciba una idea comprobable. Seleccione la dirección más sólida de una cartera. Conviértala en una solución desarrollada y después en una arquitectura de sistema. Empiece en cualquier nivel: cada etapa se puede adquirir por separado.</p>
+<div class="journey" aria-label="From one testable idea to system architecture">
+<div><b>01 / IDEA</b><strong>Recibir una idea comprobable</strong><span class="stepPrice">$190</span></div>
+<div><b>02 / SELECCIÓN</b><strong>Seleccionar la mejor dirección de una cartera</strong><span class="stepPrice">$590</span></div>
+<div><b>03 / SOLUCIÓN</b><strong>Convertir la dirección elegida en una solución</strong><span class="stepPrice">$1,990+</span></div>
+<div><b>04 / ARQUITECTURA</b><strong>Convertir la solución en una arquitectura de sistema</strong><span class="stepPrice">$6,990+</span></div>
+</div>
+<div class="four">
+<article class="card"><div class="n">01 / IDEA SIGNAL</div>
+<h3>Recibir una idea comprobable</h3>
+<p>Reciba una idea específica que pueda probarse frente a su objetivo u oportunidad. Explicamos su mecanismo de valor, los supuestos críticos y una primera forma de comprobarla.</p>
+<div class="price">$190 <small>paquete inicial fijo</small></div>
+<ul class="features"><li>Un reto, objetivo u oportunidad definidos</li><li>Una idea original y comprobable con hipótesis de valor</li><li>Nota conceptual breve, método de prueba e indicador de éxito</li></ul>
+<button class="btn outline choose" type="button" data-pack="Idea Signal — $190">Solicitar Idea Signal →</button></article>
+<article class="card emphasis"><div class="tag">SERVICIO INICIAL PRINCIPAL</div><div class="n">02 / IDEA PORTFOLIO</div>
+<h3>Seleccionar la mejor dirección de una cartera</h3>
+<p>Explore una cartera enfocada, compare alternativas según criterios acordados e identifique la dirección más prometedora con una vía práctica para el siguiente paso.</p>
+<div class="price">$590 <small>paquete de alcance fijo</small></div>
+<ul class="features"><li>3–5 direcciones distintas y comprobables</li><li>Comparación de valor, viabilidad y riesgos clave</li><li>Una dirección recomendada y una vía inicial de validación</li></ul>
+<button class="btn choose" type="button" data-pack="Idea Portfolio — $590">Solicitar Idea Portfolio →</button></article>
+<article class="card"><div class="n">03 / SOLUTION DESIGN</div>
+<h3>Convertir la dirección elegida en una solución</h3>
+<p>Transforme la dirección seleccionada en un concepto detallado de solución: cómo funciona, crea valor, qué requiere, dónde podría fallar y cómo validarla.</p>
+<div class="price">$1,990+ <small>alcance definido individualmente</small></div>
+<ul class="features"><li>Concepto funcional de solución y modelo de valor</li><li>Recursos, dependencias, riesgos y decisiones de diseño</li><li>Plan de validación y criterios de aceptación</li></ul>
+<button class="btn outline choose" type="button" data-pack="Solution Design — from $1,990">Solicitar Solution Design →</button></article>
+<article class="card"><div class="n">04 / ARCHITECTURE BLUEPRINT</div>
+<h3>Convertir la solución en una arquitectura de sistema</h3>
+<p>Convierta la solución desarrollada en una arquitectura de un sistema nuevo o existente: módulos, funciones, interfaces, dependencias y un plano de integración por etapas. La implementación física o de software se contrata por separado.</p>
+<div class="price">$6,990+ <small>presupuesto personalizado</small></div>
+<ul class="features"><li>Módulos, funciones, interfaces y dependencias del sistema</li><li>Etapas de integración, riesgos y requisitos comprobables</li><li>Plano arquitectónico preparado para el equipo de implementación e independiente de proveedores</li></ul>
+<button class="btn outline choose" type="button" data-pack="Architecture Blueprint — from $6,990">Solicitar presupuesto de arquitectura →</button></article>
+</div>
+<p class="scanFine">SIGNAL SCAN (180 USD): una pregunta delimitada, conclusiones iniciales, restricciones clave y una acción siguiente recomendada. No incluye entrevistas, implementación ni investigación exhaustiva. Para nuevos pedidos, crédito opcional durante los 30 días posteriores a la entrega del informe: 60 USD para IDEA PORTFOLIO o 100 USD para SOLUTION DESIGN del mismo proyecto. Sin crédito para IDEA SIGNAL; de un solo uso y no acumulable. Se respetan las condiciones individuales acordadas anteriormente.</p>
+<p class="fine">Los precios en USD son ofertas de lanzamiento, no garantías de resultados. El nivel de 190 USD entrega una idea y un método de prueba; comprobable no significa ya demostrada. El nivel de 590 USD compara una cartera y recomienda una dirección, sin garantizar el éxito de la implementación. Los encargos desde 1.990 USD y 6.990 USD se presupuestan según el alcance. La implementación, la exclusividad y la cesión de derechos de propiedad intelectual requieren un acuerdo separado.</p>
+</div></section>
+
+<section class="section" id="commercial-logic"><div class="wrap"><div class="eyebrow">POR QUÉ EL RECORRIDO TIENE NIVELES</div>
+<h2>Vendemos avances en certeza, no horas.</h2>
+<p class="intro">Una idea comprobable es distinta de una arquitectura de sistema completa. Cada etapa añade un tipo diferente de evidencia, profundidad de diseño o responsabilidad arquitectónica, sin obligarle a continuar.</p>
+<div class="rfsVisual ladderDiagram"><div class="visualCaption"><div><div class="eyebrow">ARQUITECTURA COMERCIAL RFS</div><h3>Mayor claridad. Mayor capacidad de gobierno.</h3></div><p>No es un gráfico de precios ni una previsión de rendimiento. Es un modelo visual de cómo evoluciona el tipo de entregable a través de ocho niveles RFS.</p></div>
+<div class="ladderViewport"><svg viewBox="0 0 1060 420" role="img" aria-labelledby="ladderTitle ladderDesc"><title id="ladderTitle">Arquitectura comercial RFS desde Señal hasta Arquitectura de civilización</title><desc id="ladderDesc">Una escalera ascendente esquemática representa la profundidad creciente de los entregables y la capacidad de gobernar decisiones en ocho niveles RFS. No muestra resultados medidos.</desc>
+<defs><linearGradient id="ladderFill" x1="0" y1="0" x2="0.4" y2="1"><stop stop-color="#72ceee" stop-opacity=".69"/><stop offset="1" stop-color="#183649" stop-opacity=".47"/></linearGradient></defs>
+<path class="gridline" d="M43 90 H1041 M43 150 H1041 M43 210 H1041 M43 270 H1041 M43 350 H1041"/>
+<polyline points="118,244 237,215 356,185 475,154 594,125 713,94 832,63 951,31" class="ladderPath"/><g><rect class="ladderBar" x="78" y="232" width="80" height="118" rx="4" style="opacity:0.55"/><text x="118" y="257" class="ladderNumber">01</text><text x="118" y="369" class="ladderName">SEÑAL</text></g>
+<g><rect class="ladderBar" x="197" y="203" width="80" height="147" rx="4" style="opacity:0.61"/><text x="237" y="228" class="ladderNumber">02</text><text x="237" y="369" class="ladderName">CARTERA</text></g>
+<g><rect class="ladderBar" x="316" y="173" width="80" height="177" rx="4" style="opacity:0.66"/><text x="356" y="198" class="ladderNumber">03</text><text x="356" y="369" class="ladderName">SOLUCIÓN</text></g>
+<g><rect class="ladderBar" x="435" y="142" width="80" height="208" rx="4" style="opacity:0.72"/><text x="475" y="167" class="ladderNumber">04</text><text x="475" y="369" class="ladderName">PLANO</text></g>
+<g><rect class="ladderBar" x="554" y="113" width="80" height="237" rx="4" style="opacity:0.77"/><text x="594" y="138" class="ladderNumber">05</text><text x="594" y="369" class="ladderName">LANZAMIENTO</text></g>
+<g><rect class="ladderBar" x="673" y="82" width="80" height="268" rx="4" style="opacity:0.83"/><text x="713" y="107" class="ladderNumber">06</text><text x="713" y="369" class="ladderName">ESCALA</text></g>
+<g><rect class="ladderBar" x="792" y="51" width="80" height="299" rx="4" style="opacity:0.88"/><text x="832" y="76" class="ladderNumber">07</text><text x="832" y="369" class="ladderName">OPERACIÓN</text></g>
+<g><rect class="ladderBar" x="911" y="19" width="80" height="331" rx="4" style="opacity:0.94"/><text x="951" y="44" class="ladderNumber">08</text><text x="951" y="369" class="ladderName">FRONTIER</text></g><circle class="ladderNode" cx="118" cy="244" r="8"/>
+<circle class="ladderNode" cx="237" cy="215" r="8"/>
+<circle class="ladderNode" cx="356" cy="185" r="8"/>
+<circle class="ladderNode" cx="475" cy="154" r="8"/>
+<circle class="ladderNode" cx="594" cy="125" r="8"/>
+<circle class="ladderNode" cx="713" cy="94" r="8"/>
+<circle class="ladderNode" cx="832" cy="63" r="8"/>
+<circle class="ladderNode" cx="951" cy="31" r="8"/>
+<path d="M63 395 H530" stroke="#6d9ab2" stroke-width="2"/><path d="M541 395 H896" stroke="#829fd3" stroke-width="2"/><path d="M903 395 H1036" stroke="#b1a479" stroke-width="2"/>
+<text x="296" y="412" class="ladderGroup">PRODUCTOS INTELECTUALES</text>
+<text x="712" y="412" class="ladderGroup">PROGRAMAS DE SISTEMAS</text>
+<text x="968" y="412" class="ladderGroup">FRONTIER</text>
+</svg></div><div class="ladderKey"><span><i></i><span>01–04 / Resultado intelectual</span></span><span><i></i><span>05–07 / Materialización controlada</span></span><span><i></i><span>08 / Alianza estratégica</span></span></div><p class="visualNote">Signal Scan es una vía inicial alternativa, no una etapa obligatoria adicional. La forma ascendente es ilustrativa, sin valores cuantitativos.</p></div>
+<div class="logicLinks"><a href="/system-programs/es/">Explorar programas de sistemas →</a><a href="/frontier-programs/es/">Explorar programas Frontier →</a></div>
+</div></section>
+<section class="section" id="next-level"><div class="wrap">
+<div class="eyebrow">MÁS ALLÁ DEL PLANO</div>
+<h2>Del resultado intelectual al sistema operativo.</h2>
+<p class="intro">Un plano no es el punto final para todos los clientes. Una vez definida la solución, RFS puede proporcionar gobierno arquitectónico para el lanzamiento, la ampliación y un modelo operativo sostenible, con ejecución contratada de forma independiente cuando corresponda.</p>
+<div class="nextPrograms">
+<article><span class="nextPhase">05–07 / SYSTEM PROGRAMS</span><h3>Lanzamiento → Escala → Modelo operativo</h3><p>Inicie la materialización del sistema mediante un lanzamiento controlado, expansión reproducible y gobierno de la operación continua.</p><div class="nextPrices">$25,000+ <span>·</span> $75,000+ <span>·</span> $150,000+ / custom</div><a class="btn outline" href="/system-programs/es/">Explorar programas de sistemas →</a></article>
+<article><span class="nextPhase">08 / FRONTIER PROGRAMS</span><h3>Arquitectura de civilización</h3><p>Arquitectura estratégica que abarca instituciones, industrias, comunidades e infraestructuras a largo plazo. Programas evaluados individualmente.</p><div class="nextPrices">A MEDIDA / POR INVITACIÓN</div><a class="btn outline" href="/frontier-programs/es/">Explorar programas Frontier →</a></article>
+</div>
+<p class="fine">El recorrido completo RFS: Señal → Cartera → Solución → Plano → Lanzamiento → Escala → Modelo operativo → Arquitectura de civilización. Cada etapa tiene un alcance, responsabilidades y condiciones económicas acordados por separado. Los precios de los programas no cubren automáticamente a los contratistas de ingeniería o implementación.</p>
+</div></section>
+<section class="section" id="process"><div class="wrap"><div class="eyebrow"><span>DE UNA PREGUNTA A UN ENTREGABLE VALIOSO</span></div>
+<h2>Usted elige el destino. Nosotros diseñamos la ruta.</h2>
+<div class="flow">
+<div><b>01 / PUNTO DE PARTIDA</b><strong>Comparta su punto de partida</strong><p>Un objetivo, observación, problema, capacidad u oportunidad. No se necesita una especificación formal.</p></div>
+<div><b>02 / VALOR</b><strong>Defina el valor en juego</strong><p>¿Qué beneficio importa, qué podría liberarlo y cómo podría medirse?</p></div>
+<div><b>03 / SOLUCIÓN</b><strong>Explore y diseñe alternativas</strong><p>Desarrollar conceptos, comparar mecanismos, revelar supuestos e identificar riesgos.</p></div>
+<div><b>04 / ENTREGA</b><strong>Entregar el resultado acordado</strong><p>Un entregable intelectual de pago con una vía de validación; derechos e implementación se acuerdan por separado.</p></div>
+</div></div></section>
+<section class="section" id="example"><div class="wrap">
+<div class="carouselTop"><div class="carouselTitle"><div class="eyebrow"><span>PENSAMIENTO ARQUITECTÓNICO EN LA PRÁCTICA</span></div><h2>Una capacidad. Mundos diferentes.</h2><p class="intro">Conceptos seleccionados de RFS ilustran cómo las ideas pueden convertirse en nuevas oportunidades de negocio.</p></div>
+<div class="carouselControls" role="group" aria-label="Carousel navigation"><button type="button" class="carBtn" data-carousel-prev="example" aria-label="Previous items">←</button><span class="carCounter" id="example-counter" aria-live="polite">01 / 04</span><button type="button" class="carBtn" data-carousel-next="example" aria-label="Next items">→</button></div></div>
+<div class="carTrack exampleTrack" id="example-track" aria-label="ARCHITECTURAL THINKING IN PRACTICE" tabindex="0"><article class="carSlide exampleSlide"><div class="slideNumber">EXPLORACIÓN CONCEPTUAL 01 / 04</div><h3>MERCY NETWORK</h3><p class="exampleHint">Infraestructura social / Sistemas humanitarios</p><div class="exCols"><div><div class="slideLabel"><span>PREGUNTA INICIAL</span></div><p>Una observación sobre animales en espacios urbanos se convierte en una pregunta sobre infraestructura humanitaria escalable.</p></div><div><div class="slideLabel"><span>IDEA → SISTEMA</span></div><p>Direcciones conceptuales: estaciones inteligentes de cuidado, cuidadores remotos, gobierno y ecosistema operativo.</p></div><div><div class="slideLabel"><span>VALOR POR EXAMINAR</span></div><p>Cobertura de cuidados, sostenibilidad operativa y mayor participación.</p></div></div>
+</article>
+<article class="carSlide exampleSlide"><div class="slideNumber">EXPLORACIÓN CONCEPTUAL 02 / 04</div><h3>TWINMIND AI</h3><p class="exampleHint">Inteligencia empresarial / Sistemas operativos</p><div class="exCols"><div><div class="slideLabel"><span>PREGUNTA INICIAL</span></div><p>Las empresas pierden repetidamente conocimiento útil, decisiones y la capacidad de repetir acciones eficaces.</p></div><div><div class="slideLabel"><span>IDEA → SISTEMA</span></div><p>Direcciones conceptuales: Decision DNA, gemelos digitales de directivos, orquestación, gobierno y capacidades empresariales reutilizables.</p></div><div><div class="slideLabel"><span>VALOR POR EXAMINAR</span></div><p>Continuidad del conocimiento, menos retrabajo y rendimiento medible de los procesos.</p></div></div>
+</article>
+<article class="carSlide exampleSlide"><div class="slideNumber">EXPLORACIÓN CONCEPTUAL 03 / 04</div><h3>CRANIO PERSONAL NAVIGATOR</h3><p class="exampleHint">Sistemas centrados en las personas / Navegación personal</p><div class="exCols"><div><div class="slideLabel"><span>PREGUNTA INICIAL</span></div><p>¿Cómo podría una persona comprender mejor los cambios en su comodidad corporal, sus funciones cotidianas y sus oportunidades?</p></div><div><div class="slideLabel"><span>IDEA → SISTEMA</span></div><p>Direcciones conceptuales: descubrimiento guiado por voz, referencia personal, mapeo longitudinal y navegación basada en funciones.</p></div><div><div class="slideLabel"><span>VALOR POR EXAMINAR</span></div><p>Una visión personal más clara y una experiencia de usuario más útil, que deben evaluarse en la práctica.</p></div></div>
+</article>
+<article class="carSlide exampleSlide"><div class="slideNumber">EXPLORACIÓN CONCEPTUAL 04 / 04</div><h3>IDEA-TO-ARCHITECTURE FACTORY</h3><p class="exampleHint">Intersectorial / Producción intelectual reutilizable</p><div class="exCols"><div><div class="slideLabel"><span>PREGUNTA INICIAL</span></div><p>¿Cómo podría un avance conceptual puntual convertirse en una capacidad de producción reproducible?</p></div><div><div class="slideLabel"><span>IDEA → SISTEMA</span></div><p>Direcciones conceptuales: documentos de requisitos estructurados, generación de alternativas, mapeo de valor y planos modulares.</p></div><div><div class="slideLabel"><span>VALOR POR EXAMINAR</span></div><p>Reutilización más rápida del conocimiento validado y menor coste del desarrollo posterior.</p></div></div>
+</article></div>
+<div class="carouselFoot"><p>Deslice o use las flechas para explorar. Cada ejemplo es una dirección posible, no un resultado prometido.</p></div>
+</div></section>
+<section class="section" id="brief"><div class="wrap briefgrid">
+<div class="briefaside"><div class="eyebrow">COMIENCE SU DESCUBRIMIENTO</div><h2>¿Qué podría hacerse posible?</h2>
+<p>Basta una breve descripción. Empiece con un problema, aspiración, recurso o idea emergente; le ayudaremos a convertirlo en un encargo intelectual claro y una hipótesis de valor.</p>
+<ul><li>¿Qué valor está oculto o falta hoy?</li><li>¿Qué resultado útil cambiaría la situación?</li><li>¿Qué ideas, capacidades o restricciones debemos considerar?</li></ul>
+<p>Usamos su descripción inicial para discutir el alcance, no para prometer una solución completa gratuita. No envíe secretos comerciales ni datos personales sensibles en el primer mensaje.</p>
+</div>
+<form class="form" id="ideaForm" method="post" novalidate><h3>Describa su objetivo, idea o reto</h3><p>Envíe su solicitud directamente o continúe en WhatsApp.</p>
+<div class="fields">
+<div class="f"><label for="person">Su nombre *</label><input id="person" name="person" maxlength="90" autocomplete="name" required></div>
+<div class="f"><label for="company">Empresa / proyecto (opcional)</label><input id="company" maxlength="120" autocomplete="organization"></div>
+<div class="f"><label for="contact">Correo o mensajería para responder *</label><input id="contact" name="reply_contact" maxlength="130" autocomplete="off" required></div>
+<div class="f"><label for="sector">Ámbito (opcional)</label>
+<select id="sector"><option value="">Cualquier ámbito / ayúdenme a elegir</option><option value="Business &amp; Growth">Negocios y crecimiento</option><option value="Products &amp; Services">Productos y servicios</option><option value="Technology &amp; AI">Tecnología e IA</option><option value="Organizations &amp; Operations">Organizaciones y operaciones</option><option value="Finance &amp; Investment">Finanzas e inversión</option><option value="Industry &amp; Infrastructure">Industria e infraestructuras</option><option value="Human Potential &amp; Wellbeing">Potencial humano y bienestar</option><option value="Education &amp; Knowledge">Educación y conocimiento</option><option value="Society &amp; Social Impact">Sociedad e impacto social</option><option value="Energy &amp; Environment">Energía y medio ambiente</option><option value="Markets &amp; Ecosystems">Mercados y ecosistemas</option><option value="Research &amp; Invention">Investigación e invención</option></select></div>
+<div class="f"><label for="requestType">Resultado deseado (opcional)</label>
+<select id="requestType"><option value="">Ayúdenme a elegir</option><option value="Original idea">Idea original</option><option value="Opportunity discovery">Descubrimiento de oportunidades</option><option value="Product or service">Producto o servicio</option><option value="Business model">Modelo de negocio</option><option value="Problem solution">Solución a un problema</option><option value="Strategy or transformation">Estrategia o transformación</option><option value="Technology or AI concept">Concepto tecnológico o de IA</option><option value="System architecture">Arquitectura de sistema</option></select></div>
+<div class="f"><label for="package">Formato solicitado</label><select id="package"><option value="Discuss scope first">Ayúdenme a elegir</option><option value="Signal Scan — $180">Signal Scan — $180</option><option value="Idea Signal — $190">Idea Signal — $190</option><option value="Idea Portfolio — $590">Idea Portfolio — $590</option><option value="Solution Design — from $1,990">Solution Design — $1,990+</option><option value="Architecture Blueprint — from $6,990">Architecture Blueprint — $6,990+</option><option value="Strategic / custom engagement">Concepto estratégico personalizado</option></select></div>
+<div class="f wide"><label for="goal">¿Qué desea crear, descubrir o cambiar? *</label><textarea id="goal" maxlength="900" required placeholder="Necesitamos una forma de…"></textarea></div>
+<div class="f wide"><label for="barrier">Contexto existente o restricciones (opcional)</label><textarea id="barrier" maxlength="900" placeholder="Situación actual, recursos existentes, obstáculos, restricciones…"></textarea></div>
+<div class="f wide"><label for="stake">Valor potencial / beneficio esperado (opcional)</label><textarea id="stake" maxlength="550" placeholder="Ingresos, ahorro, tiempo, bienestar, acceso, impacto o potencial estratégico"></textarea></div>
+</div>
+<div class="checkline"><input id="consent" type="checkbox" required><label for="consent">Acepto enviar mis datos de contacto y mi solicitud mediante FormSubmit o WhatsApp para recibir una respuesta. No incluya información confidencial. *</label></div>
+<div class="send"><button type="button" id="wa" disabled class="btn">Abrir WhatsApp →</button><button type="button" id="email" disabled class="btn outline">Enviar solicitud →</button><button type="button" id="copy" disabled class="btn outline">Copiar encargo</button></div>
+<div class="statusmsg" id="formStatus" role="status" aria-live="polite"></div><p class="fallback" id="ideaHandoff" hidden><a id="ideaPreparedWA" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></p><p class="fallback"><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a> · <a href="https://wa.me/996998066098" target="_blank" rel="noopener noreferrer">WhatsApp: +996 998 066 098 ↗</a></p>
+<p class="fallback">Si ninguna aplicación se abre, copie el encargo y envíelo a rootfrontier.office@gmail.com o WhatsApp +996 998 066 098. Seleccionar un paquete es una solicitud, no una compra ni confirmación de pago.</p>
+<noscript><p>JavaScript is unavailable. Please use email or WhatsApp. / JavaScript отключён. Напишите по почте или в WhatsApp. <a href="mailto:rootfrontier.office@gmail.com">Correo electrónico</a> · <a href="https://wa.me/996998066098">WhatsApp</a></p></noscript></form>
+</div></section>
+<section class="section faq" id="faq"><div class="wrap"><div class="eyebrow">PREGUNTAS FRECUENTES</div><h2>Antes de empezar</h2>
+<details><summary>¿Por qué Signal Scan e Idea Signal cuestan casi lo mismo?</summary><p>Son dos productos distintos: SIGNAL SCAN (180 USD) proporciona una evaluación rápida de una pregunta o hipótesis, las restricciones principales y una acción siguiente sugerida. IDEA SIGNAL (190 USD) desarrolla una idea original comprobable con hipótesis de valor y método de prueba. Son vías iniciales alternativas, por lo que el precio del diagnóstico no se descuenta de IDEA SIGNAL. Para un pedido posterior del mismo proyecto dentro de los 30 días siguientes a la recepción del informe, ofrecemos un crédito único no acumulable de 60 USD para IDEA PORTFOLIO o 100 USD para SOLUTION DESIGN. Los demás niveles quedan excluidos. Se respetan las ofertas individuales confirmadas previamente.</p></details>
+<details><summary>¿Qué recibo exactamente por 190 USD y 590 USD?</summary><p>Por 190 USD recibe una idea concreta y comprobable con su hipótesis de valor y una verificación propuesta, no una prueba de éxito. Por 590 USD recibe una cartera de 3–5 direcciones, una comparación por valor y viabilidad y una dirección recomendada con primeros pasos. Desde 1.990 USD se desarrolla la dirección en una solución; desde 6.990 USD se convierte la solución en una arquitectura de sistema.</p></details>
+<details><summary>¿Tenemos que contratarles para implementar?</summary><p>No. Puede adquirir el concepto acordado y trabajar con cualquier equipo de implementación, sujeto a los derechos de uso establecidos en nuestro acuerdo.</p></details>
+<details><summary>¿Garantizan el éxito económico?</summary><p>Cada concepto RFS comienza descubriendo y liberando valor: examinamos el potencial oculto en los activos, conocimiento, capacidades y oportunidades del cliente, identificamos nuevas formas de crear valor y mostramos cómo podría materializarse. Después evaluamos beneficios concretos: ingresos adicionales, costes reducidos, tiempo ahorrado, pérdidas evitadas, mayor productividad, nuevas oportunidades de negocio y ventaja estratégica. Dentro del alcance acordado explicamos los mecanismos, supuestos y formas de verificar el efecto esperado. No garantizamos retornos financieros automáticos: los resultados dependen de la implementación y las condiciones del mercado. Si el beneficio potencial no justifica el coste, lo decimos.</p></details>
+<details><summary>¿A quién pertenecen las ideas y el concepto escrito?</summary><p>La titularidad, el alcance de la licencia, la exclusividad, la confidencialidad y cualquier cesión de derechos se definen por escrito para cada encargo. La compra de un paquete no incluye automáticamente derechos exclusivos ilimitados.</p></details>
+<details><summary>¿Podemos empezar sin una especificación terminada?</summary><p>Sí. Empiece con una aspiración, idea, recursos disponibles o reto. Aclarar la oportunidad y definir el valor deseado forma parte de nuestro proceso.</p></details>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footrow"><span>© 2026 ROOT FRONTIER SYSTEMS / IDEAS BAJO DEMANDA</span><div><a href="/?lang=es">Inicio</a><a href="/audit/?lang=es">Auditoría de arquitectura de IA</a><a href="/system-programs/es/">Programas de sistemas</a><a href="/frontier-programs/es/">Programas Frontier</a><a href="mailto:rootfrontier.office@gmail.com">rootfrontier.office@gmail.com</a><a href="https://wa.me/996998066098" target="_blank" rel="noopener noreferrer">WhatsApp: +996 998 066 098</a></div></div><p class="confidential">Las solicitudes directas se transmiten mediante FormSubmit; los mensajes de WhatsApp se envían mediante WhatsApp. Los datos de contacto se utilizan para responder a su consulta.</p></div></footer>
+<script src="/ideas/locales.js"></script><script src="/rfs-inquiry.js"></script><script>
+(function(){
+  'use strict';
+  var lang='en';
+  const loc=window.RFSIdeasLocales;const languages=['en','ru',...Object.keys(loc.translations)];const decode=s=>{const e=document.createElement('textarea');e.innerHTML=s;return e.value};const keyIndex=new Map(loc.keys.map((k,i)=>[decode(k),i]));const placeholderKeys=["We need a way to...","Current situation, existing resources, obstacles, constraints...","Revenue, savings, time, wellbeing, access, impact or strategic potential"];const extraNodes=[...document.querySelectorAll('body *')].filter(el=>el.children.length===0&&!el.hasAttribute('data-en')&&Object.values(loc.extras).some(d=>Object.hasOwn(d,el.textContent.trim()))).map(el=>[el,el.textContent]);const ui=(i,ru,en)=>loc.status[lang]?.[i]||(lang==='ru'?ru:en);function setLang(next){lang=languages.includes(next)?next:'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';const a=loc.translations[lang];document.querySelectorAll('[data-en][data-ru]').forEach(el=>{const k=el.getAttribute('data-en');el.textContent=lang==='ru'?el.getAttribute('data-ru'):a?.[keyIndex.get(k)]??k});document.querySelectorAll('[data-en-placeholder]').forEach(el=>{const k=el.getAttribute('data-en-placeholder');el.placeholder=lang==='ru'?el.getAttribute('data-ru-placeholder'):loc.placeholders[lang]?.[placeholderKeys.indexOf(k)]??k});extraNodes.forEach(([el,v])=>el.textContent=loc.extras[lang]?.[v.trim()]??v);document.title=(loc.titles[lang]||(lang==='ru'?'Идеи, решения и системная архитектура на заказ':'Ideas, Solutions & System Architecture on Demand'))+' | ROOT FRONTIER SYSTEMS';document.querySelectorAll('a[href]').forEach(a=>{try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname){u.searchParams.set('lang',lang);a.href=u.href}}catch(e){}})}lang="es";const languageSelect=document.getElementById('rfsLanguage');languageSelect.value=lang;languageSelect.addEventListener('change',()=>{const x=languageSelect.value;RFSLanguage.save(x);location.href='/ideas/'+(x==='en'?'?lang=en':x+'/')});
+  var form=document.getElementById('ideaForm'),status=document.getElementById('formStatus');
+  var product=new URLSearchParams(location.search).get('product');if(product){document.getElementById('goal').value=(ui(5,"Интересует разработка: ","I am interested in: "))+product.slice(0,180);}
+  form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('email').click()});
+  document.querySelectorAll('.choose').forEach(function(button){
+    button.addEventListener('click',function(){document.getElementById('package').value=button.getAttribute('data-pack');document.getElementById('brief').scrollIntoView({behavior:'smooth'});document.getElementById('person').focus({preventScroll:true})});
+  });
+  function brief(){
+    var val=function(id){return document.getElementById(id).value.trim()};
+    return 'ROOT FRONTIER SYSTEMS — Ideas on Demand\n'
+    +'Name: '+val('person')+'\nCompany / project: '+val('company')+'\nReply contact: '+val('contact')
+    +'\nField: '+val('sector')+'\nRequested result: '+val('requestType')+'\nPackage: '+val('package')+'\n\nDesired outcome:\n'+val('goal')
+    +'\n\nContext, resources and constraints:\n'+val('barrier')+'\n\nValue at stake:\n'+val('stake')
+    +'\n\nPlease confirm scope, price, terms and next steps.';
+  }
+  const language=()=>lang;const validateReply=RFSInquiry.bindContact(document.getElementById('contact'),language,true);const actions=['wa','email','copy'].map(id=>document.getElementById(id));const sender=RFSInquiry.createSender(actions,(state,id)=>status.textContent=RFSInquiry.message(language(),state,id));function valid(){['person','contact','goal'].forEach(function(id){var e=document.getElementById(id);e.value=e.value.trim()});validateReply();form.noValidate=false;var ok=form.reportValidity();form.noValidate=true;if(!ok){status.textContent=ui(0,"Заполните обязательные поля, укажите корректный контакт и подтвердите согласие.","Complete the required fields, provide a valid reply contact and confirm consent.")}return ok}
+document.getElementById('wa').addEventListener('click',function(){if(sender.busy||!valid())return;status.textContent=ui(1,"Открываем WhatsApp. Отправьте подготовленное сообщение в чате.","Opening WhatsApp. Please send the prepared message in chat.");const url='https://wa.me/996998066098?text='+encodeURIComponent(brief());document.getElementById('ideaPreparedWA').href=url;document.getElementById('ideaHandoff').hidden=false;window.open(url,'_blank','noopener,noreferrer')});
+document.getElementById('email').addEventListener('click',function(){if(sender.busy||!valid())return;sender.send({_subject:'ROOT FRONTIER SYSTEMS — website request',source_site:'rootfrontier.systems',source_page:location.origin+location.pathname,language:language(),person:document.getElementById('person').value.trim(),reply_contact:document.getElementById('contact').value.trim(),company:document.getElementById('company').value.trim(),field:document.getElementById('sector').value,requested_result:document.getElementById('requestType').value,package:document.getElementById('package').value,message:brief()})});
+const clearHandoff=()=>{document.getElementById('ideaHandoff').hidden=true;document.getElementById('ideaPreparedWA').removeAttribute('href')};form.addEventListener('input',clearHandoff);form.addEventListener('change',clearHandoff);document.querySelectorAll('[data-pack],[data-set-type],[data-set-vector]').forEach(button=>button.addEventListener('click',clearHandoff));actions.forEach(button=>button.disabled=false);
+document.getElementById('copy').addEventListener('click',function(){if(!valid())return;if(!navigator.clipboard||!navigator.clipboard.writeText){status.textContent=ui(2,"Используйте WhatsApp, почту или скопируйте данные вручную.","Please use WhatsApp or email, or copy the text manually.");return}navigator.clipboard.writeText(brief()).then(function(){status.textContent=ui(3,"Заявка скопирована.","Brief copied.")}).catch(function(){status.textContent=ui(4,"Не удалось скопировать — откройте WhatsApp.","Could not copy — try WhatsApp.")})});
+
+  // Carousel navigation: mouse, touch, keyboard, buttons and hero-sector shortcuts.
+  var carouselIds=['vectors','formats','example'], carStates={};
+  function carouselSetup(id){
+    var track=document.getElementById(id+'-track');
+    if(!track)return;
+    var cards=Array.from(track.querySelectorAll('.carSlide'));
+    var counter=document.getElementById(id+'-counter');
+    var prev=document.querySelector('[data-carousel-prev="'+id+'"]');
+    var next=document.querySelector('[data-carousel-next="'+id+'"]');
+    var state={track:track,cards:cards,counter:counter,prev:prev,next:next,index:0};
+    carStates[id]=state;
+    function nearestIndex(){
+      var left=track.scrollLeft,idx=0,dist=Infinity;
+      cards.forEach(function(card,i){var d=Math.abs(card.offsetLeft-cards[0].offsetLeft-left);if(d<dist){dist=d;idx=i}});
+      return idx;
+    }
+    function renderIndex(i){
+      state.index=Math.max(0,Math.min(i,cards.length-1));
+      counter.textContent=String(state.index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+      prev.disabled=state.index===0;next.disabled=state.index===cards.length-1;
+    }
+    function goTo(i){
+      i=Math.max(0,Math.min(i,cards.length-1));
+      track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      renderIndex(i);
+    }
+    state.goTo=goTo;
+    prev.addEventListener('click',function(){goTo(state.index-1)});
+    next.addEventListener('click',function(){goTo(state.index+1)});
+    track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();goTo(state.index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();goTo(state.index-1)}});
+    var raf=0;
+    track.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){renderIndex(nearestIndex());raf=0})},{passive:true});
+    window.addEventListener('resize',function(){goTo(state.index)},{passive:true});
+    renderIndex(0);
+  }
+  carouselIds.forEach(carouselSetup);
+  function revealBrief(id,val){
+    var select=document.getElementById(id);
+    if(select)select.value=val;
+    document.getElementById('brief').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(select)select.focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-vector-index]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var idx=parseInt(btn.getAttribute('data-vector-index'),10);
+      document.getElementById('vectors').scrollIntoView({behavior:'smooth'});
+      if(carStates.vectors)carStates.vectors.goTo(idx);
+    });
+  });
+  document.querySelectorAll('[data-set-vector]').forEach(function(btn){btn.addEventListener('click',function(){revealBrief('sector',btn.getAttribute('data-set-vector'))})});
+  document.querySelectorAll('[data-set-type]').forEach(function(btn){btn.addEventListener('click',function(){revealBrief('requestType',btn.getAttribute('data-set-type'))})});
+})();
+</script>
+<nav aria-label="Languages" style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:18px auto;max-width:1180px;padding:0 16px"><a data-rfs-static-language href="/ideas/?lang=en" hreflang="en" lang="en">English</a><a data-rfs-static-language href="/ideas/ru/" hreflang="ru" lang="ru">Русский</a><a data-rfs-static-language href="/ideas/zh/" hreflang="zh" lang="zh">简体中文</a><a data-rfs-static-language href="/ideas/ja/" hreflang="ja" lang="ja">日本語</a><a data-rfs-static-language href="/ideas/ko/" hreflang="ko" lang="ko">한국어</a><a data-rfs-static-language href="/ideas/de/" hreflang="de" lang="de">Deutsch</a><a data-rfs-static-language href="/ideas/fr/" hreflang="fr" lang="fr">Français</a><a data-rfs-static-language href="/ideas/es/" hreflang="es" lang="es">Español</a><a data-rfs-static-language href="/ideas/pt/" hreflang="pt" lang="pt">Português</a><a data-rfs-static-language href="/ideas/ar/" hreflang="ar" lang="ar">العربية</a><a data-rfs-static-language href="/ideas/tr/" hreflang="tr" lang="tr">Türkçe</a><a data-rfs-static-language href="/ideas/hi/" hreflang="hi" lang="hi">हिन्दी</a></nav></body>
+</html>
