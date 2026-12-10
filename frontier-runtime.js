@@ -94,7 +94,16 @@ const preserveContactLanguageContext=()=>{
     }catch(err){}
   });
 };
-const setupLanguageLinks=()=>{preserveContactLanguageContext();document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.hasAttribute("data-rfs-static-language"))return;try{const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname||u.searchParams.has("lang"))return;const l=preferredLanguage();if(!supported.includes(l))return;u.searchParams.set("lang",l);a.href=u.href}catch(err){}},true)};
+/* Prefer existing, indexable language-specific paths over parameter aliases.
+   Do not invent language paths for query-only sections (e.g. cases/project-lab).
+   Keep all product, source and other routing parameters and fragments intact. */
+const setupLanguageLinks=()=>{preserveContactLanguageContext();document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.hasAttribute("data-rfs-static-language"))return;try{const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;const explicit=u.searchParams.get("lang"),l=supported.includes(explicit)?explicit:preferredLanguage();if(!supported.includes(l))return;
+const base=u.pathname.replace(/index\.html$/,"").replace(/\/$/,"")||"/";
+const localizedSections=new Set(["/","/contact","/solutions","/ideas","/enterprise-ai","/frontier-programs","/system-programs","/albert-stoll"]);
+if(localizedSections.has(base)&&l!=="en"){if(u.pathname===location.pathname&&!explicit)return;u.pathname=(base==="/"?"/home":base)+"/"+l+"/";u.searchParams.delete("lang");a.href=u.href;return;}
+if(u.pathname===location.pathname||u.searchParams.has("lang"))return;
+if(/^\/(?:home|contact|solutions|ideas|enterprise-ai|frontier-programs|system-programs|albert-stoll)\/[a-z]{2}\/$/.test(u.pathname)||/^\/problems\/[a-z]{2}\//.test(u.pathname))return;
+u.searchParams.set("lang",l);a.href=u.href}catch(err){}},true)};
 const boot=()=>{injectStyles();if(!/^\/contact(?:\/|$)/.test(location.pathname))setupDirectContact();setupViewport();setupReducedMotion();setupTheme();setupLanguage();setupLanguageLinks();setupAnchorMotion();setupCommand();setupPointer();document.documentElement.dataset.frontierRuntime="1.1"};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 window.FrontierRuntime={version:"1.1",supportedLanguages:supported,detectLanguage:detect,setLanguage,applyTheme,currentTheme};
