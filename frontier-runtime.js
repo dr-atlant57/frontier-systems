@@ -78,7 +78,23 @@ const setupDirectContact=()=>{
   const update=()=>{const lang=preferredLanguage();const label=labels[lang]||labels.en;link.textContent=label;link.href="/contact/?lang="+encodeURIComponent(lang)+"#inquiry";link.setAttribute("aria-label",label)};
   document.addEventListener("frontier:language",update);update();
 };
-const setupLanguageLinks=()=>{document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.hasAttribute("data-rfs-static-language"))return;try{const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname||u.searchParams.has("lang"))return;const l=preferredLanguage();if(!supported.includes(l))return;u.searchParams.set("lang",l);a.href=u.href}catch(err){}},true)};
+/* Preserve commercial context when choosing a static contact-language page.
+   Only public routing context is copied; never form input or personal data. */
+const preserveContactLanguageContext=()=>{
+  if(!/^\/contact(?:\/|$)/.test(location.pathname))return;
+  const current=new URL(location.href),product=current.searchParams.get("product"),source=current.searchParams.get("source");
+  document.querySelectorAll("a[data-rfs-static-language][href]").forEach(a=>{
+    try{
+      const target=new URL(a.href,location.href);
+      if(target.origin!==current.origin||!/^\/contact(?:\/|$)/.test(target.pathname))return;
+      if(product)target.searchParams.set("product",product.slice(0,180));
+      if(["system-programs","frontier-programs"].includes(source))target.searchParams.set("source",source);
+      if(current.hash==="#inquiry"||product)target.hash="inquiry";
+      a.href=target.href;
+    }catch(err){}
+  });
+};
+const setupLanguageLinks=()=>{preserveContactLanguageContext();document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||a.hasAttribute("download")||a.hasAttribute("data-rfs-static-language"))return;try{const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol)||u.pathname===location.pathname||u.searchParams.has("lang"))return;const l=preferredLanguage();if(!supported.includes(l))return;u.searchParams.set("lang",l);a.href=u.href}catch(err){}},true)};
 const boot=()=>{injectStyles();if(!/^\/contact(?:\/|$)/.test(location.pathname))setupDirectContact();setupViewport();setupReducedMotion();setupTheme();setupLanguage();setupLanguageLinks();setupAnchorMotion();setupCommand();setupPointer();document.documentElement.dataset.frontierRuntime="1.1"};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 window.FrontierRuntime={version:"1.1",supportedLanguages:supported,detectLanguage:detect,setLanguage,applyTheme,currentTheme};
