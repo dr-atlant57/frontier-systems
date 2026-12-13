@@ -1,0 +1,37 @@
+name: RFS publication QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'qa/**']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check publication inventory and Atlas localization
+        run: node scripts/audit-publication.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve candidate and test desktop/mobile locally
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/rfs-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8765/ -o /dev/null
+          node scripts/browser-publication.mjs
