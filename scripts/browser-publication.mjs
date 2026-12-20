@@ -118,6 +118,62 @@ try{
     }
    }catch(e){failures.push({device:size.name,path,issue:e.message});}
   }
+
+  // Exercise the same fallback on all three commercial forms in every language.
+  // Intercept transport before any request leaves the browser; never send test messages.
+  const endpoint="https://formsubmit.co/ajax/rootfrontier.office@gmail.com";
+  const cors={"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type, accept"};
+  const forms=[
+    {section:"contact",person:"#rfsPerson",reply:"#rfsReply",task:"#rfsTask",consent:"#rfsConsent",send:"#rfsSend",status:"#rfsStatus"},
+    {section:"enterprise-ai",person:"#person",reply:"#reply",task:"#problem",consent:"#leadConsent",send:"#emailLead",status:"#leadStatus",need:"#need"},
+    {section:"ideas",person:"#person",reply:"#contact",task:"#goal",consent:"#consent",send:"#email",status:"#status"}
+  ];
+  let requests=[],accept=false;
+  await page.route(endpoint,async route=>{
+    if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:cors});return;}
+    requests.push(route.request().postDataJSON());
+    await route.fulfill({status:accept?200:503,headers:cors,contentType:"application/json",body:JSON.stringify({success:accept})});
+  });
+  for(const lang of languages)for(const f of forms){
+    current="/"+f.section+"/"+(lang==="en"?"?lang=en":lang+"/");
+    try{
+      await verify(page,current,lang);requests=[];accept=false;
+      await page.locator(f.person).fill("RFS QA Synthetic");
+      await page.locator(f.reply).fill("qa@example.invalid");
+      await page.locator(f.task).fill("Synthetic fallback regression — never send.");
+      if(f.need)await page.locator(f.need).selectOption({index:1});
+      await page.locator(f.consent).check();
+      await page.locator(f.send).click();
+      const panel=page.locator("[data-rfs-fallback]");
+      await panel.waitFor({state:"visible",timeout:10000});
+      assert(requests.length===1,"Expected one mock failure request");
+      const id=requests[0].request_id;
+      assert(!!id,"No request reference");
+      const draft=await panel.locator("textarea").inputValue();
+      assert(draft.includes(id)&&draft.includes("qa@example.invalid")&&draft.includes("Synthetic fallback regression"),"Fallback lost submitted data");
+      const mail=await panel.locator("[data-rfs-email-draft]").getAttribute("href");
+      const wa=await panel.locator("[data-rfs-whats-app-draft],[data-rfs-whatsapp-draft]").getAttribute("href");
+      assert(mail.startsWith("mailto:rootfrontier.office@gmail.com?")&&decodeURIComponent(mail).includes(id),"Email fallback route/reference invalid");
+      assert(wa.startsWith("https://wa.me/996998066098?")&&decodeURIComponent(wa).includes(id),"WhatsApp fallback route/reference invalid");
+      assert(await page.locator(f.task).inputValue()==="Synthetic fallback regression — never send.","Original form lost its draft");
+      // Retry the unchanged request; reference must remain stable; failure still does not imply acceptance.
+      await page.locator(f.send).click();
+      await panel.waitFor({state:"visible",timeout:10000});
+      assert(requests.length===2&&requests[1].request_id===id,"Retry changed reference or duplicated a call unexpectedly");
+      await page.locator(f.task).fill("Synthetic accepted regression — never send.");
+      assert(await panel.count()===0,"Stale fallback remains after editing");
+      accept=true;await page.locator(f.send).click();
+      await page.waitForFunction(()=>!document.querySelector("[data-rfs-fallback]")&&Array.from(document.querySelectorAll("button")).some(b=>!b.disabled&&["rfsSend","emailLead","email"].includes(b.id)));
+      assert(requests.length===3&&requests[2].request_id!==id,"Changed submission did not create a new reference");
+      assert(await panel.count()===0,"Fallback appeared for an accepted request");
+      if(lang==="en"&&f.section==="contact"){
+        accept=false;const long="Long synthetic request — "+"x".repeat(2500);await page.locator(f.task).fill(long);await page.locator(f.send).click();await panel.waitFor({state:"visible",timeout:10000});
+        assert((await panel.locator("textarea").inputValue()).includes(long),"Long fallback lost content");
+        assert((await panel.locator("[data-rfs-email-draft]").getAttribute("href")).length<1800,"Long mailto route exceeds safe draft length");
+      }
+    }catch(e){failures.push({device:size.name,path:current,issue:"Commercial fallback: "+e.message});}
+  }
+  await page.unroute(endpoint);
   await context.close();
  }
 }finally{await browser.close();}
