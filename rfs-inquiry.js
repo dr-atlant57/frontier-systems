@@ -51,7 +51,7 @@ function registryNotice(form){
  const label=consent.closest("label")||consent.parentElement;label.before(notice);
  const update=()=>{notice.textContent=registryText(document.documentElement.lang)[0]};update();
  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- const trap=document.createElement("input");trap.type="text";trap.name="rfs_fax_verify";trap.tabIndex=-1;trap.autocomplete="off";trap.setAttribute("aria-hidden","true");trap.style.cssText="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;pointer-events:none";form.append(trap);
+ const trap=document.createElement("input");trap.type="text";trap.name="rfs_fax_verify";trap.tabIndex=-1;trap.autocomplete="off";trap.setAttribute("aria-hidden","true");trap.style.cssText="position:fixed;top:0;left:0;right:auto;bottom:auto;width:1px!important;min-width:0!important;max-width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;margin:0!important;clip-path:inset(50%);overflow:hidden;opacity:0;pointer-events:none";form.append(trap);
  return {ready:()=>notice.isConnected&&consent.checked,hp:()=>trap.value};
 }
 function newReference(){
