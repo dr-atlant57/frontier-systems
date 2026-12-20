@@ -73,6 +73,14 @@ try{
     assert(await atlas.getAttribute("href")==="/problems/"+l+"/","Wrong Atlas language route");
    }catch(e){failures.push({device:size.name,path:current,issue:e.message});}
   }
+  const registryEndpoint="https://kfpnbbbpietftmoasomx.supabase.co/functions/v1/rfs-intake";
+  let registryAccept=false,registryWrongRef=false,registryRequests=[];
+  const registryCors={"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type, apikey"};
+  await page.route(registryEndpoint,async route=>{
+    if(route.request().method()==="OPTIONS"){await route.fulfill({status:204,headers:registryCors});return;}
+    const data=route.request().postDataJSON();registryRequests.push(data);
+    await route.fulfill({status:registryAccept?200:503,headers:registryCors,contentType:"application/json",body:JSON.stringify({registered:registryAccept,request_id:registryWrongRef?"wrong-reference":data.request_id})});
+  });
   for(const path of ["/","/solutions/","/cases/","/albert-stoll/","/contact/"]){
    current=path;
    try{
@@ -96,7 +104,7 @@ try{
      await page.locator("#rfsConsent").check();
      await page.locator("#rfsSend").click();
      assert(await page.locator("#rfsReply").evaluate(e=>!e.validity.valid),"Invalid reply contact accepted");
-     assert(requests.length===0,"Invalid data reached transport");
+     assert(requests.length===0&&registryRequests.length===0,"Invalid data reached transport");
      await page.locator("#rfsReply").fill("qa@example.invalid");
      await page.locator("#rfsSend").click();
      await page.waitForFunction(()=>document.getElementById("rfsStatus").textContent.includes("Ref:"));
@@ -126,7 +134,7 @@ try{
   const forms=[
     {section:"contact",person:"#rfsPerson",reply:"#rfsReply",task:"#rfsTask",consent:"#rfsConsent",send:"#rfsSend",status:"#rfsStatus"},
     {section:"enterprise-ai",person:"#person",reply:"#reply",task:"#problem",consent:"#leadConsent",send:"#emailLead",status:"#leadStatus",need:"#need"},
-    {section:"ideas",person:"#person",reply:"#contact",task:"#goal",consent:"#consent",send:"#email",status:"#status"}
+    {section:"ideas",person:"#person",reply:"#contact",task:"#goal",consent:"#consent",send:"#email",status:"#formStatus"}
   ];
   let requests=[],accept=false;
   await page.route(endpoint,async route=>{
@@ -137,7 +145,9 @@ try{
   for(const lang of languages)for(const f of forms){
     current="/"+f.section+"/"+(lang==="en"?"?lang=en":lang+"/");
     try{
-      await verify(page,current,lang);requests=[];accept=false;
+      const metrics=await verify(page,current,lang);assert(metrics.scroll<=metrics.width+8,"Commercial form overflow: "+metrics.scroll+" > "+metrics.width+" "+JSON.stringify(metrics.offenders));requests=[];accept=false;registryRequests=[];registryAccept=false;registryWrongRef=false;
+      assert(await page.locator("[data-rfs-registry-notice]").isVisible(),"Missing registry disclosure");
+      assert((await page.locator("[data-rfs-registry-notice]").textContent()).includes("Supabase"),"Missing provider disclosure");
       await page.locator(f.person).fill("RFS QA Synthetic");
       await page.locator(f.reply).fill("qa@example.invalid");
       await page.locator(f.task).fill("Synthetic fallback regression — never send.");
@@ -149,6 +159,7 @@ try{
       assert(requests.length===1,"Expected one mock failure request");
       const id=requests[0].request_id;
       assert(!!id,"No request reference");
+      assert(registryRequests.length===1&&registryRequests[0].request_id===id&&registryRequests[0].registry_consent===true&&registryRequests[0].consent_version==="rfs-intake-2026-12-21-v1","Registry did not receive the same reference and consent");
       const draft=await panel.locator("textarea").inputValue();
       assert(draft.includes(id)&&draft.includes("qa@example.invalid")&&draft.includes("Synthetic fallback regression"),"Fallback lost submitted data");
       const mail=await panel.locator("[data-rfs-email-draft]").getAttribute("href");
@@ -159,13 +170,33 @@ try{
       // Retry the unchanged request; reference must remain stable; failure still does not imply acceptance.
       await page.locator(f.send).click();
       await panel.waitFor({state:"visible",timeout:10000});
-      assert(requests.length===2&&requests[1].request_id===id,"Retry changed reference or duplicated a call unexpectedly");
+      assert(requests.length===2&&requests[1].request_id===id&&registryRequests.length===2&&registryRequests[1].request_id===id,"Retry changed reference or duplicated a call unexpectedly");
       await page.locator(f.task).fill("Synthetic accepted regression — never send.");
       assert(await panel.count()===0,"Stale fallback remains after editing");
       accept=true;await page.locator(f.send).click();
       await page.waitForFunction(()=>!document.querySelector("[data-rfs-fallback]")&&Array.from(document.querySelectorAll("button")).some(b=>!b.disabled&&["rfsSend","emailLead","email"].includes(b.id)));
       assert(requests.length===3&&requests[2].request_id!==id,"Changed submission did not create a new reference");
       assert(await panel.count()===0,"Fallback appeared for an accepted request");
+      // Primary registration is independently authoritative when email fails.
+      accept=false;registryAccept=true;
+      await page.locator(f.task).fill("Synthetic registered regression — never send.");
+      await page.locator(f.send).click();
+      await page.waitForFunction(sel=>!document.querySelector(sel).disabled,f.send);
+      assert(requests.length===4&&registryRequests.length===4,"Expected one request in each channel");
+      const registeredId=registryRequests[3].request_id;
+      assert(registeredId===requests[3].request_id&&registeredId!==id,"Primary and secondary references differ");
+      const statusText=await page.locator(f.status).textContent();
+      assert(statusText===await page.evaluate(i=>RFSInquiry.message(document.documentElement.lang,"registered",i),registeredId),"Wrong registered success status");
+      assert(await panel.count()===0,"Fallback appeared despite confirmed registration");
+      await page.locator(f.send).click();
+      assert(requests.length===4&&registryRequests.length===4,"Registered duplicate reached transport");
+      assert(await page.locator(f.status).textContent()===await page.evaluate(i=>RFSInquiry.message(document.documentElement.lang,"registered_duplicate",i),registeredId),"Wrong registered duplicate status");
+      if(lang==="en"&&f.section==="contact"){
+        registryWrongRef=true;await page.locator(f.task).fill("Mismatched reference verification only");await page.locator(f.send).click();
+        await panel.waitFor({state:"visible",timeout:10000});assert((await panel.locator("textarea").inputValue()).includes("Mismatched reference"),"False registry acknowledgement");
+        registryWrongRef=false;
+      }
+      registryAccept=false;
       if(lang==="en"&&f.section==="contact"){
         accept=false;const long="Long synthetic request — "+"x".repeat(2500);await page.locator(f.task).fill(long);await page.locator(f.send).click();await panel.waitFor({state:"visible",timeout:10000});
         assert((await panel.locator("textarea").inputValue()).includes(long),"Long fallback lost content");
@@ -174,6 +205,7 @@ try{
     }catch(e){failures.push({device:size.name,path:current,issue:"Commercial fallback: "+e.message});}
   }
   await page.unroute(endpoint);
+  await page.unroute(registryEndpoint);
   await context.close();
  }
 }finally{await browser.close();}
