@@ -145,7 +145,7 @@ try{
   for(const lang of languages)for(const f of forms){
     current="/"+f.section+"/"+(lang==="en"?"?lang=en":lang+"/");
     try{
-      await verify(page,current,lang);requests=[];accept=false;registryRequests=[];registryAccept=false;registryWrongRef=false;
+      const metrics=await verify(page,current,lang);assert(metrics.scroll<=metrics.width+8,"Commercial form overflow: "+metrics.scroll+" > "+metrics.width+" "+JSON.stringify(metrics.offenders));requests=[];accept=false;registryRequests=[];registryAccept=false;registryWrongRef=false;
       assert(await page.locator("[data-rfs-registry-notice]").isVisible(),"Missing registry disclosure");
       assert((await page.locator("[data-rfs-registry-notice]").textContent()).includes("Supabase"),"Missing provider disclosure");
       await page.locator(f.person).fill("RFS QA Synthetic");
