@@ -38,7 +38,11 @@ for(const p of html){
   if(!title)errors.push("Missing title: "+p);else{const key=title.toLowerCase().replace(/\s+/g," ");titleMap.set(key,[...(titleMap.get(key)??[]),p]);}
   if(!description)warnings.push("Missing description: "+p);
   if(title.length>60)warnings.push("Long title ("+title.length+"): "+p);
-  if(description&&(description.length<70||description.length>160))warnings.push("Description length ("+description.length+"): "+p);
+  // Length is an editorial heuristic, not a ranking or indexing requirement.
+  // CJK copy conveys comparable information in fewer characters. Review semantics, not artificial padding.
+  const lang=(s.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1]??"en").split("-")[0].toLowerCase();
+  const minDescription={zh:25,ja:35,ko:40}[lang]??70;
+  if(description&&(description.length<minDescription||description.length>160))warnings.push("Description length ("+description.length+", "+lang+"): "+p);
   if(canon.length!==1||norm(canon[0])!==p)warnings.push("Review canonical: "+p);
   if(/\bnoindex\b/i.test(robots))errors.push("Noindex URL listed in sitemap: "+p);
  }
