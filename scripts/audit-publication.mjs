@@ -31,6 +31,10 @@ for(const p of html){
  const robots=tags.find(t=>t.name==="robots")?.content??"";
  metadata.set(p,{canon,alternate,title,description,robots});
  if(listed.has(p)){
+  const rawDescriptions=[...head.matchAll(/<meta\s+name\s*=\s*["']description["']/gi)].length;
+  const rawOgDescriptions=[...head.matchAll(/<meta\s+property\s*=\s*["']og:description["']/gi)].length;
+  if(rawDescriptions>1||rawOgDescriptions>1)errors.push("Duplicated or nested description markup: "+p);
+  if(description.includes("<meta")||description.includes("<link"))errors.push("Malformed description content: "+p);
   if(!title)errors.push("Missing title: "+p);else{const key=title.toLowerCase().replace(/\s+/g," ");titleMap.set(key,[...(titleMap.get(key)??[]),p]);}
   if(!description)warnings.push("Missing description: "+p);
   if(title.length>60)warnings.push("Long title ("+title.length+"): "+p);
