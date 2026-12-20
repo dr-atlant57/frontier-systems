@@ -11,8 +11,8 @@ async function verify(page,path,language){
   const response=await page.goto(base+path,{waitUntil:"domcontentloaded",timeout:30000});
   assert(response?.ok(),"HTTP "+response?.status()+" "+path);
   await page.locator("h1").first().waitFor({state:"visible",timeout:10000});
-  if(language)await page.waitForFunction(l=>document.documentElement.lang===l,language,{timeout:10000});
-  const metrics=await page.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,width:document.documentElement.clientWidth,scroll:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)}));
+  if(language)await page.waitForFunction(l=>document.documentElement.lang.toLowerCase().split('-')[0]===l,language,{timeout:10000});
+  const metrics=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {lang:document.documentElement.lang,dir:document.documentElement.dir,width,scroll:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>width+8||r.left< -8)}).slice(0,8).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,80),width:Math.round(e.getBoundingClientRect().width)}))}});
   visits++;
   if(metrics.scroll>metrics.width+8)observations.push({path,issue:"horizontal overflow",...metrics});
   return metrics;
@@ -40,11 +40,20 @@ try{
     const dossier=page.locator('main a[href^="/problems/'+l+'/"]').filter({hasText:/./});
     const routes=await dossier.evaluateAll(els=>els.map(a=>a.getAttribute("href")).filter(h=>h&&/^\/problems\/[^/]+\/[^/]+\/$/.test(h)));
     assert(routes.length>=20,"Fewer than 20 linked dossiers: "+routes.length);
-    current=routes[0];
-    await verify(page,current,l);
+    for(const route of (size.name==="desktop"?[...new Set(routes)]:routes.slice(0,1))){current=route;await verify(page,current,l);}
    }catch(e){failures.push({device:size.name,path:current,issue:e.message});}
   }
-  for(const path of ["/","/solutions/","/project-lab/","/cases/","/albert-stoll/","/contact/"]){
+  for(const l of languages){
+   current="/project-lab/?lang="+l;
+   try{
+    const m=await verify(page,current,l);
+    assert(m.scroll<=m.width+8,"Store overflow: "+m.scroll+" > "+m.width+" "+JSON.stringify(m.offenders));
+    assert(await page.locator('[data-store-lang="'+l+'"] .rfs-store').isVisible(),"Localized catalog missing");
+    const atlas=page.locator("#rfsStoreAtlas");
+    assert(await atlas.getAttribute("href")==="/problems/"+l+"/","Wrong Atlas language route");
+   }catch(e){failures.push({device:size.name,path:current,issue:e.message});}
+  }
+  for(const path of ["/","/solutions/","/cases/","/albert-stoll/","/contact/"]){
    current=path;
    try{
     await verify(page,path);

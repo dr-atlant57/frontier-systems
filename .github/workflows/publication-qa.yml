@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - name: Check publication inventory and Atlas localization
         run: node scripts/audit-publication.mjs
+      - name: Check static internal links and local resources
+        run: python3 scripts/audit-links.py
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
