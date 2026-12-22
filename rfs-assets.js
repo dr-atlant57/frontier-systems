@@ -755,11 +755,216 @@ const layouts={
  circular:'85 48 235 48 235 116 85 116|01122330',
  duplication:'54 82 160 82 253 43 253 121|011213'
 };
+const five=['fiohpr'];
+function sceneArt(id){
+ const n=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join('');
+ const d=(p,c='none',s='none',w=1)=>'<path d="'+p+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const group=(t,html,cl='')=>'<g transform="'+t+'" class="'+cl+'">'+html+'</g>';
+ const part=(i,html)=>group('',html,'part k'+i);
+ const line=(p,c,w=3)=>d(p,'none',c,w);
+ if(id==='fiohpr'){
+  const portrait='M74 340Q173 293 156 256C139 219 88 180 115 104C147 11 275 18 308 99L313 133L340 167Q345 176 321 179L321 196L309 201L317 208L311 220Q313 248 291 248L251 242Q235 288 311 340Z';
+  return box(0,0,600,340,'#f6eddb')+dot(175,169,145,'#e9c880')+dot(175,169,128,'#fae8b9')+d(portrait,'#163f3b')+
+   n(9,i=>line('M'+(92+i*15)+' 340Q'+(224+i*10)+' 266 173 180T'+(247+i*6)+' '+(70+i*6),'#4b8a7b',1.5))+
+   [[535,48],[486,119],[548,212],[472,292]].map(([x,y],i)=>{
+    const c=['#b34831','#ab7429','#138376','#275476'][i];
+    return part(i,line('M201 164C300 '+[16,72,186,260][i]+' 368 '+y+' '+x+' '+y,c,5)+dot(x,y,24,c)+dot(x,y-7,6,'#fff7dc')+d('M'+(x-12)+' '+(y+12)+'q12 -26 24 0Z','#fff7dc'))}).join('')+dot(201,164,12,'#ffecb1')
+ }
+return ''
+}
+const shortNames={
+ "ru": [
+  "Вопрос,Знания,Траектории,Программа",
+  "Карта сети,Ремонт,История,Затраты",
+  "Задача,Дубли,Проверка,Роли",
+  "Развилки,Потери,Маржа,Капитал",
+  "Сезоны,Модули,Команды,Форматы",
+  "Исследовательская гипотеза",
+  "Условная карта",
+  "Сборка функций",
+  "Два сценария",
+  "Эскиз пространства"
+ ],
+ "en": [
+  "Question,Knowledge,Paths,Programme",
+  "Network,Repairs,History,Cost",
+  "Brief,Overlap,Review,Roles",
+  "Options,Loss,Margin,Capital",
+  "Seasons,Modules,Teams,Formats",
+  "Research hypothesis",
+  "Illustrative map",
+  "Functional assembly",
+  "Two scenarios",
+  "Spatial concept"
+ ],
+ "de": [
+  "Frage,Wissen,Wege,Programm",
+  "Netz,Wartung,Verlauf,Kosten",
+  "Auftrag,Doppelarbeit,Prüfung,Rollen",
+  "Optionen,Verlust,Marge,Kapital",
+  "Saison,Module,Teams,Formate",
+  "Hypothese",
+  "Modellkarte",
+  "Zusammenspiel",
+  "Zwei Szenarien",
+  "Raumkonzept"
+ ],
+ "fr": [
+  "Question,Savoir,Parcours,Programme",
+  "Réseau,Entretien,Historique,Coût",
+  "Mission,Doublons,Contrôle,Rôles",
+  "Choix,Perte,Marge,Capital",
+  "Saisons,Modules,Équipes,Formats",
+  "Hypothèse",
+  "Carte illustrative",
+  "Assemblage",
+  "Deux scénarios",
+  "Concept spatial"
+ ],
+ "es": [
+  "Pregunta,Saber,Rutas,Programa",
+  "Red,Obras,Historial,Coste",
+  "Tarea,Duplicados,Revisión,Roles",
+  "Opciones,Pérdida,Margen,Capital",
+  "Temporada,Módulos,Equipos,Formatos",
+  "Hipótesis",
+  "Mapa ilustrativo",
+  "Ensamblaje",
+  "Dos escenarios",
+  "Concepto espacial"
+ ],
+ "pt": [
+  "Questão,Saber,Percursos,Programa",
+  "Rede,Obras,Histórico,Custo",
+  "Tarefa,Duplicação,Revisão,Funções",
+  "Opções,Perda,Margem,Capital",
+  "Estações,Módulos,Equipas,Formatos",
+  "Hipótese",
+  "Mapa ilustrativo",
+  "Montagem",
+  "Dois cenários",
+  "Conceito espacial"
+ ],
+ "ar": [
+  "سؤال,معرفة,مسارات,برنامج",
+  "شبكة,صيانة,سجل,تكلفة",
+  "المهمة,التكرار,التحقق,الأدوار",
+  "خيارات,خسارة,هامش,رأس المال",
+  "المواسم,الوحدات,الفرق,الأنشطة",
+  "فرضية",
+  "خريطة توضيحية",
+  "تجميع الوظائف",
+  "سيناريوهان",
+  "تصور مكاني"
+ ],
+ "zh": [
+  "问题,知识,路径,计划",
+  "管网,维修,历史,成本",
+  "任务,重复,核验,分工",
+  "选择,损失,利润,资本",
+  "季节,模块,团队,业态",
+  "研究假设",
+  "示意图",
+  "功能组合",
+  "两种情景",
+  "空间构想"
+ ],
+ "ja": [
+  "問い,知識,経路,計画",
+  "管網,修理,履歴,費用",
+  "依頼,重複,検証,役割",
+  "選択肢,損失,利益,資本",
+  "季節,施設,チーム,用途",
+  "研究仮説",
+  "模式図",
+  "機能の組合せ",
+  "二つのシナリオ",
+  "空間構想"
+ ],
+ "ko": [
+  "질문,지식,경로,계획",
+  "배관망,정비,이력,비용",
+  "과제,중복,검증,역할",
+  "선택,손실,마진,자본",
+  "계절,모듈,팀,용도",
+  "연구 가설",
+  "개념도",
+  "기능 조합",
+  "두 시나리오",
+  "공간 구상"
+ ],
+ "tr": [
+  "Soru,Bilgi,Yollar,Program",
+  "Şebeke,Onarım,Geçmiş,Maliyet",
+  "Görev,Tekrar,Kontrol,Roller",
+  "Seçim,Kayıp,Marj,Sermaye",
+  "Mevsim,Modüller,Ekipler,Biçimler",
+  "Hipotez",
+  "Örnek harita",
+  "İşlevler",
+  "İki senaryo",
+  "Mekân tasarımı"
+ ],
+ "hi": [
+  "प्रश्न,ज्ञान,पथ,कार्यक्रम",
+  "नेटवर्क,मरम्मत,इतिहास,लागत",
+  "कार्य,दोहराव,जाँच,भूमिका",
+  "विकल्प,हानि,मार्जिन,पूँजी",
+  "मौसम,इकाइयाँ,दल,प्रारूप",
+  "परिकल्पना",
+  "सांकेतिक मानचित्र",
+  "कार्य संयोजन",
+  "दो परिदृश्य",
+  "स्थान की अवधारणा"
+ ]
+};
+function feature(id,host,items,title){
+ const panel=doc.createElement('div');panel.className='rf-feature rf-'+id;
+ const names=shortNames[lang()],slot=five.indexOf(id);
+ panel.innerHTML='<div class="rf-art"><svg aria-hidden="true" viewBox="0 0 600 340">'+sceneArt(id)+'</svg></div><div class="rf-guide"><strong></strong><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div></div>';
+ const bar=panel.querySelector('.rf-steps'),message=panel.querySelector('.rf-caption');
+ panel.querySelector('strong').textContent=names[slot+5]||title;
+ function choose(i){
+  panel.dataset.choice=i;
+  bar.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  message.textContent=items[i]
+ }
+ items.forEach((item,i)=>{
+  const b=doc.createElement('button');b.type='button';b.textContent=names[slot].split(',')[i];b.setAttribute('aria-label',b.textContent+' · '+title+' · '+item);b.onclick=()=>choose(i);bar.append(b)
+ });
+ choose(id==='superagent'?3:0);
+ if(host.classList.contains('rfs-shell')){
+  host.dataset.exemplar=id;
+  if(id==='soma'||id==='fiohpr')host.prepend(panel);else host.append(panel)
+ }else host.append(panel)
+}
+function compose(main,id,host,actions,brief,nav){
+ main.dataset.exemplar=id;main.classList.add('rf-study');
+ const headline=main.querySelector('h1'),sub=headline.nextElementSibling,meta=headline.previousElementSibling;
+ const lead=doc.createElement('div'),copy=doc.createElement('div');lead.className='rf-lead';copy.className='rf-title';
+ main.prepend(lead);copy.append(meta,headline,sub);lead.append(copy,host);
+ if(id==='water')copy.append(nav);
+ if(id==='superagent')copy.append(brief);
+ if(id==='soma')lead.prepend(host);
+ if(id==='business'){
+  const a=main.querySelector('.rf-model'),b=a.cloneNode(true),pair=doc.createElement('div');
+  pair.className='rf-pair';a.querySelector('legend').append(' A');b.querySelector('legend').append(' B');
+  const [x,y]=b.querySelectorAll('input'),out=b.querySelector('output'),label=out.textContent.split(' · ')[0];
+  b.oninput=()=>{
+   const u=x.valueAsNumber,v=y.valueAsNumber,k=Math.ceil(Number((u/v).toPrecision(14)));
+   out.textContent=label+' · '+(u>=0&&v>0&&Number.isSafeInteger(k)?new Intl.NumberFormat(lang()).format(k):'—')
+  };
+  pair.append(a,b);lead.after(pair)
+ }
+}
 function mapFor(id,host,items,title){
  const [coords,edges]=layouts[id].split('|'),v=coords.split(' ').map(Number);
  const exhibit=exhibits[id];
  const sequence=exhibit?[...exhibit.order].map(n=>Number(n)-1):[0,1,2,3];
  items=sequence.map(n=>items[n]);
+ if(five.includes(id))return feature(id,host,items,title);
  const points=items.map((_,i)=>v.slice(i*2,i*2+2));
  const accent=id==='water'?'#66dbff':id==='business'?'#ffd18a':id==='twinmind'?'#64f3cc':['#b7a5ff','#7ad6fc','#ffbb91','#8cf0cb'][Object.keys(layouts).indexOf(id)%4];
  const figure=doc.createElement('div');
@@ -926,6 +1131,7 @@ function explorePage(){
  actions.after(nav);
  mapFor(id,host,labels,h[0].textContent);
  if(pilots[id])addModel(id,h[1]);
+ if(five.includes(id))compose(main,id,host,actions,brief,nav);
  if(h.some(el=>'#'+el.id===location.hash))doc.getElementById(location.hash.slice(1)).scrollIntoView()
 }
 function addModel(id,heading){
@@ -1138,7 +1344,7 @@ mount()
  const flow=document.createElement('div');flow.className='rfs-flow';
  const header=document.createElement('strong');header.textContent=model[l];flow.append(header);
  const nodes=document.createElement('ol');flow.append(nodes);
- const parts=l==='ru'||l==='en'?flows[id][Number(l==='en')].split('/'):[page.dataset.profile?.split(' · ').pop()||page.querySelector('main>h2').textContent,factors[0].textContent,factors[2].textContent];
+ const parts=l==='ru'||l==='en'?flows[id][Number(l==='en')].split('/'):[page.dataset.profile?.split(' · ').pop()||page.querySelector('.rf-title h2,main>h2').textContent,factors[0].textContent,factors[2].textContent];
  for(const text of parts){const step=document.createElement('li');step.textContent=text;nodes.append(step)}
  page.querySelector('.rf-brief').after(flow);
  const steps=[...page.querySelectorAll('.rf-steps button')];

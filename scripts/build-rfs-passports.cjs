@@ -53,7 +53,7 @@ const build=(catalog,labels,pilots,book)=>{
 <link rel="canonical" href="${canonical}">
 ${langs.map(x=>'<link rel="alternate" hreflang="'+x+'" href="'+host+route(x)+'">').join('\n')}
 <link rel="alternate" hreflang="x-default" href="${host+base}">
-<link rel="stylesheet" href="/rfs-assets.css"><script defer src="/rfs-assets.js"></script>
+<link rel="stylesheet" href="/rfs-assets.css"><script defer src="/rfs-assets.js"></script>${id==="fiohpr"?'<script defer src="/fiohpr.js"></script>':""}
 </head><body class="rf-page">
 <nav class="rf-actions"><a href="/?lang=${l}">RFS</a><a href="/project-lab/?lang=${l}#asset-${id}">← Project Lab</a><a data-collection href="/project-lab/?lang=${l}#collection">${t[0]}</a><button id="appearance" aria-label="☀ / ☾">◐</button></nav>
 <nav>${langs.map(x=>'<a lang="'+x+'" hreflang="'+x+'" href="'+route(x)+'">'+x.toUpperCase()+'</a>').join(' · ')}</nav>

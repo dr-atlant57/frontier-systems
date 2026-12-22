@@ -1,0 +1,476 @@
+// FIOHPR public experience. Edits stay in memory until reload.
+(()=>{
+const main=document.querySelector('main[data-exemplar="fiohpr"]');
+if(!main)return;
+const lang=document.documentElement.lang,ru=lang==='ru',t=(a,b)=>ru?a:b;
+const catalog=ru?[
+ [
+  "Самостоятельность",
+  [
+   "Забочусь о себе",
+   "Организую свой день",
+   "Принимаю самостоятельные решения",
+   "Управляю временем",
+   "Поддерживаю порядок",
+   "Решаю бытовые вопросы",
+   "Распоряжаюсь деньгами",
+   "Планирую будущее"
+  ]
+ ],
+ [
+  "Семья и близкие",
+  [
+   "Сын или дочь",
+   "Родитель",
+   "Супруг или партнёр",
+   "Брат или сестра",
+   "Родственник",
+   "Забочусь о близких",
+   "Организую семейные дела",
+   "Наставник младших",
+   "Принимаю помощь от близких"
+  ]
+ ],
+ [
+  "Дружба и общение",
+  [
+   "Друг",
+   "Собеседник",
+   "Слушатель",
+   "Советчик",
+   "Помощник",
+   "Организатор встреч",
+   "Участник компании",
+   "Посредник в спорах",
+   "Знакомлюсь с новыми людьми"
+  ]
+ ],
+ [
+  "Работа и профессия",
+  [
+   "Исполнитель",
+   "Мастер своего дела",
+   "Специалист",
+   "Сотрудник команды",
+   "Самостоятельный работник",
+   "Организатор",
+   "Руководитель",
+   "Наставник",
+   "Эксперт",
+   "Консультант",
+   "Отвечаю за результат"
+  ]
+ ],
+ [
+  "Предпринимательство и управление",
+  [
+   "Предприниматель",
+   "Создатель своего дела",
+   "Продаю свои услуги",
+   "Переговорщик",
+   "Организатор команды",
+   "Управляю ресурсами",
+   "Автор новых продуктов",
+   "Принимаю сложные решения"
+  ]
+ ],
+ [
+  "Обучение и развитие",
+  [
+   "Ученик",
+   "Студент",
+   "Исследователь",
+   "Наблюдатель",
+   "Экспериментатор",
+   "Осваиваю практические навыки",
+   "Преподаватель",
+   "Передаю опыт"
+  ]
+ ],
+ [
+  "Творчество и самовыражение",
+  [
+   "Автор идей",
+   "Создатель",
+   "Дизайнер",
+   "Изобретатель",
+   "Музыкант",
+   "Художник",
+   "Рассказчик",
+   "Организатор творчества",
+   "Нахожу необычные решения"
+  ]
+ ],
+ [
+  "Движение и активность",
+  [
+   "Пешеход",
+   "Путешественник",
+   "Водитель",
+   "Любитель прогулок",
+   "Выполняю физическую работу",
+   "Танцую",
+   "Занимаюсь спортом",
+   "Участник активных игр",
+   "Исследую новые места"
+  ]
+ ],
+ [
+  "Общество и совместные дела",
+  [
+   "Сосед",
+   "Участник сообщества",
+   "Добровольный помощник",
+   "Организатор общественных дел",
+   "Представляю интересы других",
+   "Участник совместных проектов",
+   "Инициатор изменений"
+  ]
+ ],
+ [
+  "Образ жизни и личное пространство",
+  [
+   "Отдыхаю",
+   "Играю",
+   "Путешествую ради удовольствия",
+   "Провожу свободное время с удовольствием",
+   "Занимаюсь увлечениями",
+   "Исследую новое",
+   "Создаю собственные традиции",
+   "Выбираю свой образ жизни"
+  ]
+ ]
+]:[
+ [
+  "Independence",
+  [
+   "Self-care",
+   "Organise my day",
+   "Make my own decisions",
+   "Manage time",
+   "Keep things in order",
+   "Handle household matters",
+   "Manage money",
+   "Plan for the future"
+  ]
+ ],
+ [
+  "Family and loved ones",
+  [
+   "Son or daughter",
+   "Parent",
+   "Spouse or partner",
+   "Sibling",
+   "Relative",
+   "Care for loved ones",
+   "Organise family matters",
+   "Mentor younger relatives",
+   "Accept help from loved ones"
+  ]
+ ],
+ [
+  "Friendship and communication",
+  [
+   "Friend",
+   "Conversation partner",
+   "Listener",
+   "Adviser",
+   "Helper",
+   "Organise meetups",
+   "Group member",
+   "Mediate disputes",
+   "Meet new people"
+  ]
+ ],
+ [
+  "Work and profession",
+  [
+   "Task performer",
+   "Skilled practitioner",
+   "Specialist",
+   "Team member",
+   "Independent worker",
+   "Organiser",
+   "Leader",
+   "Mentor",
+   "Expert",
+   "Consultant",
+   "Take responsibility for results"
+  ]
+ ],
+ [
+  "Entrepreneurship and management",
+  [
+   "Entrepreneur",
+   "Start my own business",
+   "Sell my services",
+   "Negotiator",
+   "Team organiser",
+   "Manage resources",
+   "Create new products",
+   "Make difficult decisions"
+  ]
+ ],
+ [
+  "Learning and development",
+  [
+   "Learner",
+   "Student",
+   "Researcher",
+   "Observer",
+   "Experimenter",
+   "Learn practical skills",
+   "Teacher",
+   "Pass on experience"
+  ]
+ ],
+ [
+  "Creativity and expression",
+  [
+   "Generate ideas",
+   "Creator",
+   "Designer",
+   "Inventor",
+   "Musician",
+   "Artist",
+   "Storyteller",
+   "Organise creative work",
+   "Find unusual solutions"
+  ]
+ ],
+ [
+  "Movement and activity",
+  [
+   "Pedestrian",
+   "Traveller",
+   "Driver",
+   "Enjoy walking",
+   "Do physical work",
+   "Dancer",
+   "Play sports",
+   "Join active games",
+   "Explore new places"
+  ]
+ ],
+ [
+  "Community and collaboration",
+  [
+   "Neighbour",
+   "Community member",
+   "Volunteer",
+   "Organise community activities",
+   "Represent others",
+   "Join shared projects",
+   "Initiate change"
+  ]
+ ],
+ [
+  "Lifestyle and personal space",
+  [
+   "Rest",
+   "Play",
+   "Travel for pleasure",
+   "Enjoy leisure time",
+   "Pursue hobbies",
+   "Explore new things",
+   "Create traditions",
+   "Choose my lifestyle"
+  ]
+ ]
+];
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const panel=el('div',null,'fi');panel.lang=ru?'ru':'en';panel.dir='ltr';
+const actions=main.querySelector('.rf-actions'),old=main.querySelector('.rf-jump');
+const contact=actions.querySelector('a').href;
+function ask(label){
+ const a=el('a',label),dest=new URL(contact);
+ dest.searchParams.set('product','FIOHPR / HUMAN POTENTIAL — '+label);a.href=dest.href;return a
+}
+function section(id,title,info){
+ const s=el('section');s.id=id;s.tabIndex=-1;
+ const h=el('h2',title);s.append(h);if(info)s.append(el('p',info));panel.append(s);return s
+}
+function fold(parent,name,body){
+ const d=el('details');d.append(el('summary',name),el('p',body));parent.append(d);return d
+}
+const labels=t(['Управление','Профиль','Дерево ролей','Опыт','Практика','Институт','Участие'],['Control','Profile','Role tree','Case','Practice','Institute','Participate']);
+const nav=el('nav',null,'fi-nav');
+['control','profile','tree','case','practice','institute','join'].forEach((id,i)=>{const a=el('a',labels[i]);a.href='#'+id;nav.append(a)});
+const intro=el('div',null,'fi-entry');
+const mission=t('Институт развития и реализации человеческого потенциала','Human Potential Realization Institute');
+intro.append(el('strong','FIOHPR  ·  '+mission),el('h2',t('Способность есть. Что мешает ею воспользоваться?','You have the ability. What stands between you and using it?')),el('p',t('Один и тот же человек может уверенно вести встречу утром и с трудом подбирать слова вечером. Что изменилось за день, если знания остались прежними?','A person can lead a meeting in the morning and struggle to find words by evening. If their knowledge has not changed, what has?')));
+intro.append(el('p',t('Проект института исследует доступ к возможностям в конкретном состоянии. Человек сам выбирает нагрузку, роль и момент остановки. Участие в создании института открыто для обсуждения.','This proposed institute studies access to abilities in context. People choose their load, roles and when to stop. Founding participation is open for discussion.')));
+const hero=main.querySelector('.rf-lead');
+if(ru||lang==='en'){
+ const copy=hero.querySelector('.rf-title');copy.querySelector('h2')?.remove();copy.append(intro);
+ const primary=ask(t('Обсудить создание института','Discuss founding the institute'));primary.className='buy';actions.querySelector('a').replaceWith(primary);
+ actions.querySelector('[data-bookmark]').setAttribute('aria-label',t('Сохранить архитектуру FIOHPR','Save FIOHPR architecture'));
+}else panel.prepend(intro);
+const origin=el('p',t('По словам основателя, специалисты годами наблюдали изменения у тысяч людей. Это источник исследовательских вопросов. Институт задуман для описания методов, сопоставления наблюдений и обучения специалистов. Подтверждения единого эффекта для всех нет.','The founder reports years of practice and observations involving thousands of people. These observations motivate research questions. The proposed institute would document methods, compare observations and train practitioners. A uniform effect has not been established.'));
+panel.append(origin,nav);
+const control=section('control',t('Управление открывает выбор','Control makes room for choice'),t('Измените две нижние ветви. Это качественный рисунок модели CONTROL / POTENTIAL. Он не вычисляет состояние человека.','Adjust both lower branches. This CONTROL / POTENTIAL sketch illustrates a concept. It does not calculate a person’s state.'));
+const frame=el('div',null,'fi-split'),vector=el('div',null,'fi-vector'),controls=el('div');
+control.append(frame);frame.append(vector,controls);
+const pale='#f8efcd',mint='#90e4c8';
+vector.innerHTML='<svg aria-hidden="true" viewBox="0 0 450 340"><g stroke="#568c83" fill="none" opacity=".5"><circle cx="225" cy="175" r="135"/><circle cx="225" cy="175" r="94"/><path d="M15 175H435M225 12V326" stroke-dasharray="3 6"/></g><g class="fan" stroke="'+mint+'" stroke-linecap="round"></g><path d="M225 175V39M215 51L225 36L235 51" fill="none" stroke="'+pale+'" stroke-width="4"/><g stroke="#ffac77" fill="none" stroke-linecap="round"><path d="M225 175L78 279"/><path d="M225 175L372 279"/><path d="M225 175V304M215 294L225 307L235 294"/></g><circle cx="225" cy="175" r="16" fill="'+pale+'"/><g fill="'+pale+'" font-size="18" text-anchor="middle"><text x="225" y="181" fill="#123630">0</text><text x="225" y="23">+</text><text x="56" y="295">I</text><text x="397" y="295">II</text><text x="225" y="330">−</text></g></svg>';
+const sliders=[t('I · Дефицит активности','I · Activity deficit'),t('II · Неуправляемая активность','II · Uncontrolled activity')].map((label,i)=>{
+ const wrap=el('label',label),v=el('input');v.type='range';v.min=0;v.max=2;v.step=1;v.value=i?1:2;wrap.append(v);controls.append(wrap);return v
+});
+const desc=el('p');desc.setAttribute('aria-live','polite');controls.append(desc,el('p',t('0 — стабилизация. Дальше можно отдыхать, держать фокус, действовать, менять роль или завершать действие. Выбирать спокойствие так же важно, как активность.','0 marks stabilisation. Rest, focus, action, switching roles and stopping become options. Calm is as much a choice as activity.')));
+function draw(){
+ const [a,b]=sliders.map(v=>+v.value);
+ sliders.forEach(v=>v.setAttribute('aria-valuetext',t(['нет','умеренно','сильно'],['absent','moderate','strong'])[v.value]));
+ const svg=vector.querySelector('svg'),fan=svg.querySelector('.fan');fan.replaceChildren();
+ const limit=Math.max(a,b);
+ for(let i=-5;i<=5;i++){
+ const ray=document.createElementNS(svg.namespaceURI,'path');
+ ray.setAttribute('d','M225 175 Q225 120 '+(225+i*[35,20,8][limit]+(a-b)*12)+' '+(50+Math.abs(i)*9+limit*22));
+ ray.setAttribute('stroke-width',i%2?2:5);ray.setAttribute('opacity','.7');ray.setAttribute('fill','none');fan.append(ray)
+ }
+ svg.querySelectorAll('g:nth-of-type(3) path').forEach((p,i)=>p.setAttribute('stroke-width',[1+5*a,1+5*b,1+3*limit][i]));
+ svg.querySelector('svg>circle').setAttribute('r',limit===0?23:16);
+ desc.textContent=!limit?t('Веер раскрыт. Выбор возможен без требования постоянной активности.','The fan opens. Choice does not require constant activity.'):a>b?t('Слева преобладает дефицит. В модели труднее начать действие.','The left branch dominates. Starting an activity is harder in this model.'):b>a?t('Справа преобладает импульсивность. В модели труднее остановиться и переключиться.','The right branch dominates. Stopping and switching are harder in this model.'):t('Две ветви ограничивают выбор одновременно. Нижняя ось показывает сужение возможностей.','Both branches restrict choice. The lower axis represents a narrower range of options.')
+}
+sliders.forEach(v=>v.oninput=draw);draw();
+const profile=section('profile',t('Один человек, разные оси','One person, many dimensions'),t('HUMAN POTENTIAL TRANSITION SYSTEMS · Концептуальная шкала −10…+10. Это учебный пример, без диагностической валидации и без пересчёта в BSI. Слева — расход и компенсация, в центре — устойчивость, справа — расширение выбора.','HUMAN POTENTIAL TRANSITION SYSTEMS · A conceptual −10…+10 scale. This example is not validated for diagnosis or convertible to BSI. Left means depletion or compensation, centre means stability, right means broader choice.'));
+const axes=t('Самочувствие|Настроение|Функциональное состояние|Физическая выносливость|Когнитивная нагрузка|Физическая нагрузка|Психическая нагрузка|Эмоциональная нагрузка|Ясность мышления|Концентрация|Спокойствие|Управляемость раздражительности|Восстановление|Творческая активность|Профессиональные возможности|Социальные возможности|Качество отношений|Ролевой профиль|Экономическая продуктивность, если применимо','Wellbeing|Mood|Functional state|Physical endurance|Cognitive load|Physical load|Mental load|Emotional load|Clarity|Concentration|Calm|Managing irritability|Recovery|Creativity|Professional opportunities|Social opportunities|Relationships|Role profile|Economic productivity where applicable').split('|');
+const axisBox=el('div',null,'fi-axes'),more=el('details');
+more.append(el('summary',t('Ещё 15 осей','15 more dimensions')));
+profile.append(el('strong',t('Демонстрационные значения · ○ было → ● стало','Illustrative values · ○ before → ● after')),axisBox,more);
+const examples={9:[-4,1],12:[-2,0],13:[0,3],17:[-1,1]};
+const prompts=t(['В разговоре трудно удерживать нить. Что меняется в роли слушателя при меньшем числе отвлечений?','После нагрузки нужен перерыв. Удаётся ли наставнику вернуться к задаче после паузы?','На поиск вариантов не хватает ресурса. Появляется ли у автора возможность рассмотреть ещё одно решение?','Две роли конкурируют за время. Может ли человек осознанно прервать одну задачу и вернуться к другой?'],['A conversation is hard to follow. Can a listener stay engaged with fewer distractions?','A break is needed after effort. Can a mentor resume the task after resting?','There is little room for alternatives. Can a creator explore another option?','Two roles compete for time. Can a person pause one task and return to the other?']);
+const sample=Object.keys(examples).map(Number);
+[...sample,...axes.map((_,i)=>i).filter(i=>!examples[i])].forEach((i,n)=>{
+ const row=el('details'),sum=el('summary'),bar=el('span',null,'fi-bar'),v=examples[i];row.className='fi-row';
+ sum.append(el('span',axes[i]),bar,el('b',v?v.join(' → '):'—'));
+ if(v)v.forEach((x,j)=>{const mark=el('i');mark.style.left=(x+10)*5+'%';mark.className=j?'after':'';bar.append(mark)});
+ row.append(sum,el('p',prompts[n]||t('Данных нет. Для сопоставления сначала нужны выбранная роль, одинаковая задача, нагрузка и критерий наблюдения.','No observations yet. First specify the role, a comparable task and load, and an observation criterion.')));
+ (v?axisBox:more).append(row)
+});
+const tree=section('tree',t('Дерево человеческого потенциала','Tree of human potential'),t('Корни — условия и ограничения. Ствол — устойчивость и управление. Выберите плод или ветвь, затем примеряйте роль. Развивать каждую роль не требуется.','Roots represent conditions and constraints. The trunk stands for stability and control. Choose a fruit or a branch to try on a role. Developing every role is optional.'));
+tree.append(el('strong',t('10 ветвей · 86 исходных ролей · CRANIO Personal Navigator T0 v0.2','10 branches · 86 original roles · CRANIO Personal Navigator T0 v0.2')));
+const spread=el('div',null,'fi-split'),canopy=el('div',null,'fi-canopy'),editor=el('div',null,'fi-editor');
+tree.append(spread);spread.append(canopy,editor);
+function treePicture(){
+ const points=[[85,255],[100,155],[155,76],[244,60],[339,110],[405,191],[379,281],[289,212],[195,170],[193,285]];
+ let svg='<svg viewBox="0 0 490 440" aria-hidden="true"><path d="M198 408Q253 366 232 221L256 151Q245 353 287 408Q245 390 198 408" fill="#705034"/>';
+ for(let i=0;i<13;i++)svg+='<path d="M244 370Q'+(208+i*6)+' 400 '+(96+i*25)+' '+(408+i%3*9)+'" fill="none" stroke="#927451" stroke-width="3"/>';
+ const fruit=[];
+ points.forEach(([x,y],i)=>{
+ svg+='<path d="M244 '+(355-y*.23)+'Q'+(x*.4+148)+' '+(y+80)+' '+x+' '+y+'" fill="none" stroke="#735434" stroke-width="8" stroke-linecap="round"/>';
+ const colors=['#245544','#437556','#55834c','#165248','#456937'];
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="50" fill="'+colors[i%5]+'"/>';
+ for(let j=0;j<25;j++){
+  const a=j*2.4,r=27+j%4*6;
+  svg+='<circle cx="'+(x+Math.cos(a)*r)+'" cy="'+(y+Math.sin(a)*r)+'" r="14" fill="'+colors[i%5]+'"/>'
+ }
+ svg+='<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="white" font-size="18" font-weight="bold">'+(i+1)+'</text>';
+ catalog[i][1].forEach((_,j)=>{const a=2*Math.PI*j/catalog[i][1].length;fruit.push([i,j,x+Math.cos(a)*34,y+Math.sin(a)*34])})
+ });
+ return [svg+'</svg>',fruit]
+}
+const [drawing,points]=treePicture();canopy.innerHTML=drawing;
+function select(name,options){
+ const wrap=el('label',name),s=el('select');
+ options.forEach((label,i)=>s.add(new Option(label,i)));
+ wrap.append(s);editor.append(wrap);return s
+}
+const branch=select(t('Ветвь','Branch'),catalog.map(([n],i)=>(i+1)+' · '+n)),role=select(t('Роль','Role'),[]);
+const stateNames=t(['Сейчас','Иногда','Раньше','Хочу','Вынужденно','Нет','Не знаю'],['Now','Sometimes','Previously','Want to','Obliged','No','Unsure']);
+const status=select(t('Отношение к роли','Role status'),stateNames);
+const stage=select(t('Мой выбор','My choice'),t(['Не определено','Рост','Зрелость','Пауза','Осознанный отказ'],['Undecided','Growth','Maturity','Pause','Deliberate refusal']));
+const questions=t(['Что доступно сейчас?','Что интересно?','Какие ресурсы нужны?'],['What is accessible now?','What interests you?','Which resources are needed?']);
+const fields=questions.map(q=>{const input=el('input');input.maxLength=160;input.placeholder=q;input.setAttribute('aria-label',q);editor.append(input);return input});
+const form=el('form'),custom=el('input'),add=el('button',t('Добавить','Add'));
+custom.placeholder=t('Моя роль','My own role');custom.setAttribute('aria-label',custom.placeholder);custom.maxLength=70;form.append(custom,add);editor.append(form);
+const saved=new Map(),buttons=new Map();
+const key=()=>branch.value+'-'+role.value;
+function change(){
+ saved.set(key(),[status.value,stage.value,...fields.map(f=>f.value)]);
+ const fruit=buttons.get(key());if(fruit){fruit.dataset.stage=stage.value;fruit.title=role.selectedOptions[0].text+' · '+stage.selectedOptions[0].text}
+}
+function show(){
+ const [v,w,...values]=saved.get(key())||['6','0'];
+ status.value=v;stage.value=w;fields.forEach((f,i)=>f.value=values[i]||'');
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===key())))
+}
+function pick(i,j){
+ branch.value=String(i);role.replaceChildren();catalog[i][1].forEach((name,k)=>role.add(new Option(name,k)));
+ role.value=String(j);show()
+}
+for(const [i,j,x,y] of points){
+ const b=el('button',null,'fruit');b.type='button';b.title=catalog[i][1][j];b.setAttribute('aria-label',b.title);
+ b.style.left=(x/4.9)+'%';b.style.top=(y/4.4)+'%';
+ b.tabIndex=-1;b.onclick=()=>{pick(i,j);role.focus({preventScroll:true})};
+ buttons.set(i+'-'+j,b);canopy.append(b)
+}
+branch.onchange=()=>pick(+branch.value,0);role.onchange=show;
+[status,stage,...fields].forEach(f=>f.oninput=change);
+form.onsubmit=e=>{e.preventDefault();const name=custom.value.trim();if(!name)return;const n=+branch.value;const list=catalog[n][1];if(!list.includes(name))list.push(name);pick(n,list.indexOf(name));custom.value='';role.focus()};
+pick(5,2);
+tree.append(el('small',t('Примерочная ролей · Цвет и форма плода показывают ваш выбор, не оценку личности. Свои роли доступны в списке ветви. Записи остаются только на этой странице до перезагрузки. Закладка сохраняет архитектуру отдельно.','Role fitting · Fruit colour and shape show your choices, not a personal score. Custom roles appear in the branch list. Entries last until reload. The bookmark saves the architecture separately.')));
+const story=section('case',t('Когда меняется доступ к работе','When access to work changes'),t('Личное свидетельство из архива практики, запись H075 от 27.09.2026. Дата относится к рассказу. Это не датированный эксперимент, не норма рабочего дня и не прогноз для других людей.','Personal account in practice archive entry H075, 27 September 2026. The date belongs to the account. This is neither a measured experiment nor a recommended schedule or forecast.'));
+const bars=el('div',null,'fi-bars');
+for(const [label,range,width] of [[t('Раньше · туман и истощение','Earlier · fog and fatigue'),'3–4',33],[t('Позднее · ясность и работа с несколькими идеями','Later · clarity and several lines of thought'),'8–12',100]]){
+ const b=el('p',label);b.append(el('b',' · '+range+t(' ч/день',' h/day')));const stripe=el('i');stripe.style.width=width+'%';b.append(stripe);bars.append(b)
+}
+story.append(bars,el('p',t('Автор описывает переход от компенсации и расхода ресурса к более длительной ясной работе и созданию новых идей. Чтобы оценить изменение, нужны сопоставимые задачи, записи нагрузки, отдыха и восстановления. Причину по этому рассказу определить нельзя.','The author describes a shift from compensation and depletion to sustained clarity and generating ideas. Evaluation would require comparable tasks, records of workload, rest and recovery. This account cannot establish causation.')));
+const practice=section('practice',t('От наблюдения к проверяемому подходу','From observation to a testable approach'),t('На одной задаче исследователь сравнивает исходное и повторное наблюдение. Сам человек определяет, что для него важно и когда прекратить участие.','A researcher compares an initial and repeat observation on the same task. The person chooses what matters and when to stop.'));
+const lanes=el('div',null,'fi-lanes');practice.append(lanes);
+function lane(title,items){
+ const d=el('div');d.append(el('strong',title));items.forEach(([name,body])=>fold(d,name,body));lanes.append(d)
+}
+lane(t('Человек','Person'),[
+ ['ACTUAL HUMAN → HUMAN STATE',t('История и накопленные компенсации, структурная организация, условия жизни. Какая задача доступна сегодня?','History, accumulated compensations, structural organisation and living conditions. Which task is accessible today?')],
+ ['HUMAN CAPACITY → ROLE VECTOR CAPACITY',t('Что ограничивает доступ к состоянию? Выбор подхода, наблюдаемое изменение и ресурс на конкретную роль. Учесть конкуренцию ролей, поддержание и восстановление.','What limits state access? Choose an approach, observe change and consider the resources, competing roles, maintenance and recovery involved.')],
+ ['ROLE AWARENESS → ROLE NAVIGATION',t('Распознать роль, примерить её, выбрать переход или паузу.','Notice the role, try it on and choose a transition or a pause.')],
+ ['ROLE LITERACY → ROLE FLUENCY → ROLE PRESENCE',t('Понимать требования, адаптироваться, переключаться и оставаться в выбранной роли.','Understand demands, adapt, switch and stay present in a chosen role.')],
+ ['REALIZATION → EXPANDED HUMAN POTENTIAL',t('Какие возможности человек смог использовать и что теперь выбирает?','What became available, and what does the person now choose?')]
+]);
+lane(t('Институт · проект цикла','Institute · proposed cycle'),[
+ [t('Практика → описание','Practice → description'),t('Собрать наблюдения, разграничить принципы, подходы, методы и технологии.','Collect observations and distinguish principles, approaches, methods and technologies.')],
+ [t('Протокол → исходное состояние','Protocol → baseline'),t('Определить цель, условия, согласие, специалиста, параметры и критерии пересмотра.','Define a goal, conditions, consent, practitioner, measures and review criteria.')],
+ [t('Повторение → изменение','Repetition → change'),t('При сопоставимых условиях повторить оценку. Зафиксировать разницу, отсутствие изменений и альтернативные объяснения.','Repeat under comparable conditions. Record differences, null observations and alternative explanations.')],
+ [t('Анализ → публикация','Analysis → publication'),t('Проверить качество данных и ограничения, обсудить результаты и согласовать обезличенное раскрытие.','Review quality and limitations, discuss findings and agree on anonymised disclosure.')],
+ [t('Обучение → новая проверка','Training → reassessment'),t('Подготовить специалистов и пересмотреть метод после независимого повторения.','Train practitioners and revise the method after independent replication.')]
+]);
+fold(practice,'PRIMORDIS / CRANIO SYSTEMS',t('Исходный физический контур практики. Исследуется возможная связь организации головы и позвоночника, компенсаций и состояния. Программу и оценку до и после определяет квалифицированный специалист в пределах компетенций.','The physical practice explores possible links between head and spine organisation, compensations and state. Qualified practitioners define the programme and before-and-after assessment within their remit.'));
+fold(practice,'HUMAN ELECTRICAL ORGANIZATION',t('Отдельный исследовательский вопрос о связи биоэлектрических характеристик с состоянием. Его нельзя сводить к одному сигналу или использовать как готовое объяснение поведения.','A separate question about bioelectrical characteristics and state. A single signal cannot stand in for the whole person or explain behaviour by itself.'));
+fold(practice,t('Что войдёт в библиотеку протоколов','Proposed protocol library'),t('Кому подходит подход, при каких ограничениях и условиях, каково исходное состояние, последовательность действий специалиста, измерения, контроль, пересмотр и обучение. Это план документации. Защищённые методы и инструкции вмешательства не публикуются.','Eligibility, conditions, baseline, professional workflow, measurements, monitoring, review and training. This is a documentation plan. Proprietary methods and intervention instructions are excluded.'));
+const institution=section('institute',t('Шесть проектируемых лабораторий','Six proposed laboratories'),t('Как превратить единичное наблюдение в знание, которое можно проверить и передать? Лаборатории ниже — проект распределения задач.','How can one observation become knowledge others can test and teach? These labs represent proposed responsibilities.'));
+const labs=el('div',null,'fi-labs');institution.append(labs);
+['Human State Lab','Human Capacity Lab','Role Research & Education Lab','Measurement & Data Lab','Human Electrical Research Lab','Methods & Practice Lab'].forEach((name,i)=>{
+ const card=el('div');card.append(el('b',name),el('p',t(['Контекст состояния и доступ к действию','Нагрузка, адаптация и восстановление','Освоение ролей и обучение специалистов','Сопоставимость измерений и защита данных','Биоэлектрические характеристики и пределы интерпретации','Описание практики и повторяемость протоколов'],['State context and access to action','Workload, adaptation and recovery','Role learning and professional training','Comparable measures and data protection','Bioelectrical characteristics and interpretation limits','Practice descriptions and protocol reproducibility'])[i]));labs.append(card)
+});
+fold(institution,'Human State Twin / Human Twin',t('Предлагаемая последовательность разработки. Онтология и общее семантическое ядро задают смысл измерений. Граф состояний может стать основой модели человека и ИИ-сопровождения. Далее нужны исследовательская проверка, обучение и оценка переносимости.','Proposed sequence. Ontology and shared semantics define the measurements. A state graph could support a human model and AI assistance. Research, training and transfer evaluation must follow.'));
+institution.append(el('p',t('Институт симметрии — самостоятельное направление структурной организации человека. В центре FIOHPR — доступность действий, управление состоянием и свобода выбора ролей.','The Institute of Symmetry is a separate direction focused on human structural organisation. FIOHPR examines access to action, state regulation and freedom to choose roles.')));
+const join=section('join',t('Какую часть института вы хотите создать?','What would you like to help build?'),t('Проект опирается на практику отдельных специалистов. Юридическая институция, открытый набор и действующие лаборатории не заявлены. Первый шаг — обсуждение задачи, вклада, ответственности и доступа к результатам.','This proposal draws on individual practitioners’ experience. It does not claim an operating institution, active recruitment or established laboratories. First agree goals, contributions, responsibilities and access to results.'));
+const paths=t([
+ ['Учредитель','Обсудить создание института','Миссия, управление, границы полномочий и дорожная карта.'],
+ ['Меценат','Обсудить финансирование программы','Выбор направления, критерии отчёта и общественный результат.'],
+ ['Исследователь','Обсудить исследовательский вопрос','Дизайн наблюдения, этическая оценка и условия публикации.'],
+ ['Специалист','Обсудить описание практики','Карта метода, границы применения и требования к обучению.'],
+ ['Партнёр','Обсудить заказ проекта','Задача, проверяемый результат и порядок приёмки.'],
+ ['Участник','Участвовать в исследовательской программе','Запросить сведения о возможном наборе. Это не запись в исследование.'],
+ ['Владелец интеллектуальных активов','Обсудить приобретение или лицензию','Проверить перечень материалов, правообладание, допустимую адаптацию и ограничения передачи.']
+],[
+ ['Founder','Discuss founding the institute','Mission, governance, responsibilities and roadmap.'],
+ ['Patron','Discuss programme funding','Research scope, reporting criteria and public benefit.'],
+ ['Researcher','Discuss a research question','Study design, ethics and publication conditions.'],
+ ['Practitioner','Discuss documenting practice','Method scope, limitations and training requirements.'],
+ ['Partner','Discuss commissioning a project','Scope, testable result and acceptance process.'],
+ ['Participant','Ask about research participation','Request information about possible recruitment. This is not enrolment.'],
+ ['IP owner','Discuss acquisition or licensing','Verify materials, ownership, adaptation rights and transfer restrictions.']
+]);
+paths.forEach(([name,label,body])=>fold(join,name,body).append(ask(label)));
+join.append(el('p',t('Потенциальная ценность — более осознанный выбор для человека, сопоставимые наблюдения для науки, обучение специалистов и возможность совместной разработки. Экономика зависит от стоимости проверки и применимости методов. Права, вклад и распределение результатов определяются отдельным соглашением.','Potential value includes personal agency, comparable observations, practitioner education and joint development. Economics depend on verification costs and applicability. Rights, contributions and distribution of results require separate agreement.')));
+if(ru||lang==='en'){
+ actions.after(panel);
+ const archive=el('details',null,'fi-passport');archive.append(el('summary',t('Краткий паспорт и ориентир для сравнения','Short passport and comparison reference')));
+ for(const child of [...main.children])if(![hero,actions,panel].includes(child))archive.append(child);
+ main.append(archive);if(archive.querySelector('#'+(['value','cost','ownership','next'].includes(location.hash.slice(1))?location.hash.slice(1):'none')))archive.open=true;
+}else{
+ const extra=el('details',null,'fi-passport');extra.append(el('summary','FIOHPR · English · 10 / 86'),panel);actions.after(extra)
+}
+const target=document.getElementById(location.hash.slice(1));if(target&&panel.contains(target)){if(panel.parentElement.tagName==='DETAILS')panel.parentElement.open=true;target.scrollIntoView()}
+})();
