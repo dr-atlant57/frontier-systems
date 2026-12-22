@@ -755,7 +755,7 @@ const layouts={
  circular:'85 48 235 48 235 116 85 116|01122330',
  duplication:'54 82 160 82 253 43 253 121|011213'
 };
-const five=['fiohpr'];
+const five=['fiohpr','water','superagent','business','soma'];
 function sceneArt(id){
  const n=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join('');
  const d=(p,c='none',s='none',w=1)=>'<path d="'+p+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
@@ -772,7 +772,32 @@ function sceneArt(id){
     const c=['#b34831','#ab7429','#138376','#275476'][i];
     return part(i,line('M201 164C300 '+[16,72,186,260][i]+' 368 '+y+' '+x+' '+y,c,5)+dot(x,y,24,c)+dot(x,y-7,6,'#fff7dc')+d('M'+(x-12)+' '+(y+12)+'q12 -26 24 0Z','#fff7dc'))}).join('')+dot(201,164,12,'#ffecb1')
  }
-return ''
+const ink='#1a2132';
+if(id==='water'){
+ const river='M405 -33C230 111 478 153 292 239S207 315 101 390';
+ const streets=n(11,i=>n(8,j=>box(i*74-90,j*62-58,65,51,['#1a3d51','#214459','#204054'][(i+j)%3],5)+box(i*74-85,j*62-53,20,21,'#325670',2)+box(i*74-60,j*62-53,28,38,'#2e4b60',2)));
+ const pipes=['M0 160H92L153 99H288L383 194H480L532 142H640','M92 160V272H177L234 215H363M153 99V22H259','M383 194V293H507V218H597M480 194V73H588','M288 99V54H403L441 16M234 215V145H199'];
+ return box(0,0,600,340,'#122d40')+group('rotate(-17 300 170)',streets)+line(river,'#081f34',66)+line(river,'#115c89',54)+line(river,'#187eac',32)+
+ pipes.map((p,i)=>part(i,line(p,'#062839',11)+line(p,i===1?'#ffb153':'#56e5e9',5))).join('')+
+ [[92,160],[153,99],[288,99],[383,194],[480,194],[234,215],[507,293],[480,73]].map(([x,y])=>dot(x,y,9,'#051e33')+dot(x,y,5,'#c4f9ff')).join('')+
+ part(1,dot(92,272,36,'#ef8f3966')+dot(92,272,20,'#ffb153')+line('M92 260V276M92 279V284',ink,5))+
+ d('M28 63L39 30L50 63L39 55Z','#e0faff')+part(3,group('translate(443 234)',box(0,0,128,76,'#071d2e',9)+line('M20 56V20H108V56ZM20 38H108M64 20V56','#3a7391',2)+line('M20 40L39 31L64 44L89 23L108 39','#68efdc',4)))
+}
+if(id==='superagent'){
+ const tone=['#6a54ef','#ed6239','#108573','#182344'],marks=[line('M-17 -13H17V13H-17ZM-8 -23H25V5','white',4),dot(-7,-4,14,'white')+dot(-7,-4,10,tone[1])+line('M3 6L18 21','white',5),line('M-19 0L-4 15L21 -14','white',5),line('M-18 14V-9H18V14ZM-7 -9V-19H7V-9','white',4)];
+ const blocks=marks.map((mark,i)=>group('translate('+(360+(i%2)*105)+' '+(112+Math.floor(i/2)*106)+')',group('',box(-50,-44,100,101,'#11173133',18)+box(-50,-50,100,100,tone[i],18)+mark,'piece k'+i))).join('');
+ return box(0,0,600,340,'#f3eee6')+n(10,i=>line('M'+(i*64)+' 0V340','#e0dacf',1))+n(4,i=>group('translate('+(i%2?180:80)+' '+(i<2?99:228)+') rotate('+[-16,13,9,-12][i]+')',box(-38,-44,76,88,'#d0c9bd',6)+box(-40,-48,76,88,'#fffefa',6)+box(-28,-33,21,19,tone[i],4)+n(3,k=>box(-28,k*10,49-k*6,4,'#9899a8',2))))+line('M238 165H290M270 145L290 165L270 185',ink,6)+blocks+line('M300 72V49H326M501 49H526V72M300 257V281H326M501 281H526V257',ink,3)
+}
+if(id==='business'){
+ const lane=(i,y,c,name)=>part(i,line('M12 171H132C270 171 244 '+y+' 414 '+y+'H466',c,42)+d('M452 '+(y-41)+'L532 '+y+'L452 '+(y+41)+'Z',c)+'<text x="554" y="'+(y+15)+'" font-size="50" font-weight="700" fill="'+c+'">'+name+'</text>');
+ return box(0,0,600,340,'#261a27')+n(8,i=>line('M'+(i*80+20)+' 22V318','#4a3743',1))+lane(0,70,'#ffcc67','A')+lane(1,269,'#ed8772','B')+part(2,box(39,117,108,108,'#fff3ce',12)+line('M67 159H119M67 180H119','#362134',10))+part(3,line('M295 25V314','#fff8d9',2)+dot(295,171,12,'#fff8d9'))
+}
+const block=(x,y,w,h,floor,color)=>group('translate('+x+' '+y+')',d('M0 0l'+w+' '+w/2+' 72 -36 -'+w+' -'+w/2+'Z',color)+d('M0 0l'+w+' '+w/2+'v'+h+'l-'+w+' -'+w/2+'Z','#ffeed0')+d('M'+w+' '+w/2+'l72 -36v'+h+'l-72 36Z','#cc8159')+
+group('matrix(1 .5 0 1 0 0)',n(floor,i=>box(5,6+i*17,w-10,10,'#1a4953')+n(Math.floor(w/16),j=>box(7+j*16,6+i*17,2,10,'#dfbf98'))))+
+group('matrix(1 -.5 0 1 '+w+' '+w/2+')',n(floor,i=>box(6,6+i*17,60,10,'#163643'))));
+const tree=(x,y)=>group('translate('+x+' '+y+')',line('M0 0v-27','#5a4e38',4)+d('M-12 -9L0 -44L12 -9Z','#17584a')+d('M0 -9V-44L12 -9Z','#27816a'));
+return box(0,0,600,340,'#bde3dd')+dot(462,72,51,'#fff4c5')+d('M0 102L112 36L170 73L233 30L327 93L393 66L600 118V340H0Z','#72b4ac')+d('M0 155L128 91L196 134L381 85L600 158V340H0Z','#358984')+d('M0 190L282 65L600 218V340H0Z','#b5c978')+line('M0 230L300 93L600 243M294 91L370 130L82 280M0 188L320 340','#f6e6c4',13)+n(8,i=>tree(i*22,169-i*9))+part(0,block(180,56,106,74,4,'#fff6e0'))+part(1,block(316,129,143,55,3,'#f8ca9b'))+part(2,block(97,173,127,57,3,'#fff5d9'))+part(3,block(274,234,96,36,2,'#f3c887'))+n(7,i=>tree(413+i*23,316-i*10))+n(5,i=>tree(20+i*21,278+i*9))+d('M0 314Q106 280 229 340H0Z','#50aaba')
+
 }
 const shortNames={
  "ru": [

@@ -168,3 +168,46 @@
 @media(prefers-reduced-motion:no-preference){.fi .fruit{transition:background .2s}.fi-vector path{transition:stroke-width .25s}}
 .fi-editor form button{flex:none;white-space:nowrap}.fi-editor input{min-width:0}.fi-split>*{min-width:0}.fi-editor option{white-space:normal}
 
+
+.rfs-shell[data-exemplar] .rfs-good summary{min-height:0}
+.rf-water{--ground:#0e2638;--letter:#e1f7ff;--on:#74e8ef;--reverse:#081f2a;border-radius:3px}
+.rf-water .rf-guide{border-inline-start:4px solid #74e8ef}
+.rf-water .rf-steps button{border:none;text-align:start;background:#213e57;border-radius:2px}
+.rf-water .rf-steps button:before{content:'◇ ';font-weight:900}
+.rf-water .rf-steps button[aria-pressed=true]:before{content:'◆ '}
+.rf-superagent{--ground:#f3eee6;--letter:#242345;--on:#4834b1;--reverse:#fff;border:1px solid #9a9cb9}
+.rf-superagent .rf-steps{display:flex;flex-wrap:wrap;gap:0}
+.rf-superagent .rf-steps button{flex:1 1 auto;border-radius:0;border:0;border-block-end:3px solid #7b7489}
+.rf-superagent .piece{transform-box:fill-box;transform-origin:center}
+.rf-superagent[data-choice="0"] .k1{transform:translateX(40px) rotate(12deg)}
+.rf-superagent[data-choice="0"] .k2{transform:translate(-40px,12px) rotate(-9deg)}
+.rf-superagent[data-choice="1"] .k0{transform:translate(-35px,-20px)}
+.rf-superagent[data-choice="1"] .k2{transform:translate(-35px,20px)}
+.rf-superagent[data-choice="2"] .piece:not(.k2){opacity:.33}
+.rf-business{--ground:#261a27;--letter:#fff5d8;--on:#ffe199;--reverse:#251729}
+.rf-business .rf-steps button{border:none;border-bottom:2px solid;border-radius:0}
+.rf-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem;margin:1rem 0}
+.rf-pair .rf-model{margin:0;border-inline-start:6px solid #d3a43b}
+.rf-pair .rf-model+.rf-model{border-inline-start-color:#d7695a}
+.rf-pair output{font-size:1.15rem}
+.rf-soma{--ground:#e0f3ec;--letter:#153a39;--on:#16524c;--reverse:white;border-radius:2px}
+.rf-soma .rf-steps button{border:none;text-align:start}
+.rf-soma .rf-steps button:before{content:'▰ ';color:#bc7540}
+.rf-soma .rf-steps button[aria-pressed=true]:before{color:white}
+.rf-study[data-exemplar=soma] .rf-title{padding:1rem 0}
+.rf-study[data-exemplar=soma] h1{font-size:clamp(2rem,4vw,3.45rem);font-weight:450}
+@media(min-width:820px){
+ .rf-study[data-exemplar=water] .rf-feature{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center}
+ .rf-study[data-exemplar=water] .rf-steps{grid-template-columns:1fr}
+ .rf-study[data-exemplar=water] .rf-title{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .rf-study[data-exemplar=water] .rf-title>p,.rf-study[data-exemplar=water] .rf-jump{grid-column:1/-1}
+ .rf-study[data-exemplar=water] .rf-title h2{max-width:17rem}
+ .rf-study[data-exemplar=superagent] .rf-lead{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:2rem;margin:2.2rem 0}
+ .rf-study[data-exemplar=business] .rf-lead{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:1rem}
+ .rf-study[data-exemplar=business] .rf-title h1{font-size:clamp(2rem,4vw,3.3rem)}
+ .rf-study[data-exemplar=soma] .rf-feature{display:grid;grid-template-columns:2fr 1fr;align-items:center}
+ .rf-study[data-exemplar=soma] .rf-steps{grid-template-columns:1fr}
+ .rf-study[data-exemplar=soma] .rf-title{display:grid;grid-template-columns:1.45fr 1fr;gap:1rem;align-items:center}
+ .rf-study[data-exemplar=soma] .rf-title p{grid-column:1/-1;margin:0}
+ .rf-study[data-exemplar=soma] .rf-lead{border-top:6px solid #7cb6a2;margin-top:1rem}
+}
