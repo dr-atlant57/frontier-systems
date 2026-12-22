@@ -604,7 +604,140 @@ if(ru||lang==='en'){
  for(const child of [...main.children])if(![hero,actions,panel].includes(child))archive.append(child);
  main.append(archive);if(archive.querySelector('#'+(['value','cost','ownership','next'].includes(location.hash.slice(1))?location.hash.slice(1):'none')))archive.open=true;
 }else{
- const extra=el('details',null,'fi-passport');extra.append(el('summary','FIOHPR · English · 10 / 86'),panel);main.querySelector("#reflection").after(extra)
+ const extra=el('details',null,'fi-passport');extra.append(el('summary','FIOHPR · English · 10 / 86'),panel);const guides={
+ "de": [
+  "Eine Fähigkeit ist vorhanden. Wann kann ich sie einsetzen?",
+  "Erschöpfung und unkontrollierte Aktivität können den Handlungsspielraum einengen. Stabilität schafft die Möglichkeit, bewusst zu handeln oder zu ruhen.",
+  "19 Dimensionen von −10 bis +10 zeigen einen möglichen Übergang. Die Beispiele dienen der Anschauung und keiner Diagnose.",
+  "Wählen Sie aus 86 Rollen in zehn Bereichen oder ergänzen Sie eine eigene. Auch eine Pause oder ein Verzicht ist möglich. Einträge verschwinden beim Neuladen.",
+  "Ein persönlicher Bericht beschreibt längere konzentrierte Arbeit. Unabhängige Messungen fehlen.",
+  "Ausgangslage beschreiben, unter vergleichbaren Bedingungen wiederholen und Veränderungen mit ihren Grenzen festhalten.",
+  "Sechs Labore sind geplant. Forschung, gemeinsame Auswertung, Veröffentlichung und Ausbildung sollen die Praxis überprüfbar machen.",
+  "Gründung besprechen",
+  "Informationen zur Forschung anfragen",
+  "Rechte und Beiträge sind einzeln zu vereinbaren. Eine Anmeldung ist derzeit nicht bestätigt."
+ ],
+ "fr": [
+  "Une capacité existe. Quand puis-je y accéder ?",
+  "La fatigue ou une activité difficile à maîtriser peuvent restreindre le choix. La stabilité permet de choisir entre action et repos.",
+  "Les 19 axes de −10 à +10 illustrent une transition possible sans valeur diagnostique.",
+  "Choisissez parmi 86 rôles répartis en dix branches ou ajoutez le vôtre. Une pause ou un refus est possible. Le rechargement efface les saisies.",
+  "Une personne rapporte avoir pu se concentrer plus longtemps. Il manque des mesures indépendantes.",
+  "Décrire le point de départ, répéter dans des conditions comparables et consigner les changements et leurs limites.",
+  "Six laboratoires sont envisagés pour relier recherche, examen collectif, publication et formation à la pratique.",
+  "Discuter de la création de l’institut",
+  "Demander des renseignements sur la recherche",
+  "Les droits et contributions exigent un accord distinct. Aucun recrutement ouvert n’est confirmé."
+ ],
+ "es": [
+  "Tengo una capacidad. ¿Cuándo puedo usarla?",
+  "El agotamiento o la actividad descontrolada pueden limitar la elección. La estabilidad facilita elegir entre actuar y descansar.",
+  "Los 19 ejes de −10 a +10 ilustran una transición posible sin valor diagnóstico.",
+  "Elige entre 86 roles en diez ramas o añade uno propio. Puedes hacer una pausa o renunciar. Al recargar se borran las entradas.",
+  "Una persona describe períodos de concentración más largos. Faltan mediciones independientes.",
+  "Describir el punto de partida, repetir en condiciones comparables y registrar los cambios y sus límites.",
+  "Se proponen seis laboratorios para conectar la práctica con la investigación, la revisión, la publicación y la formación.",
+  "Hablar de la creación del instituto",
+  "Solicitar información sobre investigación",
+  "Los derechos y aportaciones requieren un acuerdo específico. No se ha confirmado una convocatoria abierta."
+ ],
+ "pt": [
+  "Tenho uma capacidade. Quando consigo usá-la?",
+  "O cansaço e a atividade descontrolada podem restringir a escolha. A estabilidade permite escolher entre agir e descansar.",
+  "Os 19 eixos de −10 a +10 ilustram uma transição possível sem valor diagnóstico.",
+  "Escolha entre 86 papéis em dez ramos ou acrescente um papel próprio. Pode fazer uma pausa ou recusar. Recarregar apaga os dados inseridos.",
+  "Uma pessoa relata períodos de concentração mais longos. Faltam medições independentes.",
+  "Descrever a situação inicial, repetir em condições comparáveis e registar as mudanças e os limites.",
+  "Estão propostos seis laboratórios para ligar prática, investigação, análise, publicação e formação.",
+  "Discutir a criação do instituto",
+  "Pedir informações sobre investigação",
+  "Os direitos e as contribuições exigem acordo próprio. Não há confirmação de inscrições abertas."
+ ],
+ "tr": [
+  "Bir yeteneğim var. Onu ne zaman kullanabiliyorum?",
+  "Tükenmişlik ve kontrolsüz hareketlilik seçenekleri daraltabilir. Denge, harekete geçme veya dinlenme seçimini kolaylaştırır.",
+  "−10 ile +10 arasındaki 19 boyut olası bir değişimi gösterir. Örnekler tanı amacı taşımaz.",
+  "On daldaki 86 rolden birini seçin veya kendi rolünüzü ekleyin. Ara vermek veya vazgeçmek serbesttir. Sayfa yenilendiğinde girdiler silinir.",
+  "Bir kişi daha uzun süre odaklanabildiğini bildiriyor. Bağımsız ölçüm bulunmuyor.",
+  "Başlangıç durumunu tanımlayın, benzer koşullarda tekrarlayın, değişimleri ve sınırları kaydedin.",
+  "Uygulamayı araştırma, değerlendirme, yayın ve eğitimle buluşturan altı laboratuvar öneriliyor.",
+  "Enstitünün kuruluşunu görüşün",
+  "Araştırma hakkında bilgi isteyin",
+  "Haklar ve katkılar ayrı bir anlaşma gerektirir. Başvuruların açıldığı doğrulanmadı."
+ ],
+ "zh": [
+  "我有这种能力，什么时候才能运用它？",
+  "精力不足或活动失控可能限制选择。状态稳定后，可以自主决定行动或休息。",
+  "从 −10 到 +10 的 19 个维度展示可能的变化。示例没有诊断用途。",
+  "从十个分支的 86 个角色中选择，或添加自己的角色。可以暂停或放弃。刷新后输入会消失。",
+  "个人自述提到专注时间延长，尚无独立测量。",
+  "描述初始状态，在可比条件下重复观察，记录变化和局限。",
+  "拟设六个实验室，将实践与研究、同行讨论、发表及培训联系起来。",
+  "讨论共同创办研究院",
+  "咨询研究计划",
+  "权利和投入须另行约定。目前尚未确认开放招募。"
+ ],
+ "ja": [
+  "能力があっても、いつそれを発揮できるでしょうか。",
+  "消耗や制御しにくい活動は選択肢を狭めます。安定すると、行動と休息を自分で選びやすくなります。",
+  "−10から+10までの19軸は変化の可能性を示す例です。診断には使えません。",
+  "10の枝にある86の役割から選ぶか、自分の役割を追加できます。休止や辞退も自由です。再読み込みで入力は消えます。",
+  "集中時間が延びたという個人の体験談です。独立した測定はありません。",
+  "初期状態を記述し、比較できる条件で観察を繰り返し、変化と限界を記録します。",
+  "実践と研究、検討、発表、教育をつなぐ六つの研究室を構想しています。",
+  "研究所の設立を相談する",
+  "研究計画について問い合わせる",
+  "権利と貢献は個別の合意が必要です。募集の開始は確認されていません。"
+ ],
+ "ko": [
+  "능력이 있어도 언제 발휘할 수 있을까요?",
+  "소진과 통제하기 어려운 활동은 선택을 좁힐 수 있습니다. 안정되면 행동과 휴식을 스스로 선택하기 쉬워집니다.",
+  "−10부터 +10까지 19개 축은 가능한 변화를 보여 주는 예시입니다. 진단에 쓸 수 없습니다.",
+  "열 가지 가지에 속한 86개 역할에서 선택하거나 역할을 추가하세요. 쉬거나 거절해도 됩니다. 새로 고치면 입력 내용이 사라집니다.",
+  "집중 시간이 늘었다는 개인의 경험담입니다. 독립 측정 자료는 없습니다.",
+  "초기 상태를 기술하고 비슷한 조건에서 관찰을 반복해 변화와 한계를 기록합니다.",
+  "실무를 연구, 검토, 출판, 교육과 연결하는 여섯 연구실을 구상하고 있습니다.",
+  "연구소 설립 논의",
+  "연구 프로그램 문의",
+  "권리와 기여는 별도 합의가 필요합니다. 공개 모집은 확인되지 않았습니다."
+ ],
+ "ar": [
+  "أملك القدرة، فمتى أستطيع استخدامها؟",
+  "قد يحد الإرهاق أو النشاط غير المنضبط من الخيارات. يتيح الاستقرار اختيار العمل أو الراحة بوعي.",
+  "توضح الأبعاد التسعة عشر من −10 إلى +10 تغيرًا ممكنًا. الأمثلة ليست أداة للتشخيص.",
+  "اختر من بين 86 دورًا في عشرة فروع أو أضف دورك. لك حرية التوقف أو الرفض. تُمحى المدخلات عند إعادة التحميل.",
+  "تصف شهادة شخصية قدرة أطول على التركيز. لا تتوفر قياسات مستقلة.",
+  "وصف الحالة الأولية وتكرار الملاحظة في ظروف مماثلة وتوثيق التغيرات وحدودها.",
+  "يُقترح إنشاء ستة مختبرات لربط الممارسة بالبحث والمراجعة والنشر والتدريب.",
+  "مناقشة تأسيس المعهد",
+  "طلب معلومات عن برنامج البحث",
+  "تخضع الحقوق والمساهمات لاتفاق مستقل. لم يتأكد فتح باب المشاركة."
+ ],
+ "hi": [
+  "क्षमता है, पर मैं उसका उपयोग कब कर पाता हूँ?",
+  "थकान और अनियंत्रित सक्रियता विकल्प घटा सकती हैं। स्थिरता से काम या आराम चुनना आसान होता है।",
+  "−10 से +10 तक 19 आयाम संभावित बदलाव के उदाहरण हैं। इनसे निदान नहीं किया जा सकता।",
+  "दस शाखाओं में 86 भूमिकाओं में से चुनें या अपनी भूमिका जोड़ें। विराम लेना या मना करना भी संभव है। पृष्ठ फिर लोड करने पर प्रविष्टियाँ मिट जाती हैं।",
+  "एक व्यक्ति ने लंबे समय तक ध्यान लगा पाने का अनुभव बताया। स्वतंत्र माप उपलब्ध नहीं हैं।",
+  "आरंभिक स्थिति लिखें, तुलनीय परिस्थितियों में अवलोकन दोहराएँ और बदलाव व सीमाएँ दर्ज करें।",
+  "छह प्रस्तावित प्रयोगशालाएँ व्यावहारिक अनुभव को शोध, समीक्षा, प्रकाशन और प्रशिक्षण से जोड़ेंगी।",
+  "संस्थान की स्थापना पर चर्चा करें",
+  "शोध कार्यक्रम की जानकारी माँगें",
+  "अधिकारों और योगदान के लिए अलग समझौता आवश्यक है। खुली भर्ती की पुष्टि नहीं हुई है।"
+ ]
+};
+ const guide=el('section',null,'fi-local'),copy=guides[lang];
+ if(copy){
+  guide.append(el('h2',copy[0]));
+  const anchors=['control','profile','tree','case','practice','institute'];
+  anchors.forEach((key,i)=>{
+   const row=el('p'),link=el('a','0'+(i+1)+'  '+copy[i+1]+' ↗');
+   link.href='#'+key;link.addEventListener('click',()=>{extra.open=true});
+   row.append(link);guide.append(row)
+  });
+  guide.append(el('p',copy[9]),ask(copy[7]),el('br'),ask(copy[8]))
+ }
+ main.querySelector("#reflection").after(guide,extra)
 }
 const target=document.getElementById(location.hash.slice(1));if(target&&panel.contains(target)){if(panel.parentElement.tagName==='DETAILS')panel.parentElement.open=true;target.scrollIntoView()}
 })();
