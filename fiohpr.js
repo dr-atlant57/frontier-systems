@@ -3,7 +3,270 @@
 const main=document.querySelector('main[data-exemplar="fiohpr"]');
 if(!main)return;
 const lang=document.documentElement.lang,ru=lang==='ru',t=(a,b)=>ru?a:b;
-const catalog=ru?[
+const dictionary=({
+ "de": {
+  "roles": [
+   "Selbstständigkeit|Für mich sorgen|Den Tag organisieren|Selbst entscheiden|Zeit einteilen|Ordnung halten|Haushalt regeln|Geld verwalten|Zukunft planen",
+   "Familie und Nahestehende|Sohn oder Tochter|Elternteil|Ehe- oder Lebenspartner|Bruder oder Schwester|Verwandte Person|Für Angehörige sorgen|Familienleben organisieren|Jüngere begleiten|Hilfe annehmen",
+   "Freundschaft und Austausch|Freund|Gesprächspartner|Zuhörer|Ratgeber|Helfer|Treffen organisieren|Teil einer Gruppe|Streit schlichten|Menschen kennenlernen",
+   "Beruf|Ausführende Person|Meister des Fachs|Fachkraft|Teammitglied|Selbstständig Arbeitende|Organisator|Führungskraft|Mentor|Experte|Berater|Ergebnis verantworten",
+   "Unternehmertum und Führung|Unternehmer|Unternehmen gründen|Eigene Dienste verkaufen|Verhandlungen führen|Team aufbauen|Ressourcen verwalten|Produkte entwickeln|Schwierige Entscheidungen treffen",
+   "Lernen und Entwicklung|Lernende Person|Studierende Person|Forscher|Beobachter|Experimentieren|Praktische Fähigkeiten erlernen|Lehrkraft|Erfahrung weitergeben",
+   "Kreativität und Ausdruck|Ideengeber|Gestalter|Designer|Erfinder|Musiker|Künstler|Erzähler|Kreativarbeit organisieren|Ungewöhnliche Lösungen finden",
+   "Bewegung und Aktivität|Fußgänger|Reisender|Fahrer|Spaziergänger|Körperlich arbeiten|Tanzen|Sport treiben|Bewegungsspiele spielen|Neue Orte erkunden",
+   "Gesellschaft und Zusammenarbeit|Nachbar|Gemeinschaftsmitglied|Freiwillig helfen|Gemeinschaftsaktionen organisieren|Andere vertreten|An Projekten mitwirken|Veränderung anstoßen",
+   "Lebensstil und Freiraum|Ausruhen|Spielen|Zum Vergnügen reisen|Freizeit genießen|Hobbys pflegen|Neues entdecken|Eigene Traditionen schaffen|Lebensstil wählen"
+  ],
+  "ui": [
+   "Rollenbaum",
+   "Zweig",
+   "Rolle",
+   "Rollenstatus",
+   "Meine Wahl",
+   "Hinzufügen",
+   "Eigene Rolle",
+   "Jetzt;Manchmal;Früher;Möchte ich;Gezwungenermaßen;Nein;Weiß nicht",
+   "Offen;Wachstum;Reife;Pause;Bewusster Verzicht",
+   "Was ist möglich?;Was interessiert mich?;Was brauche ich?"
+  ]
+ },
+ "fr": {
+  "roles": [
+   "Autonomie|Prendre soin de moi|Organiser ma journée|Décider par moi-même|Gérer mon temps|Maintenir l’ordre|Gérer le quotidien|Gérer mon argent|Préparer mon avenir",
+   "Famille et proches|Fils ou fille|Parent|Conjoint ou partenaire|Frère ou sœur|Membre de la famille|Prendre soin des proches|Organiser la vie familiale|Guider les plus jeunes|Accepter l’aide des proches",
+   "Amitié et communication|Ami|Interlocuteur|Écouter|Donner conseil|Aider|Organiser des rencontres|Membre du groupe|Régler des conflits|Faire des rencontres",
+   "Vie professionnelle|Exécutant|Maîtriser mon métier|Spécialiste|Équipier|Travailleur indépendant|Organisateur|Responsable|Mentor|Expert|Consultant|Répondre du résultat",
+   "Entrepreneuriat et gestion|Entrepreneur|Créer mon entreprise|Vendre mes services|Négocier|Former une équipe|Gérer les ressources|Créer des produits|Prendre des décisions difficiles",
+   "Apprentissage et développement|Élève|Étudiant|Chercheur|Observateur|Expérimenter|Acquérir un savoir-faire|Enseigner|Transmettre mon expérience",
+   "Créativité et expression|Proposer des idées|Créateur|Designer|Inventeur|Musicien|Artiste|Conteur|Organiser la création|Trouver des solutions originales",
+   "Mouvement et activité|Piéton|Voyageur|Conducteur|Aimer les promenades|Travailler physiquement|Danser|Faire du sport|Participer à des jeux actifs|Explorer de nouveaux lieux",
+   "Vie collective|Voisin|Membre de la communauté|Bénévole|Organiser des actions collectives|Représenter les autres|Participer aux projets communs|Initier des changements",
+   "Mode de vie et espace personnel|Me reposer|Jouer|Voyager pour le plaisir|Profiter de mon temps libre|Cultiver mes loisirs|Découvrir du nouveau|Créer mes traditions|Choisir mon mode de vie"
+  ],
+  "ui": [
+   "Arbre des rôles",
+   "Branche",
+   "Rôle",
+   "Rapport au rôle",
+   "Mon choix",
+   "Ajouter",
+   "Mon rôle",
+   "Maintenant;Parfois;Avant;Je souhaite;Par obligation;Non;Je ne sais pas",
+   "Indécis;Croissance;Maturité;Pause;Renoncement choisi",
+   "Qu’est-ce qui est possible ?;Qu’est-ce qui m’intéresse ?;De quoi ai-je besoin ?"
+  ]
+ },
+ "es": {
+  "roles": [
+   "Autonomía|Cuidarme|Organizar mi día|Tomar decisiones propias|Gestionar mi tiempo|Mantener el orden|Resolver asuntos domésticos|Administrar mi dinero|Planificar mi futuro",
+   "Familia y seres queridos|Hijo o hija|Padre o madre|Cónyuge o pareja|Hermano o hermana|Familiar|Cuidar a mis seres queridos|Organizar asuntos familiares|Orientar a los jóvenes|Aceptar ayuda de mis seres queridos",
+   "Amistad y comunicación|Amigo|Interlocutor|Oyente|Consejero|Ayudante|Organizar encuentros|Miembro del grupo|Mediar en conflictos|Conocer gente",
+   "Trabajo y profesión|Ejecutor|Dominar mi oficio|Especialista|Miembro del equipo|Trabajador independiente|Organizador|Responsable de equipo|Mentor|Experto|Consultor|Responder del resultado",
+   "Emprendimiento y gestión|Emprendedor|Crear mi negocio|Vender mis servicios|Negociar|Crear un equipo|Gestionar recursos|Crear productos|Tomar decisiones difíciles",
+   "Aprendizaje y desarrollo|Aprendiz|Estudiante|Investigador|Observador|Experimentar|Aprender habilidades prácticas|Docente|Transmitir experiencia",
+   "Creatividad y expresión|Proponer ideas|Creador|Diseñador|Inventor|Músico|Artista|Narrador|Organizar el trabajo creativo|Encontrar soluciones originales",
+   "Movimiento y actividad|Peatón|Viajero|Conductor|Amante de los paseos|Realizar trabajo físico|Bailar|Practicar deporte|Participar en juegos activos|Explorar nuevos lugares",
+   "Sociedad y cooperación|Vecino|Miembro de la comunidad|Voluntario|Organizar actividades comunitarias|Representar a otros|Participar en proyectos comunes|Iniciar cambios",
+   "Estilo de vida y espacio personal|Descansar|Jugar|Viajar por placer|Disfrutar del tiempo libre|Practicar aficiones|Explorar novedades|Crear tradiciones propias|Elegir mi estilo de vida"
+  ],
+  "ui": [
+   "Árbol de roles",
+   "Rama",
+   "Rol",
+   "Relación con el rol",
+   "Mi elección",
+   "Añadir",
+   "Mi propio rol",
+   "Ahora;A veces;Antes;Quiero;Por obligación;No;No sé",
+   "Sin decidir;Crecimiento;Madurez;Pausa;Renuncia consciente",
+   "¿Qué es posible?;¿Qué me interesa?;¿Qué recursos necesito?"
+  ]
+ },
+ "pt": {
+  "roles": [
+   "Autonomia|Cuidar de mim|Organizar o meu dia|Decidir por mim|Gerir o tempo|Manter a ordem|Resolver questões domésticas|Gerir dinheiro|Planear o futuro",
+   "Família e pessoas próximas|Filho ou filha|Pai ou mãe|Cônjuge ou parceiro|Irmão ou irmã|Familiar|Cuidar dos meus próximos|Organizar a vida familiar|Orientar os mais novos|Aceitar ajuda da família",
+   "Amizade e comunicação|Amigo|Interlocutor|Ouvinte|Conselheiro|Ajudante|Organizar encontros|Membro do grupo|Mediar conflitos|Conhecer pessoas",
+   "Trabalho e profissão|Executante|Dominar o ofício|Especialista|Membro da equipa|Trabalhador independente|Organizador|Líder|Mentor|Perito|Consultor|Responder pelo resultado",
+   "Empreendedorismo e gestão|Empreendedor|Criar o meu negócio|Vender os meus serviços|Negociar|Formar uma equipa|Gerir recursos|Criar produtos|Tomar decisões difíceis",
+   "Aprendizagem e desenvolvimento|Aprendiz|Estudante|Investigador|Observador|Experimentar|Adquirir competências práticas|Docente|Transmitir experiência",
+   "Criatividade e expressão|Propor ideias|Criador|Designer|Inventor|Músico|Artista|Narrador|Organizar trabalho criativo|Encontrar soluções originais",
+   "Movimento e atividade|Peão|Viajante|Condutor|Apreciador de passeios|Trabalhar fisicamente|Dançar|Praticar desporto|Participar em jogos ativos|Explorar novos locais",
+   "Sociedade e cooperação|Vizinho|Membro da comunidade|Voluntário|Organizar iniciativas comunitárias|Representar os outros|Participar em projetos comuns|Iniciar mudanças",
+   "Estilo de vida e espaço pessoal|Descansar|Jogar|Viajar por prazer|Desfrutar do tempo livre|Dedicar-me a passatempos|Explorar novidades|Criar tradições próprias|Escolher o meu estilo de vida"
+  ],
+  "ui": [
+   "Árvore de papéis",
+   "Ramo",
+   "Papel",
+   "Relação com o papel",
+   "A minha escolha",
+   "Adicionar",
+   "O meu papel",
+   "Agora;Às vezes;Antes;Quero;Por obrigação;Não;Não sei",
+   "Indefinido;Crescimento;Maturidade;Pausa;Renúncia consciente",
+   "O que é possível?;O que me interessa?;De que recursos preciso?"
+  ]
+ },
+ "zh": {
+  "roles": [
+   "自主生活|照顾自己|安排一天|自主决策|管理时间|保持整洁|处理家务|管理金钱|规划未来",
+   "家人与亲友|儿子或女儿|父母|配偶或伴侣|兄弟姐妹|亲属|照顾亲友|安排家庭事务|指导晚辈|接受亲友帮助",
+   "友谊与交流|朋友|交谈者|倾听者|建议者|帮手|组织聚会|团体成员|调解争议|结识新朋友",
+   "职业与工作|执行者|行家|专业人员|团队成员|独立工作者|组织者|领导者|导师|专家|顾问|对结果负责",
+   "创业与管理|创业者|创办自己的企业|销售自己的服务|谈判者|组建团队|管理资源|开发新产品|做艰难决策",
+   "学习与成长|学员|学生|研究者|观察者|实验者|掌握实践技能|教师|传授经验",
+   "创作与表达|提出创意|创作者|设计师|发明家|音乐家|艺术家|讲故事的人|组织创作|寻找独特解法",
+   "运动与活动|行人|旅行者|驾驶员|散步爱好者|从事体力劳动|跳舞|参加体育运动|参加运动游戏|探索新地点",
+   "社会与合作|邻居|社区成员|志愿者|组织公共事务|代表他人利益|参与合作项目|发起变革",
+   "生活方式与个人空间|休息|游戏|休闲旅行|享受闲暇|培养爱好|探索新事物|创造自己的传统|选择生活方式"
+  ],
+  "ui": [
+   "角色树",
+   "分支",
+   "角色",
+   "角色状态",
+   "我的选择",
+   "添加",
+   "我的角色",
+   "现在;有时;以前;想要;不得已;没有;不知道",
+   "未定;成长;成熟;暂停;主动放弃",
+   "目前能做什么？;什么让我感兴趣？;需要哪些资源？"
+  ]
+ },
+ "ja": {
+  "roles": [
+   "自立|自分をいたわる|一日を計画する|自分で決める|時間を管理する|整理整頓する|家事をこなす|お金を管理する|将来を計画する",
+   "家族と身近な人|息子・娘|親|配偶者・パートナー|きょうだい|親族|身近な人の世話をする|家族の予定を調整する|年下の人を導く|身近な人の助けを受ける",
+   "友情と交流|友人|話し相手|聞き手|助言者|手伝い役|集まりを企画する|グループの一員|争いを仲裁する|新しい人と出会う",
+   "仕事と職業|実行担当者|熟練者|専門職|チームの一員|独立して働く人|企画者|リーダー|指導役|専門家|コンサルタント|結果に責任を持つ",
+   "起業と経営|起業家|自分の事業を立ち上げる|自分のサービスを売る|交渉役|チームを作る|資源を管理する|新製品を作る|難しい決断をする",
+   "学びと成長|学習者|学生|研究者|観察者|実験者|実践的な技能を身につける|教師|経験を伝える",
+   "創造と表現|発案者|創作者|デザイナー|発明家|音楽家|芸術家|語り手|創作活動を企画する|独自の解決策を探す",
+   "運動と活動|歩行者|旅行者|運転者|散歩好き|肉体労働をする|踊る|スポーツをする|体を動かす遊びに参加する|新しい場所を探る",
+   "社会と協力|隣人|地域の一員|ボランティア|地域活動を企画する|他者の利益を代表する|共同事業に参加する|変化を起こす",
+   "暮らしと私的空間|休む|遊ぶ|楽しみのために旅をする|余暇を楽しむ|趣味に取り組む|新しいことを探る|自分の伝統を作る|生き方を選ぶ"
+  ],
+  "ui": [
+   "役割の木",
+   "枝",
+   "役割",
+   "役割との関係",
+   "私の選択",
+   "追加",
+   "自分の役割",
+   "今;時々;以前;希望する;やむを得ず;いいえ;分からない",
+   "未定;成長;成熟;休止;自ら辞退",
+   "今何ができるか？;何に興味があるか？;何が必要か？"
+  ]
+ },
+ "ko": {
+  "roles": [
+   "자립|자신을 돌보기|하루 계획하기|스스로 결정하기|시간 관리하기|정리 정돈하기|집안일 해결하기|돈 관리하기|미래 계획하기",
+   "가족과 가까운 사람|아들 또는 딸|부모|배우자 또는 동반자|형제자매|친척|가까운 사람 돌보기|가족 일 조율하기|어린 사람 이끌기|가까운 사람의 도움 받기",
+   "우정과 소통|친구|대화 상대|경청자|조언자|조력자|모임 기획자|모임 구성원|갈등 중재자|새로운 사람 만나기",
+   "일과 직업|실행자|숙련자|전문직 종사자|팀원|독립적으로 일하는 사람|기획자|관리자|멘토|전문가|컨설턴트|결과에 책임지기",
+   "창업과 경영|기업가|사업 시작하기|내 서비스 판매하기|협상가|팀 구성하기|자원 관리하기|신제품 개발자|어려운 결정 내리기",
+   "학습과 성장|학습자|학생|연구자|관찰자|실험자|실무 능력 익히기|교사|경험 전하기",
+   "창의성과 표현|아이디어 제안자|창작자|디자이너|발명가|음악가|예술가|이야기꾼|창작 활동 기획자|독창적인 해결책 찾기",
+   "움직임과 활동|보행자|여행자|운전자|산책 애호가|육체노동 하기|춤추기|운동하기|신체 놀이 참여하기|새로운 장소 탐색하기",
+   "사회와 협력|이웃|공동체 구성원|자원봉사자|공동체 활동 기획자|다른 사람의 이익 대변하기|공동 프로젝트 참여자|변화 주도자",
+   "생활 방식과 개인 공간|쉬기|놀기|즐거움을 위한 여행|여가 즐기기|취미 활동하기|새로운 것 탐색하기|나만의 전통 만들기|생활 방식 선택하기"
+  ],
+  "ui": [
+   "역할 나무",
+   "가지",
+   "역할",
+   "역할과의 관계",
+   "나의 선택",
+   "추가",
+   "나만의 역할",
+   "지금;가끔;이전;원함;어쩔 수 없이;아니요;모름",
+   "미정;성장;성숙;휴식;스스로 포기",
+   "지금 무엇이 가능한가요?;관심사는 무엇인가요?;무엇이 필요한가요?"
+  ]
+ },
+ "tr": {
+  "roles": [
+   "Bağımsızlık|Kendime bakarım|Günümü düzenlerim|Kendi kararımı veririm|Zamanımı yönetirim|Düzeni korurum|Ev işlerini çözerim|Paramı yönetirim|Geleceği planlarım",
+   "Aile ve yakınlar|Evlat|Ebeveyn|Eş veya partner|Kardeş|Akraba|Yakınlarımla ilgilenirim|Aile işlerini düzenlerim|Küçüklere rehber olurum|Yakınlarımdan yardım alırım",
+   "Dostluk ve iletişim|Arkadaş|Sohbet arkadaşı|Dinleyici|Öğüt veren|Yardımcı|Buluşma düzenleyen|Grup üyesi|Arabulucu|Yeni insanlarla tanışırım",
+   "İş ve meslek|Uygulayıcı|İşinin ustası|Uzman çalışan|Ekip üyesi|Bağımsız çalışan|Organizatör|Yönetici|Mentor|Alan uzmanı|Danışman|Sonuçtan sorumluyum",
+   "Girişimcilik ve yönetim|Girişimci|Kendi işimi kurarım|Hizmetlerimi satarım|Müzakereci|Ekip kurarım|Kaynakları yönetirim|Yeni ürünler tasarlarım|Zor kararlar alırım",
+   "Öğrenme ve gelişim|Öğrenen|Öğrenci|Araştırmacı|Gözlemci|Deney yapan|Pratik beceriler edinirim|Öğretmen|Deneyim aktarırım",
+   "Yaratıcılık ve ifade|Fikir üreticisi|Yaratıcı|Tasarımcı|Mucit|Müzisyen|Sanatçı|Hikâye anlatıcısı|Yaratıcı işleri düzenleyen|Sıra dışı çözümler bulurum",
+   "Hareket ve etkinlik|Yaya|Gezgin|Sürücü|Yürüyüş meraklısı|Fiziksel iş yaparım|Dans ederim|Spor yaparım|Hareketli oyunlara katılırım|Yeni yerler keşfederim",
+   "Toplum ve ortak çalışmalar|Komşu|Topluluk üyesi|Gönüllü|Toplumsal etkinlik düzenleyen|Başkalarının çıkarlarını temsil ederim|Ortak projelere katılırım|Değişimi başlatırım",
+   "Yaşam tarzı ve kişisel alan|Dinlenirim|Oyun oynarım|Keyif için seyahat ederim|Boş zamanın tadını çıkarırım|Hobilerimle uğraşırım|Yenilikleri araştırırım|Kendi geleneklerimi oluştururum|Yaşam tarzımı seçerim"
+  ],
+  "ui": [
+   "Rol ağacı",
+   "Dal",
+   "Rol",
+   "Rolle ilişkim",
+   "Seçimim",
+   "Ekle",
+   "Kendi rolüm",
+   "Şimdi;Bazen;Eskiden;İstiyorum;Mecburen;Hayır;Bilmiyorum",
+   "Belirsiz;Gelişim;Olgunluk;Ara;Bilinçli vazgeçiş",
+   "Şu an ne mümkün?;Neye ilgi duyuyorum?;Ne gerekiyor?"
+  ]
+ },
+ "ar": {
+  "roles": [
+   "الاستقلالية|أعتني بنفسي|أنظم يومي|أتخذ قراراتي بنفسي|أدير وقتي|أحافظ على النظام|أدبر شؤون المنزل|أدير مالي|أخطط للمستقبل",
+   "الأسرة والمقربون|ابن أو ابنة|أب أو أم|زوج أو شريك|أخ أو أخت|قريب|أرعى المقربين|أنظم شؤون الأسرة|أرشد الأصغر سنًا|أقبل مساعدة المقربين",
+   "الصداقة والتواصل|صديق|محاور|مستمع|ناصح|مساعد|منظم لقاءات|عضو في مجموعة|وسيط في النزاعات|أتعرف إلى أشخاص جدد",
+   "العمل والمهنة|منفذ|متقن لحرفتي|اختصاصي|عضو فريق|عامل مستقل|منظم|قائد|مرشد|خبير|مستشار|أتحمل مسؤولية النتيجة",
+   "ريادة الأعمال والإدارة|رائد أعمال|أؤسس مشروعي|أبيع خدماتي|مفاوض|أبني فريقًا|أدير الموارد|أبتكر منتجات جديدة|أتخذ قرارات صعبة",
+   "التعلم والتطور|متعلم|طالب|باحث|مراقب|مجرّب|أكتسب مهارات عملية|معلّم|أنقل خبرتي",
+   "الإبداع والتعبير|صاحب أفكار|مبدع|مصمم|مخترع|موسيقي|فنان|راوي قصص|منظم أنشطة إبداعية|أجد حلولًا غير مألوفة",
+   "الحركة والنشاط|ماشٍ|مسافر|سائق|محب للتنزه|أؤدي عملًا بدنيًا|أرقص|أمارس الرياضة|أشارك في ألعاب حركية|أستكشف أماكن جديدة",
+   "المجتمع والتعاون|جار|عضو مجتمع|متطوع|منظم أنشطة مجتمعية|أمثل مصالح الآخرين|أشارك في مشاريع مشتركة|أبادر بالتغيير",
+   "نمط الحياة والمساحة الشخصية|أستريح|ألعب|أسافر للمتعة|أستمتع بوقت الفراغ|أمارس هواياتي|أستكشف الجديد|أصنع تقاليدي|أختار أسلوب حياتي"
+  ],
+  "ui": [
+   "شجرة الأدوار",
+   "الفرع",
+   "الدور",
+   "علاقتي بالدور",
+   "اختياري",
+   "إضافة",
+   "دوري الخاص",
+   "الآن;أحيانًا;سابقًا;أرغب;اضطرارًا;لا;لا أعرف",
+   "لم أحدد;نمو;نضج;توقف مؤقت;تخلٍّ واعٍ",
+   "ما المتاح الآن؟;ما الذي يهمني؟;ما الموارد المطلوبة؟"
+  ]
+ },
+ "hi": {
+  "roles": [
+   "आत्मनिर्भरता|अपना ख्याल रखना|दिन की योजना बनाना|स्वतंत्र निर्णय लेना|समय सँभालना|व्यवस्था रखना|घरेलू काम सँभालना|धन का प्रबंधन|भविष्य की योजना",
+   "परिवार और प्रियजन|बेटा या बेटी|माता या पिता|जीवनसाथी या साथी|भाई या बहन|रिश्तेदार|प्रियजनों की देखभाल|पारिवारिक काम सँभालना|छोटों का मार्गदर्शन|प्रियजनों से मदद लेना",
+   "मित्रता और संवाद|मित्र|बातचीत का साथी|श्रोता|सलाह देने वाला|सहायक|मुलाकातों का आयोजक|समूह का सदस्य|विवाद में मध्यस्थ|नए लोगों से मिलना",
+   "काम और पेशा|कार्य निष्पादक|अपने काम में कुशल|पेशेवर|टीम सदस्य|स्वतंत्र कर्मी|आयोजक|प्रबंधक|मार्गदर्शक|विशेषज्ञ|परामर्शदाता|परिणाम की जिम्मेदारी लेना",
+   "उद्यमिता और प्रबंधन|उद्यमी|अपना व्यवसाय शुरू करना|अपनी सेवाएँ बेचना|वार्ताकार|टीम बनाना|संसाधन सँभालना|नए उत्पाद बनाना|कठिन निर्णय लेना",
+   "सीखना और विकास|शिक्षार्थी|विद्यार्थी|शोधकर्ता|पर्यवेक्षक|प्रयोगकर्ता|व्यावहारिक कौशल सीखना|शिक्षक|अनुभव बाँटना",
+   "रचनात्मकता और अभिव्यक्ति|विचार देना|रचनाकार|डिज़ाइनर|आविष्कारक|संगीतकार|कलाकार|कथाकार|रचनात्मक कार्य का आयोजक|अनूठे समाधान खोजना",
+   "गतिशीलता और गतिविधि|पैदल यात्री|यात्री|चालक|सैर का शौकीन|शारीरिक श्रम करना|नृत्य करना|खेलकूद करना|सक्रिय खेलों में भाग लेना|नई जगहें खोजना",
+   "समाज और सहयोग|पड़ोसी|समुदाय का सदस्य|स्वयंसेवक|सामाजिक कार्य का आयोजक|दूसरों के हितों का प्रतिनिधित्व|साझा परियोजनाओं में भाग लेना|बदलाव शुरू करना",
+   "जीवनशैली और निजी स्थान|आराम करना|खेलना|आनंद के लिए यात्रा करना|खाली समय का आनंद लेना|शौक पूरे करना|नई चीज़ें खोजना|अपनी परंपराएँ बनाना|जीवनशैली चुनना"
+  ],
+  "ui": [
+   "भूमिकाओं का वृक्ष",
+   "शाखा",
+   "भूमिका",
+   "भूमिका से संबंध",
+   "मेरी पसंद",
+   "जोड़ें",
+   "मेरी अपनी भूमिका",
+   "अभी;कभी-कभी;पहले;इच्छा है;मजबूरी में;नहीं;पता नहीं",
+   "अनिर्णीत;विकास;परिपक्वता;विराम;स्वेच्छा से त्याग",
+   "अभी क्या संभव है?;किसमें रुचि है?;कौन से संसाधन चाहिए?"
+  ]
+ }
+})[lang];
+const local=dictionary?.ui;
+const catalog=dictionary?dictionary.roles.map(row=>{const [name,...items]=row.split('|');return [name,items]}):ru?[
  [
   "Самостоятельность",
   [
@@ -347,7 +610,7 @@ const sample=Object.keys(examples).map(Number);
  row.append(sum,el('p',prompts[n]||t('Данных нет. Для сопоставления сначала нужны выбранная роль, одинаковая задача, нагрузка и критерий наблюдения.','No observations yet. First specify the role, a comparable task and load, and an observation criterion.')));
  (v?axisBox:more).append(row)
 });
-const tree=section('tree',t('Дерево человеческого потенциала','Tree of human potential'),t('Корни — условия и ограничения. Ствол — устойчивость и управление. Выберите плод или ветвь, затем примеряйте роль. Развивать каждую роль не требуется.','Roots represent conditions and constraints. The trunk stands for stability and control. Choose a fruit or a branch to try on a role. Developing every role is optional.'));
+const tree=section('tree',local?local[0]:t('Дерево человеческого потенциала','Tree of human potential'),t('Корни — условия и ограничения. Ствол — устойчивость и управление. Выберите плод или ветвь, затем примеряйте роль. Развивать каждую роль не требуется.','Roots represent conditions and constraints. The trunk stands for stability and control. Choose a fruit or a branch to try on a role. Developing every role is optional.'));
 tree.append(el('strong',t('10 ветвей · 86 исходных ролей · CRANIO Personal Navigator T0 v0.2','10 branches · 86 original roles · CRANIO Personal Navigator T0 v0.2')));
 const spread=el('div',null,'fi-split'),canopy=el('div',null,'fi-canopy'),editor=el('div',null,'fi-editor');
 tree.append(spread);spread.append(canopy,editor);
@@ -375,14 +638,14 @@ function select(name,options){
  options.forEach((label,i)=>s.add(new Option(label,i)));
  wrap.append(s);editor.append(wrap);return s
 }
-const branch=select(t('Ветвь','Branch'),catalog.map(([n],i)=>(i+1)+' · '+n)),role=select(t('Роль','Role'),[]);
-const stateNames=t(['Сейчас','Иногда','Раньше','Хочу','Вынужденно','Нет','Не знаю'],['Now','Sometimes','Previously','Want to','Obliged','No','Unsure']);
-const status=select(t('Отношение к роли','Role status'),stateNames);
-const stage=select(t('Мой выбор','My choice'),t(['Не определено','Рост','Зрелость','Пауза','Осознанный отказ'],['Undecided','Growth','Maturity','Pause','Deliberate refusal']));
-const questions=t(['Что доступно сейчас?','Что интересно?','Какие ресурсы нужны?'],['What is accessible now?','What interests you?','Which resources are needed?']);
+const branch=select(local?local[1]:t('Ветвь','Branch'),catalog.map(([n],i)=>(i+1)+' · '+n)),role=select(local?local[2]:t('Роль','Role'),[]);
+const stateNames=local?local[7].split(';'):t(['Сейчас','Иногда','Раньше','Хочу','Вынужденно','Нет','Не знаю'],['Now','Sometimes','Previously','Want to','Obliged','No','Unsure']);
+const status=select(local?local[3]:t('Отношение к роли','Role status'),stateNames);
+const stage=select(local?local[4]:t('Мой выбор','My choice'),local?local[8].split(';'):t(['Не определено','Рост','Зрелость','Пауза','Осознанный отказ'],['Undecided','Growth','Maturity','Pause','Deliberate refusal']));
+const questions=local?local[9].split(';'):t(['Что доступно сейчас?','Что интересно?','Какие ресурсы нужны?'],['What is accessible now?','What interests you?','Which resources are needed?']);
 const fields=questions.map(q=>{const input=el('input');input.maxLength=160;input.placeholder=q;input.setAttribute('aria-label',q);editor.append(input);return input});
-const form=el('form'),custom=el('input'),add=el('button',t('Добавить','Add'));
-custom.placeholder=t('Моя роль','My own role');custom.setAttribute('aria-label',custom.placeholder);custom.maxLength=70;form.append(custom,add);editor.append(form);
+const form=el('form'),custom=el('input'),add=el('button',local?local[5]:t('Добавить','Add'));
+custom.placeholder=local?local[6]:t('Моя роль','My own role');custom.setAttribute('aria-label',custom.placeholder);custom.maxLength=70;form.append(custom,add);editor.append(form);
 const saved=new Map(),buttons=new Map();
 const key=()=>branch.value+'-'+role.value;
 function change(){
@@ -732,12 +995,21 @@ if(ru||lang==='en'){
   const anchors=['control','profile','tree','case','practice','institute'];
   anchors.forEach((key,i)=>{
    const row=el('p'),link=el('a','0'+(i+1)+'  '+copy[i+1]+' ↗');
-   link.href='#'+key;link.addEventListener('click',()=>{extra.open=true});
+   link.href='#'+key;link.addEventListener('click',()=>{if(key!=='tree')extra.open=true});
    row.append(link);guide.append(row)
   });
   guide.append(el('p',copy[9]),ask(copy[7]),el('br'),ask(copy[8]))
  }
- main.querySelector("#reflection").after(guide,extra)
+ const rolePanel=el('div',null,'fi');
+ if(copy){
+  tree.lang=lang;tree.dir=lang==='ar'?'rtl':'ltr';
+  tree.querySelector('p').textContent=copy[3];
+  tree.querySelector('strong').textContent='10 / 86 · CRANIO Personal Navigator T0 v0.2';
+  tree.querySelector('small').remove();
+  rolePanel.append(tree);
+  extra.querySelector('summary').textContent='FIOHPR · English';
+ }
+ main.querySelector("#reflection").after(guide,rolePanel,extra)
 }
 const target=document.getElementById(location.hash.slice(1));if(target&&panel.contains(target)){if(panel.parentElement.tagName==='DETAILS')panel.parentElement.open=true;target.scrollIntoView()}
 })();
