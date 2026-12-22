@@ -233,3 +233,15 @@
  [data-spread="4"] .rf-atlas .rf-art{order:2}
  [data-spread="4"] .rf-title{margin-top:1.6rem}
 }
+
+.rf-demo,.rf-exercise{min-width:0;overflow-wrap:anywhere}
+.rf-exercise{margin:1rem;padding:.6rem;border:1px solid currentColor;border-radius:12px;color:inherit}
+.rf-exercise legend{max-width:100%;white-space:normal}
+.rf-exercise :is(label,button,output){display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font:inherit;min-height:44px;color:inherit}
+.rf-exercise button{background:transparent;border:1px solid currentColor;border-radius:8px;cursor:pointer;padding:.4em;white-space:normal;max-width:100%}
+.rf-exercise input[type=range]{width:100%;min-height:44px}
+.rf-exercise input[type=checkbox]{width:24px;height:24px}
+.rf-exercise :focus-visible,.fi :focus-visible,.rf-index button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.fi-bar,.fi-vector svg,.fi-canopy{direction:ltr}
+.fi :is(p,summary,h2,a,label){overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.rf-study *,.rfs-shell *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1067,6 +1067,52 @@ function atlas(id,active){
  '<g transform="translate(18 20)">'+repeat(4,i=>r(i*24,0,18,6,i===active?gold:mist))+'</g>'
 }
 
+
+// Concept exercises, deliberately independent of the four value-factor buttons.
+function exercise(id,panel,svg){
+ const words={
+ ru:'Модель|Подключённые модули|Резерв|Подтвердить передачу|Отправитель|Перевозчик|Получатель|Принято|Начать заново|Перенос в две точки|Регламент|Обучение|Выберите оба условия|Можно проверить перенос',
+ en:'Model|Connected modules|Reserve|Confirm handover|Sender|Carrier|Recipient|Received|Start over|Transfer to two sites|Procedure|Training|Select both conditions|Ready to test transfer',
+ de:'Modell|Aktive Module|Reserve|Übergabe bestätigen|Absender|Transporteur|Empfänger|Erhalten|Neu beginnen|Übertragung auf zwei Standorte|Verfahren|Schulung|Beide Bedingungen auswählen|Übertragung testbar',
+ fr:'Modèle|Modules connectés|Réserve|Confirmer la remise|Expéditeur|Transporteur|Destinataire|Reçu|Recommencer|Transfert vers deux sites|Procédure|Formation|Sélectionner les deux conditions|Transfert à tester',
+ es:'Modelo|Módulos conectados|Reserva|Confirmar entrega|Remitente|Transportista|Destinatario|Recibido|Reiniciar|Transferencia a dos sedes|Procedimiento|Formación|Elige ambas condiciones|Se puede probar la transferencia',
+ pt:'Modelo|Módulos ligados|Reserva|Confirmar entrega|Remetente|Transportadora|Destinatário|Recebido|Reiniciar|Transferência para dois locais|Procedimento|Formação|Selecione as duas condições|Transferência pronta para teste',
+ tr:'Model|Bağlı modüller|Yedek|Teslimi onayla|Gönderen|Taşıyıcı|Alıcı|Alındı|Yeniden başla|İki noktaya aktarım|Prosedür|Eğitim|İki koşulu da seçin|Aktarım denenebilir',
+ ar:'نموذج|الوحدات المتصلة|الاحتياطي|تأكيد التسليم|المرسل|الناقل|المستلم|تم الاستلام|إعادة البدء|النقل إلى موقعين|الإجراء|التدريب|اختر الشرطين|يمكن اختبار النقل',
+ hi:'मॉडल|जुड़े मॉड्यूल|आरक्षित|हस्तांतरण की पुष्टि करें|प्रेषक|वाहक|प्राप्तकर्ता|प्राप्त|फिर शुरू करें|दो स्थानों पर हस्तांतरण|प्रक्रिया|प्रशिक्षण|दोनों शर्तें चुनें|हस्तांतरण का परीक्षण संभव है',
+ zh:'模型|已连接模块|备用|确认交接|发件人|承运人|收件人|已签收|重新开始|复制到两个地点|操作规程|培训|请选择两个条件|可以测试复制',
+ ja:'モデル|接続モジュール|予備|引き渡しを確認|発送者|運送者|受取人|受領済み|最初から|二拠点への移転|手順|研修|両方の条件を選択|移転をテストできます',
+ ko:'모형|연결 모듈|예비|인계 확인|발송인|운송인|수령인|수령 완료|다시 시작|두 지점에 이전|절차|교육|두 조건 선택|이전 시험 가능'
+ }[lang()].split('|');
+ const box=doc.createElement('fieldset'),legend=doc.createElement('legend'),out=doc.createElement('output');
+ box.className='rf-exercise';box.append(legend);panel.querySelector('.rf-art').after(box);
+ const render=(step,text,show)=>{
+  svg.innerHTML=atlas(id,step);
+  const layers=svg.querySelectorAll('g[opacity]');
+  layers.forEach((g,i)=>g.setAttribute('opacity',show(i)?1:.13));
+  out.textContent=text;
+ };
+ function input(type,name){
+  const lab=doc.createElement('label'),el=doc.createElement('input');el.type=type;
+  lab.append(name,el);box.append(lab);return el
+ }
+ legend.textContent=words[0]+' · '+words[id==='archi'?1:id==='cide'?3:9];
+ if(id==='archi'){
+  const slider=input('range',words[1]);slider.min=1;slider.max=4;slider.value=2;
+  slider.oninput=()=>{const n=Number(slider.value);render(n-1,n+' / 4 · '+words[2]+' '+(4-n),i=>i<n)};
+  slider.oninput()
+ }else if(id==='cide'){
+  let pos=0;const b=doc.createElement('button');b.type='button';box.append(b);
+  function next(){render(pos,words[pos+4],i=>i<=pos);b.textContent=pos===3?words[8]:words[3]+' · '+words[pos+5]}
+  b.onclick=()=>{pos=(pos+1)%4;next()};next()
+ }else{
+  const a=input('checkbox',words[10]),b=input('checkbox',words[11]);
+  a.onchange=b.onchange=()=>{const ok=a.checked&&b.checked;render(ok?3:a.checked?1:0,words[ok?13:12],i=>i===0||ok||(i===1&&a.checked))};
+  a.onchange()
+ }
+ box.append(out)
+}
+
 const spread={archi:1,matrix:2,decision:3,cide:4,tourism:2,energy:1,role:3,aris:4,cranio:2,dam:1,kleos:4,vita:3,nemt:1,executive:2,discovery:4,'ai-audit':3,passport:2,trainmind:4,circular:3,duplication:1,twinmind:2};
 function mapFor(id,host,items,title){
  const sequence=exhibits[id]?[...exhibits[id].order].map(n=>Number(n)-1):[0,1,2,3];
@@ -1185,6 +1231,15 @@ function mapFor(id,host,items,title){
   b.onclick=()=>choose(i);bar.append(b)
  });
  choose(0);
+ if(!host.classList.contains('rfs-shell')&&['archi','cide','duplication'].includes(id)){
+  const demo=panel.cloneNode(false);
+  demo.className='rf-demo';
+  const art=panel.querySelector('.rf-art');demo.append(art);panel.prepend(demo);
+  exercise(id,demo,svg);
+  bar.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   caption.textContent=items[i];bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  })
+ }
  if(host.classList.contains('rfs-shell')&&spread[id]%2===0)host.prepend(panel);else host.append(panel)
 }
 function explorePage(){
