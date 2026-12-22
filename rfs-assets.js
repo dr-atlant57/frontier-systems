@@ -404,6 +404,169 @@ const labels={
   "M10 90L90 68L145 70L290 10M145 70L290 50M145 70L290 87"
  ]
 }, ids=Object.keys(pilots);
+const exhibits={
+ "superagent": {
+  "url": "/project-lab/superagent/",
+  "bg": "#151d38",
+  "ink": "#acbcff",
+  "order": "2143",
+  "trace": "M22 26L160 82L298 26M22 136L160 82L298 136"
+ },
+ "archi": {
+  "url": "/project-lab/archi-compute/",
+  "bg": "#102a33",
+  "ink": "#77e4ef",
+  "order": "1324",
+  "trace": "M18 60L160 8L302 60V103L160 155L18 103ZM18 60L160 112L302 60M160 112V155"
+ },
+ "matrix": {
+  "url": "/project-lab/matrix-gate/",
+  "bg": "#20172e",
+  "ink": "#eca6fa",
+  "order": "1243",
+  "trace": "M144 0V162M176 0V162M14 81H145M175 81H306"
+ },
+ "decision": {
+  "url": "/project-lab/decision-dna/",
+  "bg": "#fff4db",
+  "ink": "#83471a",
+  "order": "1423",
+  "trace": "M0 80Q80 -16 160 80T320 80M0 80Q80 176 160 80T320 80"
+ },
+ "cide": {
+  "url": "/project-lab/cide/",
+  "bg": "#e6f6fc",
+  "ink": "#115e74",
+  "order": "1234",
+  "trace": "M45 41H135V121H45ZM185 41H275V121H185ZM136 63H185M136 100H185"
+ },
+ "tourism": {
+  "url": "/project-lab/tourism-os/",
+  "bg": "#fff0da",
+  "ink": "#904220",
+  "order": "1324",
+  "trace": "M0 134Q74 78 160 126T320 126M0 148Q74 92 160 140T320 140M200 44A29 29 0 1 1 258 44"
+ },
+ "energy": {
+  "url": "/project-lab/energy-loss/",
+  "bg": "#21261a",
+  "ink": "#d6ed64",
+  "order": "1234",
+  "trace": "M0 115H62L87 32L118 123L141 57L180 115H320M18 139H302"
+ },
+ "role": {
+  "url": "/project-lab/role-navigation/",
+  "bg": "#f3edff",
+  "ink": "#67449b",
+  "order": "1243",
+  "trace": "M35 18H109L211 144H285M35 144H109L211 18H285"
+ },
+ "aris": {
+  "url": "/project-lab/aris-home/",
+  "bg": "#fff4eb",
+  "ink": "#883f38",
+  "order": "2134",
+  "trace": "M47 138V69L160 12L273 69V138ZM130 138V95H190V138"
+ },
+ "cranio": {
+  "url": "/project-lab/cranio-systems/",
+  "bg": "#f9f0ec",
+  "ink": "#844b62",
+  "order": "1234",
+  "trace": "M104 81A56 68 0 1 0 216 81A56 68 0 1 0 104 81M70 81Q160 12 250 81Q160 150 70 81"
+ },
+ "fiohpr": {
+  "url": "/project-lab/human-potential/",
+  "bg": "#edf7eb",
+  "ink": "#286744",
+  "order": "1324",
+  "trace": "M20 81Q160 -37 300 81Q160 199 20 81M160 0V162"
+ },
+ "dam": {
+  "url": "/project-lab/dam-risk-priority/",
+  "bg": "#112637",
+  "ink": "#8ad0ff",
+  "order": "1243",
+  "trace": "M0 42H113L187 148H320M0 68H98L152 148M0 92H82L124 148M0 116H65L93 148"
+ },
+ "kleos": {
+  "url": "/project-lab/kleos/",
+  "bg": "#231e38",
+  "ink": "#d5b2ff",
+  "order": "2134",
+  "trace": "M22 143H91V105H161V65H230V23H298"
+ },
+ "vita": {
+  "url": "/project-lab/vita-wellness/",
+  "bg": "#fff3d2",
+  "ink": "#775c09",
+  "order": "1234",
+  "trace": "M38 81Q156 -40 286 81Q156 202 38 81M155 10V152"
+ },
+ "nemt": {
+  "url": "/nemt-ai-dispatch/passport/",
+  "bg": "#142338",
+  "ink": "#7fe7ba",
+  "order": "1243",
+  "trace": "M14 18H304V144H14ZM112 18V144M202 18V144M14 81H304"
+ },
+ "executive": {
+  "url": "/project-lab/executive-twin/",
+  "bg": "#281e1d",
+  "ink": "#ffca8c",
+  "order": "1324",
+  "trace": "M44 81A62 62 0 1 0 168 81A62 62 0 1 0 44 81M152 81A62 62 0 1 0 276 81A62 62 0 1 0 152 81"
+ },
+ "discovery": {
+  "url": "/project-lab/enterprise-discovery/",
+  "bg": "#142e2b",
+  "ink": "#81eac6",
+  "order": "2134",
+  "trace": "M8 81H312M160 8V154M80 0V162M240 0V162M0 40H320M0 122H320"
+ },
+ "ai-audit": {
+  "url": "/audit/passport/",
+  "bg": "#edf1fc",
+  "ink": "#2646a0",
+  "order": "2134",
+  "trace": "M20 16H124V146H20ZM124 16L219 81L124 146M219 81H308"
+ },
+ "passport": {
+  "url": "/project-lab/commercial-passport/",
+  "bg": "#fcf3de",
+  "ink": "#7d501a",
+  "order": "1243",
+  "trace": "M26 14H140V148H26ZM45 35H117M45 126H117M140 80H201L265 14M201 80L265 148"
+ },
+ "soma": {
+  "url": "/project-lab/soma-paradiso/",
+  "bg": "#e6f7f3",
+  "ink": "#05695c",
+  "order": "1324",
+  "trace": "M14 140V75L81 18L148 75V140ZM171 140V75L238 18L305 75V140ZM0 140H320"
+ },
+ "trainmind": {
+  "url": "/project-lab/trainmind/",
+  "bg": "#eff2ff",
+  "ink": "#464185",
+  "order": "1423",
+  "trace": "M16 24Q98 8 160 44Q222 8 304 24V138Q222 122 160 158Q98 122 16 138ZM160 44V158"
+ },
+ "circular": {
+  "url": "/project-lab/circular-water/",
+  "bg": "#e4faf1",
+  "ink": "#106653",
+  "order": "1234",
+  "trace": "M26 81A134 66 0 1 0 294 81A134 66 0 1 0 26 81M146 6L164 15L146 24M174 138L156 147L174 156"
+ },
+ "duplication": {
+  "url": "/project-lab/duplication-engine/",
+  "bg": "#242339",
+  "ink": "#efbaff",
+  "order": "2134",
+  "trace": "M20 47H92V119H20ZM128 47H192V119H128ZM224 14H290V74H224ZM224 88H290V148H224Z"
+ }
+};
 const intents={ru:['Все форматы','Приобретение','Пилот'],en:['All formats','Acquisition','Pilot'],de:['Alle Formate','Erwerb','Pilot'],es:['Todos los formatos','Adquisición','Piloto'],fr:['Tous les formats','Acquisition','Pilote'],pt:['Todos os formatos','Aquisição','Piloto'],ar:['كل الصيغ','استحواذ','تجربة'],zh:['全部形式','收购','试点'],tr:['Tüm biçimler','Satın alma','Pilot'],hi:['सभी प्रारूप','अधिग्रहण','पायलट'],ko:['전체 유형','인수','시범 사업'],ja:['すべての形式','取得','実証']};
 const appearance=document.getElementById('appearance');
 if(appearance){
@@ -413,7 +576,7 @@ if(appearance){
 }
 const key='rfs.collection.v1', doc=document, html=doc.documentElement;
 const lang=()=>Object.hasOwn(labels,html.lang)?html.lang:'en';
-const url=(id,l)=>pilots[id]?pilots[id][0]+(l==='en'?'':l+'/'):'/project-lab/?lang='+l+'#asset-'+id;
+const url=(id,l)=>pilots[id]?pilots[id][0]+(l==='en'?'':l+'/'):exhibits[id].url+(l==='en'?'':l+'/');
 let saved=new Set(),volatile=false;
 if(appearance){
  const themeNames={en:'Light theme',ru:'Светлая тема',ar:'الوضع الفاتح',de:'Helles Design',fr:'Thème clair',es:'Tema claro',pt:'Tema claro',tr:'Açık tema',zh:'浅色主题',ko:'밝은 테마',ja:'ライトテーマ',hi:'हल्की थीम'};
@@ -440,8 +603,10 @@ function sync(){
  for(const s of shells){
   const id=s.dataset.item;
   s.hidden=(location.hash==='#collection'&&!saved.has(id))||
-   Boolean((audience||interest)&&!pilots[id])||
-   (audience==='operator'&&id==='business')||(audience==='portfolio'&&id==='water')
+   (interest==='4'&&['fiohpr','ai-audit','soma'].includes(id))||
+   (interest==='5'&&['fiohpr','ai-audit','soma','cranio','dam'].includes(id))||
+   (audience==='operator'&&['business','fiohpr','soma','vita','executive'].includes(id))||
+   (audience==='portfolio'&&!['business','twinmind','superagent','archi','matrix','decision','tourism','role','aris','kleos','vita','executive','passport','trainmind','circular','duplication'].includes(id))
  }
  const count=doc.querySelector('.rfs-count');
  if(count&&lang()==='ru')count.textContent='Архитектур: '+shells.filter(s=>!s.hidden&&!s.querySelector('details').hidden).length;
@@ -449,7 +614,7 @@ function sync(){
 }
 function controls(id,l){
  const t=labels[l];
- return '<div class="rf-actions">'+(pilots[id]?'<a href="'+url(id,l)+'">'+t[3]+'</a>':'')+'<button data-bookmark="'+id+'"></button><button data-copylink="'+id+'">'+t[6]+'</button><button data-sharelink="'+id+'">'+t[7]+'</button></div>'
+ return '<div class="rf-actions">'+((pilots[id]||exhibits[id])?'<a href="'+url(id,l)+'">'+t[3]+'</a>':'')+'<button data-bookmark="'+id+'"></button><button data-copylink="'+id+'">'+t[6]+'</button><button data-sharelink="'+id+'">'+t[7]+'</button></div>'
 }
 // Coordinates describe four published value factors, not performance measurements.
 const story={
@@ -592,6 +757,9 @@ const layouts={
 };
 function mapFor(id,host,items,title){
  const [coords,edges]=layouts[id].split('|'),v=coords.split(' ').map(Number);
+ const exhibit=exhibits[id];
+ const sequence=exhibit?[...exhibit.order].map(n=>Number(n)-1):[0,1,2,3];
+ items=sequence.map(n=>items[n]);
  const points=items.map((_,i)=>v.slice(i*2,i*2+2));
  const accent=id==='water'?'#66dbff':id==='business'?'#ffd18a':id==='twinmind'?'#64f3cc':['#b7a5ff','#7ad6fc','#ffbb91','#8cf0cb'][Object.keys(layouts).indexOf(id)%4];
  const figure=doc.createElement('div');
@@ -600,7 +768,8 @@ function mapFor(id,host,items,title){
   const [a,b]=[...pair].map(n=>points[n]);
   return '<path data-edge="'+pair+'" d="M'+a+'L'+b+'"/>'
  }).join('');
- const landscape={
+ if(exhibit){figure.style.setProperty('--panel',exhibit.bg);figure.style.setProperty('--signal',exhibit.ink);figure.classList.add('rf-exhibit');if(exhibit.bg[1]==='e'||exhibit.bg[1]==='f')figure.classList.add('rf-ivory')}
+ const landscape=exhibit?.trace||{
   water:'M0 139 Q40 115 80 139 T160 139 T240 139 T320 139 M0 150 Q40 126 80 150 T160 150 T240 150 T320 150 M22 51H45V98H0 M264 119V51H320 M264 74H298V0',
   twinmind:'M0 81H48 Q142 -40 266 81 H320 M48 81 Q142 202 266 81 M0 58H26L48 81L26 104H0 M320 58H290L266 81L290 104H320',
   business:'M26 16V140H302 M123 85L292 16 M123 85L292 85 M123 85L292 130 M203 85V140 M271 34V140'
@@ -637,13 +806,14 @@ function explorePage(){
  const request=actions.querySelector('a').cloneNode(true);
  request.className='';request.textContent=words[3];
  const dest=new URL(request.href);dest.searchParams.set('product',name+' — '+words[3]);request.href=dest.href;
- brief.innerHTML='<strong>'+words[4+ids.indexOf(id)]+'</strong><p>'+h[2].nextElementSibling.textContent+'</p>';
+ brief.innerHTML='<strong>'+(main.dataset.profile||words[4+ids.indexOf(id)])+'</strong><p>'+h[2].nextElementSibling.textContent+'</p>';
  brief.append(main.querySelector('section small').cloneNode(true));
  actions.before(brief);actions.append(request);
+ if(main.querySelector('[data-evidence]'))actions.prepend(main.querySelector('[data-evidence]').cloneNode(true));
  if(id==='water')actions.prepend(main.querySelector('a[href^="/water-utility/"]').cloneNode(true));
  actions.after(nav);
  mapFor(id,host,labels,h[0].textContent);
- addModel(id,h[1]);
+ if(pilots[id])addModel(id,h[1]);
  if(h.some(el=>'#'+el.id===location.hash))doc.getElementById(location.hash.slice(1)).scrollIntoView()
 }
 function addModel(id,heading){
@@ -738,4 +908,140 @@ addEventListener('hashchange',route);
 doc.addEventListener('frontier:language',()=>queueMicrotask(mount));
 doc.addEventListener('DOMContentLoaded',route);
 mount()
+})();
+// A reading aid for the public model. Interactive cues never replace the underlying text.
+(()=>{
+ const page=document.querySelector('.rf-page main');
+ if(!page)return;
+ const id=page.querySelector('[data-bookmark]').dataset.bookmark;
+ const flows={
+ "water": [
+  "Журнал ремонтов/Участок сети/Приоритет работ",
+  "Repair log/Network district/Work priority"
+ ],
+ "twinmind": [
+  "Рабочий случай/Аргументы эксперта/Проверка преемником",
+  "Work case/Expert reasoning/Successor review"
+ ],
+ "business": [
+  "Затраты/Вклад единицы/Порог объёма",
+  "Costs/Unit contribution/Break-even volume"
+ ],
+ "superagent": [
+  "Общий запрос/Разделение ролей/Проверка дублей",
+  "Shared brief/Role assignment/Duplicate check"
+ ],
+ "archi": [
+  "Профиль задач/Состав модулей/Стоимость задания",
+  "Workload/Module mix/Cost per job"
+ ],
+ "matrix": [
+  "Набор полей/Права роли/Список исключений",
+  "Data fields/Role permissions/Exceptions"
+ ],
+ "decision": [
+  "Решение/Аргументы/Повторная оценка",
+  "Decision/Reasoning/Reassessment"
+ ],
+ "cide": [
+  "Заказ/Две версии статуса/Расхождение",
+  "Order/Two status records/Mismatch"
+ ],
+ "tourism": [
+  "Отмена гостем/Ответ объекта/Подтверждение",
+  "Guest cancellation/Host response/Confirmation"
+ ],
+ "energy": [
+  "Показания/Поправка на нагрузку/Разница расхода",
+  "Readings/Load adjustment/Usage delta"
+ ],
+ "role": [
+  "Рабочая задача/Навык/Разрыв требований",
+  "Task/Skill/Requirement gap"
+ ],
+ "aris": [
+  "Перенос встречи/Зависимые задачи/Новый план",
+  "Rescheduled event/Dependencies/Revised plan"
+ ],
+ "cranio": [
+  "Наблюдение/Шкала комфорта/Полнота записи",
+  "Observation/Comfort scale/Entry completeness"
+ ],
+ "fiohpr": [
+  "Вопрос/Этическая оценка/Протокол проверки",
+  "Question/Ethics review/Validation protocol"
+ ],
+ "dam": [
+  "Архив показаний/Проверка инженером/Основания обследования",
+  "Archived readings/Engineer review/Investigation basis"
+ ],
+ "kleos": [
+  "Передача задачи/Ожидание/Причина задержки",
+  "Handoff/Wait/Delay cause"
+ ],
+ "vita": [
+  "Одна технология/Два сегмента/Стоимость обслуживания",
+  "One technology/Two segments/Service cost"
+ ],
+ "nemt": [
+  "Перенос поездки/Назначение машины/Пустой пробег",
+  "Pickup change/Vehicle allocation/Empty miles"
+ ],
+ "executive": [
+  "Выбор руководителя/Отклонённые варианты/Проверка преемником",
+  "Executive choice/Rejected options/Successor review"
+ ],
+ "discovery": [
+  "Регламент/Фактический путь/Узел задержки",
+  "Procedure/Actual path/Bottleneck"
+ ],
+ "ai-audit": [
+  "Риск/Требование/Ответственный",
+  "Risk/Requirement/Owner"
+ ],
+ "passport": [
+  "Задача покупателя/Доказательство/Путь к запросу",
+  "Buyer need/Evidence/Inquiry route"
+ ],
+ "soma": [
+  "Межсезонье/Работа и проживание/Загрузка по неделям",
+  "Off season/Work and stay/Weekly occupancy"
+ ],
+ "trainmind": [
+  "Задача с подсказкой/Повтор без помощи/Разбор ошибок",
+  "Guided task/Unaided repeat/Error review"
+ ],
+ "circular": [
+  "Исходный поток/Проверка качества/Баланс возврата",
+  "Source flow/Quality check/Reuse balance"
+ ],
+ "duplication": [
+  "Инструкция/Новая команда/Отклонения",
+  "Playbook/New team/Deviations"
+ ]
+};
+ const l=document.documentElement.lang;
+ const model={ru:'Сценарий для проверки',en:'Scenario to test',de:'Prüfszenario',fr:'Scénario à tester',es:'Escenario a probar',pt:'Cenário a testar',tr:'Test senaryosu',zh:'待验证情景',ja:'検証シナリオ',ko:'검증 시나리오',hi:'परीक्षण परिदृश्य',ar:'سيناريو للاختبار'};
+ const factors=[...page.querySelectorAll('section li')];
+ const flow=document.createElement('div');flow.className='rfs-flow';
+ const header=document.createElement('strong');header.textContent=model[l];flow.append(header);
+ const nodes=document.createElement('ol');flow.append(nodes);
+ const parts=l==='ru'||l==='en'?flows[id][Number(l==='en')].split('/'):[page.dataset.profile?.split(' · ').pop()||page.querySelector('main>h2').textContent,factors[0].textContent,factors[2].textContent];
+ for(const text of parts){const step=document.createElement('li');step.textContent=text;nodes.append(step)}
+ page.querySelector('.rf-brief').after(flow);
+ const steps=[...page.querySelectorAll('.rf-steps button')];
+ const group=page.querySelector('section ul');
+ if(group&&steps.length===4){
+  group.className='rf-index';
+  for(const [i,step] of steps.entries()){
+   const line=factors.find(li=>step.getAttribute('aria-label').endsWith('· '+li.textContent));
+   if(!line)continue;
+   const action=document.createElement('button');action.type='button';
+   action.textContent='0'+(i+1)+'  '+line.textContent;
+   action.onclick=()=>step.click();
+   line.replaceChildren(action);group.append(line)
+  }
+  function highlight(){group.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',steps[i].getAttribute('aria-pressed')))}
+  steps.forEach(b=>b.addEventListener('click',highlight));highlight()
+ }
 })();

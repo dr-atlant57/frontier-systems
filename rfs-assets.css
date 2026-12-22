@@ -65,3 +65,28 @@
 .rf-map .rf-steps button{font-size:clamp(.77rem,1.1vw,.96rem);font-family:inherit;line-height:1.35;overflow-wrap:anywhere;padding:6px 3px}
 .rfs-shell:is([data-item=water],[data-item=twinmind],[data-item=business]) .rf-steps{grid-template-columns:1fr 1fr}
 @media(max-width:620px){.rf-page .rf-steps{grid-template-columns:1fr 1fr}}
+
+.rf-exhibit{background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--signal) 13%,transparent),transparent 70%),var(--panel);color:#f6f9ff}
+.rf-exhibit .rf-steps button,.rf-exhibit svg circle{background:var(--panel);fill:var(--panel)}
+.rf-exhibit .rf-steps button[aria-pressed=true],.rf-exhibit .lit circle{background:var(--signal);fill:var(--signal)}
+.rf-exhibit .rf-steps{border-color:var(--signal)}
+.rf-exhibit .rf-trace{stroke-width:1.4;opacity:.36}
+.rf-ivory,.rf-ivory .rf-steps button{color:#172735}
+.rf-ivory svg{stroke:#587081;background:radial-gradient(#44667b26 .75px,transparent 1px) 0 0/14px 14px}
+.rf-ivory svg text{fill:#172735}
+.rf-ivory .lit text,.rf-ivory .rf-steps button[aria-pressed=true]{color:white;fill:white}
+.rf-page:has(.rf-ivory) .rf-brief{border-color:#c69453}
+.rf-page section[id]{scroll-margin-top:1rem}
+
+.rfs-flow{margin:1.3rem 0}
+.rfs-flow>strong{font-size:.8rem;letter-spacing:.06em}
+.rfs-flow ol,.rf-index{display:grid;gap:.7rem;list-style:none;padding:0;counter-reset:flow;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rfs-flow li{counter-increment:flow;border-block-start:2px solid #498f9b;line-height:1.35}
+.rfs-flow li:before{content:counter(flow,decimal-leading-zero);display:block;font:700 .84rem monospace;margin-bottom:.6rem}
+.rf-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rf-index li{padding:0;margin:0}
+.rf-index button{width:100%;height:100%;text-align:start;line-height:1.4;border-radius:0;border:1px solid transparent}
+.rf-index button[aria-pressed=true]{border:2px solid currentColor;background:#6cbec32e}
+@media(max-width:640px){.rfs-flow ol,.rf-index{grid-template-columns:1fr;gap:.25rem}
+.rfs-flow li{display:flex;gap:.8rem;align-items:center;border-block-start:0;border-inline-start:2px solid #498f9b;margin:0}
+.rfs-flow li:before{margin:0}}

@@ -1,10 +1,11 @@
-// From repository root: node tests/rfs-pilots.cjs (Playwright + Chromium)
+// From repository root: node tests/rfs-discovery.cjs (Playwright + Chromium)
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const files={};
 for(const file of ['index.html','rfs-catalog.js','rfs-assets.js','rfs-assets.css','frontier-runtime.js','project-lab/index.html','water-utility/index.html','contact/index.html','rfs-inquiry.js'])files[file]=fs.readFileSync(file);
-for(const base of ['water-utility/passport','project-lab/twinmind-ai-company','project-lab/business-builder']){
+const exhibits=JSON.parse(fs.readFileSync('scripts/rfs-exhibits.json','utf8')).exhibits;
+for(const base of ['water-utility/passport/','project-lab/twinmind-ai-company/','project-lab/business-builder/',...Object.values(exhibits).map(v=>v.url.slice(1))]){
  for(const lang of ['','ru/','fr/','de/','es/','pt/','ar/','zh/','ko/','tr/','ja/','hi/']){
- const f=base+'/'+lang+'index.html';files[f]=fs.readFileSync(f)
+ const f=base+lang+'index.html';files[f]=fs.readFileSync(f)
  }}
 const {chromium}=require('playwright');
 (async()=>{
@@ -18,29 +19,24 @@ await p.route('**/*',r=>{
  if(r.request().method()!=='GET'||u.host!=='test.local'||!files[f])return r.abort();
  return r.fulfill({body:files[f],contentType:(f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':'text/html')+'; charset=utf-8'})
 });
-const go=async path=>{await p.goto('https://test.local'+path);await p.waitForTimeout(80)};
-await p.emulateMedia({reducedMotion:'reduce'});const issues=[];let n=0;
-for(const lang of 'en ru zh ar ja ko pt hi es tr fr de'.split(' ')){
-await go('/project-lab/?lang='+lang);
-if(await p.locator('html').getAttribute('lang')!==lang||await p.locator('.rfs-shell').count()!==26)issues.push(lang);
-const links=await p.locator('.rfs-shell>.rf-actions a').evaluateAll(els=>els.map(e=>e.pathname));
-const states=await p.evaluate(()=>[...document.querySelectorAll('.rfs-shell')].every(s=>{
- const clicks=[...s.querySelectorAll('.rf-steps button')];
- return clicks.length===4&&clicks.every((b,i)=>{b.click();return s.querySelector('.rf-caption').textContent===s.querySelectorAll('li')[i].textContent&&getComputedStyle(s.querySelector('path.lit')).animationName==='none'})
-}));if(!states)issues.push(lang+' map');
-if(links.length!==3)issues.push([lang,links]);
-for(const path of links){
+const go=async path=>{await p.goto('https://test.local'+path);await p.waitForTimeout(5)};
+await p.emulateMedia({reducedMotion:'reduce'});
+const issues=[];let n=0;
+for(const lang of 'ru en ar de pt ja zh es tr hi ko fr'.split(' ')){
+ await go('/project-lab/?lang='+lang);
+ const links=await p.locator('.rfs-shell>.rf-actions a').evaluateAll(els=>els.map(e=>e.pathname));
+ if(new Set(links).size!==26||await p.locator('.rf-steps button').count()!==104)issues.push(lang);
+ if(!await p.evaluate(()=>[...document.querySelectorAll('.rfs-shell')].every(s=>[...s.querySelectorAll('.rf-steps button')].every(b=>{b.click();return b.getAttribute('aria-label').endsWith(s.querySelector('.rf-caption').textContent)&&getComputedStyle(s.querySelector('path.lit')).animationName==='none'}))))issues.push(lang+' factors');
+ for(const path of links){
  await go(path);
- let ok=await p.evaluate(l=>document.documentElement.lang===l&&new URL(document.querySelector('[rel=canonical]').href).pathname===location.pathname&&document.querySelectorAll('link[hreflang]').length===13&&document.documentElement.scrollWidth<=innerWidth&&document.querySelector('a[aria-current]').lang===l,lang);
- const passed=await p.evaluate(()=>{
- const [a,b]=document.querySelectorAll('.rf-model input');
- a.value=12;b.value=3;b.dispatchEvent(new Event('input',{bubbles:true}));
- const id=document.querySelector('[data-bookmark]').dataset.bookmark;
- return [document.querySelector('output').textContent,new Intl.NumberFormat(document.documentElement.lang).format(({business:4,water:36,twinmind:.6})[id]),document.querySelectorAll('.rf-jump a').length]
-});if(!passed[0].endsWith(passed[1])||passed[2]!==4)issues.push([path,passed]);
-if(!ok)issues.push(path);n++
-}}
-assert.equal(n,36);assert.deepEqual(issues,[]);console.log(n,issues,errors);
-assert.deepEqual(errors,[])
+ const ok=await p.evaluate(l=>{
+ const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s);
+ const checks=[document.documentElement.lang===l,new URL(one('[rel=canonical]').href).pathname===location.pathname,all('link[hreflang]').length===13,document.documentElement.scrollWidth<=innerWidth,all('.rfs-flow li').length===3,all('.rf-index button').length===4,all('.rf-jump a').length===4,all('.buy').every(a=>new URL(a.href).searchParams.get('product').includes(one('h1').textContent)),!document.body.innerText.includes('undefined')];
+ return checks.indexOf(false)
+ },lang);if(ok!==-1)issues.push([path,ok]);n++
+ }
+ console.log(lang,n,issues.length)
+}
+console.log('result',n,issues.slice(0,8),errors.slice(0,4));if(n!==312||issues.length||errors.length)throw Error('check');
 }finally{await browser.close()}
 })()
