@@ -211,3 +211,11 @@
  .rf-study[data-exemplar=soma] .rf-title p{grid-column:1/-1;margin:0}
  .rf-study[data-exemplar=soma] .rf-lead{border-top:6px solid #7cb6a2;margin-top:1rem}
 }
+
+.fi-reflect{padding:clamp(16px,4vw,42px);background:#f7efd7;color:#193732;border-radius:20px;margin:2rem 0}
+.fi-reflect :is(h2,p,small){color:inherit}
+.fi-reflect div{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.fi-reflect button{min-height:46px;border-radius:2em;border:1px solid currentColor;color:#193732;background:transparent;font:inherit;cursor:pointer;padding:.5rem .9rem;max-width:100%;overflow-wrap:anywhere}
+.fi-reflect button[aria-pressed=true]{background:#16483d;color:white}
+.fi-reflect button:focus-visible{outline:3px solid #9c3707;outline-offset:2px}
+.fi-reflect p:last-child{font-size:1.35em;font-weight:600;min-height:3em}

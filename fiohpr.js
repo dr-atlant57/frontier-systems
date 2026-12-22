@@ -409,6 +409,140 @@ branch.onchange=()=>pick(+branch.value,0);role.onchange=show;
 form.onsubmit=e=>{e.preventDefault();const name=custom.value.trim();if(!name)return;const n=+branch.value;const list=catalog[n][1];if(!list.includes(name))list.push(name);pick(n,list.indexOf(name));custom.value='';role.focus()};
 pick(5,2);
 tree.append(el('small',t('Примерочная ролей · Цвет и форма плода показывают ваш выбор, не оценку личности. Свои роли доступны в списке ветви. Записи остаются только на этой странице до перезагрузки. Закладка сохраняет архитектуру отдельно.','Role fitting · Fruit colour and shape show your choices, not a personal score. Custom roles appear in the branch list. Entries last until reload. The bookmark saves the architecture separately.')));
+
+// Manifesto 0. Only the question index changes. No personal answers collected.
+{
+ const translations={
+ "ru": [
+  "Кто я?",
+  "Архитектура осознанной любви",
+  "Сначала исследуйте себя. Затем можно обратиться к другим людям, ролям, культуре, знаниям и деятельности. Любовь возможна, но не обязательна.",
+  "Узнал;Исследовал;Разобрался;Понял;Оценил;Полюбил",
+  "Что я замечаю в себе?;Что мне любопытно исследовать?;Что я отличаю от чужих ожиданий?;Как я понимаю свой выбор?;Что я ценю и почему?;Что я чувствую, если разрешаю себе любой ответ?",
+  "Раскрыть ценность",
+  "Исследовать основания оценки"
+ ],
+ "en": [
+  "Who am I?",
+  "The architecture of conscious love",
+  "Start with yourself. Then explore other people, roles, culture, knowledge and activities. Love is possible, never required.",
+  "Discover;Explore;Distinguish;Understand;Appreciate;Love",
+  "What do I notice about myself?;What am I curious about?;What can I separate from others’ expectations?;How do I understand my choice?;What do I value and why?;What do I feel when any answer is welcome?",
+  "Discover value",
+  "Explore the grounds for my judgement"
+ ],
+ "fr": [
+  "Qui suis-je ?",
+  "L’architecture de l’amour conscient",
+  "Commencez par vous, puis explorez les autres, les rôles, la culture, les savoirs et les activités. Aimer reste une possibilité libre.",
+  "Découvrir;Explorer;Distinguer;Comprendre;Apprécier;Aimer",
+  "Que remarqué-je en moi ?;Que voudrais-je explorer ?;Que puis-je distinguer des attentes des autres ?;Comment comprendre mon choix ?;À quoi est-ce que je tiens et pourquoi ?;Que ressens-je si toute réponse est permise ?",
+  "Découvrir la valeur",
+  "Revenir aux raisons de mon jugement"
+ ],
+ "de": [
+  "Wer bin ich?",
+  "Architektur bewusster Liebe",
+  "Beginnen Sie bei sich selbst. Erkunden Sie dann andere Menschen, Rollen, Kultur, Wissen und Tätigkeiten. Liebe bleibt eine freie Möglichkeit.",
+  "Entdecken;Erkunden;Unterscheiden;Verstehen;Wertschätzen;Lieben",
+  "Was fällt mir an mir auf?;Was möchte ich erkunden?;Was lässt sich von fremden Erwartungen trennen?;Wie verstehe ich meine Wahl?;Was schätze ich und warum?;Was fühle ich, wenn jede Antwort erlaubt ist?",
+  "Wert entdecken",
+  "Gründe meines Urteils erkunden"
+ ],
+ "es": [
+  "¿Quién soy?",
+  "Arquitectura del amor consciente",
+  "Empieza por ti. Luego explora a otras personas, roles, cultura, conocimientos y actividades. Amar es una posibilidad libre.",
+  "Descubrir;Explorar;Distinguir;Comprender;Valorar;Amar",
+  "¿Qué observo en mí?;¿Qué me da curiosidad?;¿Qué puedo separar de las expectativas ajenas?;¿Cómo entiendo mi elección?;¿Qué valoro y por qué?;¿Qué siento si toda respuesta es válida?",
+  "Descubrir el valor",
+  "Explorar las razones de mi valoración"
+ ],
+ "pt": [
+  "Quem sou eu?",
+  "Arquitetura do amor consciente",
+  "Comece por si. Depois explore outras pessoas, papéis, cultura, conhecimentos e atividades. Amar é uma possibilidade livre.",
+  "Descobrir;Explorar;Distinguir;Compreender;Valorizar;Amar",
+  "O que percebo em mim?;O que desperta a minha curiosidade?;O que consigo separar das expectativas alheias?;Como entendo a minha escolha?;O que valorizo e porquê?;O que sinto se qualquer resposta for possível?",
+  "Descobrir o valor",
+  "Explorar as razões da minha avaliação"
+ ],
+ "ar": [
+  "من أنا؟",
+  "هندسة الحب الواعي",
+  "ابدأ بنفسك ثم استكشف الآخرين والأدوار والثقافة والمعرفة والأنشطة. الحب احتمال وليس واجبًا.",
+  "الاكتشاف;الاستكشاف;التمييز;الفهم;التقدير;الحب",
+  "ماذا ألاحظ في نفسي؟;ما الذي يثير فضولي؟;ما الذي أميزه عن توقعات الآخرين؟;كيف أفهم اختياري؟;ماذا أقدّر ولماذا؟;ماذا أشعر حين تكون كل الإجابات مقبولة؟",
+  "اكتشاف القيمة",
+  "استكشاف أسباب التقييم"
+ ],
+ "zh": [
+  "我是谁？",
+  "自觉之爱的架构",
+  "先认识自己，再探索他人、角色、文化、知识和活动。爱是一种可能，没有义务。",
+  "发现;探索;辨析;理解;珍视;爱",
+  "我注意到自己的哪些特点？;什么让我好奇？;哪些想法可以与他人的期待区分开？;我如何理解自己的选择？;我珍视什么，为什么？;如果任何答案都可以，我有什么感受？",
+  "发现价值",
+  "追溯评价依据"
+ ],
+ "ja": [
+  "私は誰か？",
+  "自覚的な愛の構造",
+  "まず自分自身から。次に他者、役割、文化、知識、活動へ。愛は可能性の一つであり、義務ではありません。",
+  "知る;探る;見分ける;理解する;価値を認める;愛する",
+  "自分について何に気づくか？;何を探ってみたいか？;他人の期待と区別できるものは何か？;自分の選択をどう理解するか？;何をなぜ大切にするか？;どんな答えでもよいとしたら何を感じるか？",
+  "価値を発見する",
+  "判断の根拠をたどる"
+ ],
+ "ko": [
+  "나는 누구인가?",
+  "의식적인 사랑의 구조",
+  "자신에서 시작해 다른 사람과 역할, 문화, 지식, 활동을 탐색하세요. 사랑은 가능성이며 의무가 아닙니다.",
+  "발견;탐구;구별;이해;가치 인식;사랑",
+  "나에게서 무엇을 발견하는가?;무엇이 궁금한가?;다른 사람의 기대와 구별할 수 있는 것은 무엇인가?;내 선택을 어떻게 이해하는가?;무엇을 왜 소중히 여기는가?;어떤 답도 괜찮다면 무엇을 느끼는가?",
+  "가치 발견",
+  "판단의 근거 탐색"
+ ],
+ "tr": [
+  "Ben kimim?",
+  "Bilinçli sevginin mimarisi",
+  "Kendinizden başlayın. Ardından insanları, rolleri, kültürü, bilgiyi ve etkinlikleri keşfedin. Sevgi bir olasılıktır, zorunluluk değildir.",
+  "Tanı;Araştır;Ayırt et;Anla;Değer ver;Sev",
+  "Kendimde ne fark ediyorum?;Neyi merak ediyorum?;Neyi başkalarının beklentilerinden ayırabilirim?;Seçimimi nasıl anlıyorum?;Neye neden değer veriyorum?;Her yanıt mümkünse ne hissediyorum?",
+  "Değeri keşfet",
+  "Yargımın temelini araştır"
+ ],
+ "hi": [
+  "मैं कौन हूँ?",
+  "सजग प्रेम की संरचना",
+  "पहले स्वयं को जानें। फिर दूसरे लोगों, भूमिकाओं, संस्कृति, ज्ञान और गतिविधियों को समझें। प्रेम एक संभावना है, बाध्यता नहीं।",
+  "जानना;खोजना;परखना;समझना;महत्त्व पहचानना;प्रेम करना",
+  "मैं अपने बारे में क्या देखता हूँ?;मेरी जिज्ञासा किसमें है?;दूसरों की अपेक्षाओं से अलग क्या है?;मैं अपनी पसंद को कैसे समझता हूँ?;मेरे लिए क्या महत्त्वपूर्ण है और क्यों?;यदि कोई भी उत्तर स्वीकार्य हो तो मुझे कैसा लगता है?",
+  "मूल्य खोजें",
+  "मूल्यांकन का आधार समझें"
+ ]
+};
+ const [who,heading,explanation,steps,prompts,forward,reverse]=translations[lang]||translations.en;
+ const scene=el('section',null,'fi-reflect'),direction=el('button',reverse),question=el('p'),strip=el('div');
+ scene.id='reflection';scene.lang=lang;scene.dir=lang==='ar'?'rtl':'ltr';
+ scene.append(el('small','00 · '+heading),el('h2',who),el('p',explanation),direction,strip,question);
+ direction.type='button';question.setAttribute('aria-live','polite');
+ let backward=false;
+ const questions=prompts.split(';');
+ const tabs=steps.split(';').map((word,i)=>{
+  const b=el('button',word);b.type='button';
+  b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));question.textContent=questions[i]};
+  return b
+ });
+ function renderQuestions(){
+  const order=backward?tabs.slice().reverse():tabs;
+  direction.textContent=(backward?'→ ':'← ')+(backward?forward:reverse);
+  strip.replaceChildren(...order);order[0].click()
+ }
+ direction.onclick=()=>{backward=!backward;renderQuestions()};
+ renderQuestions();
+ if(ru||lang==='en')panel.append(scene);else actions.after(scene)
+}
 const story=section('case',t('Когда меняется доступ к работе','When access to work changes'),t('Личное свидетельство из архива практики, запись H075 от 27.09.2026. Дата относится к рассказу. Это не датированный эксперимент, не норма рабочего дня и не прогноз для других людей.','Personal account in practice archive entry H075, 27 September 2026. The date belongs to the account. This is neither a measured experiment nor a recommended schedule or forecast.'));
 const bars=el('div',null,'fi-bars');
 for(const [label,range,width] of [[t('Раньше · туман и истощение','Earlier · fog and fatigue'),'3–4',33],[t('Позднее · ясность и работа с несколькими идеями','Later · clarity and several lines of thought'),'8–12',100]]){
@@ -470,7 +604,7 @@ if(ru||lang==='en'){
  for(const child of [...main.children])if(![hero,actions,panel].includes(child))archive.append(child);
  main.append(archive);if(archive.querySelector('#'+(['value','cost','ownership','next'].includes(location.hash.slice(1))?location.hash.slice(1):'none')))archive.open=true;
 }else{
- const extra=el('details',null,'fi-passport');extra.append(el('summary','FIOHPR · English · 10 / 86'),panel);actions.after(extra)
+ const extra=el('details',null,'fi-passport');extra.append(el('summary','FIOHPR · English · 10 / 86'),panel);main.querySelector("#reflection").after(extra)
 }
 const target=document.getElementById(location.hash.slice(1));if(target&&panel.contains(target)){if(panel.parentElement.tagName==='DETAILS')panel.parentElement.open=true;target.scrollIntoView()}
 })();
