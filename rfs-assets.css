@@ -13,3 +13,16 @@
 .rf-page :focus-visible,.rf-actions :focus-visible{outline:3px solid #d69130}
 .rf-actions select{max-width:100%;padding:.65rem;font:inherit;color:inherit;background:transparent;border:1px solid #849cb5}.rf-actions option{background:Canvas;color:CanvasText}
 #collection,.rfs-shell,.rf-actions button{scroll-margin-block:120px}
+.rf-page :focus-visible,.rfs-shell :focus-visible,.rf-actions :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #142437}
+.rf-page nav+nav a{display:inline-block;padding:.25rem;min-width:25px}
+.rf-page nav+nav a[aria-current]{font-weight:bold;text-decoration-thickness:3px}
+.rf-page .rf-actions>*{box-sizing:border-box}
+.rf-page .rf-actions a{display:inline-flex;align-items:center}
+.rf-actions select{min-width:0}
+
+[data-theme="light"] .rfs-shell summary span,[data-theme="light"] .rfs-search::placeholder,[data-theme="light"] .rfs-vector small{color:#40556a;opacity:1}
+[data-theme="dark"] .rfs-shell summary span,[data-theme="dark"] .rfs-search::placeholder,[data-theme="dark"] .rfs-vector small{color:#c6d6e5;opacity:1}
+.rf-actions :is(button,a,select):not(.buy){border-color:currentColor}
+@media(max-width:600px){body:has(.rfs-store) [data-frontier-whatsapp]{position:static;display:flex;width:fit-content;margin:1rem auto}}
+
+.rfs-vector small{flex:none;white-space:nowrap}

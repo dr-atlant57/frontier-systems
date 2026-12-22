@@ -404,6 +404,7 @@ const labels={
   "M10 90L90 68L145 70L290 10M145 70L290 50M145 70L290 87"
  ]
 }, ids=Object.keys(pilots);
+const intents={ru:['Все форматы','Приобретение','Пилот'],en:['All formats','Acquisition','Pilot'],de:['Alle Formate','Erwerb','Pilot'],es:['Todos los formatos','Adquisición','Piloto'],fr:['Tous les formats','Acquisition','Pilote'],pt:['Todos os formatos','Aquisição','Piloto'],ar:['كل الصيغ','استحواذ','تجربة'],zh:['全部形式','收购','试点'],tr:['Tüm biçimler','Satın alma','Pilot'],hi:['सभी प्रारूप','अधिग्रहण','पायलट'],ko:['전체 유형','인수','시범 사업'],ja:['すべての形式','取得','実証']};
 const appearance=document.getElementById('appearance');
 if(appearance){
  let mode='auto';try{mode=localStorage.getItem('frontier-theme')||mode}catch{}
@@ -414,6 +415,13 @@ const key='rfs.collection.v1', doc=document, html=doc.documentElement;
 const lang=()=>Object.hasOwn(labels,html.lang)?html.lang:'en';
 const url=(id,l)=>pilots[id]?pilots[id][0]+(l==='en'?'':l+'/'):'/project-lab/?lang='+l+'#asset-'+id;
 let saved=new Set(),volatile=false;
+if(appearance){
+ const themeNames={en:'Light theme',ru:'Светлая тема',ar:'الوضع الفاتح',de:'Helles Design',fr:'Thème clair',es:'Tema claro',pt:'Tema claro',tr:'Açık tema',zh:'浅色主题',ko:'밝은 테마',ja:'ライトテーマ',hi:'हल्की थीम'};
+ appearance.setAttribute('aria-label',themeNames[lang()]);
+ const update=()=>appearance.setAttribute('aria-pressed',String(doc.body.classList.contains('light')));
+ appearance.addEventListener('click',update);update();
+ doc.querySelector('nav+nav a[hreflang="'+lang()+'"]')?.setAttribute('aria-current','page')
+}
 function read(){
  try{const v=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(v))saved=new Set(v)}
  catch{volatile=true}
@@ -436,7 +444,8 @@ function sync(){
    (audience==='operator'&&id==='business')||(audience==='portfolio'&&id==='water')
  }
  const count=doc.querySelector('.rfs-count');
- if(count)count.textContent=count.textContent.replace(/^\d+/,String(shells.filter(s=>!s.hidden&&!s.querySelector('details').hidden).length))
+ if(count&&lang()==='ru')count.textContent='Архитектур: '+shells.filter(s=>!s.hidden&&!s.querySelector('details').hidden).length;
+ else if(count)count.textContent=count.textContent.replace(/^\d+/,String(shells.filter(s=>!s.hidden&&!s.querySelector('details').hidden).length))
 }
 function controls(id,l){
  const t=labels[l];
@@ -457,6 +466,7 @@ function mount(){
    shell.insertAdjacentHTML('beforeend',controls(id,l))
   });
   root.insertAdjacentHTML('afterbegin','<div class="rf-actions" id="collection"><a href="#collection" data-collection></a><a href="#catalog-all">'+t[20]+'</a><button data-compare>'+t[10]+'</button></div><div class="rf-actions"><select id="rf-audience" aria-label="'+t[18]+' / '+t[19]+'"><option value="">'+t[18]+' / '+t[19]+'</option><option value="portfolio">'+t[18]+'</option><option value="operator">'+t[19]+'</option></select><select id="rf-interest" aria-label="'+t[4]+' / '+t[5]+'"><option value="">'+t[4]+' / '+t[5]+'</option><option value="4">'+t[4]+'</option><option value="5">'+t[5]+'</option></select></div>')
+  Array.from(root.querySelector('#rf-interest').options).forEach((o,i)=>o.textContent=intents[l][i]);
   root.addEventListener('change',sync);
   root.addEventListener('input',sync);
   root.addEventListener('click',sync);
