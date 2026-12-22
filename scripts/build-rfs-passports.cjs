@@ -22,7 +22,7 @@ const build=(catalog,labels,pilots,book)=>{
   const factors=[...body.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
   const ru=l==='ru',en=l==='en';
   const item=ru?a.item:en?a.en[1]:terms[l][i-3];
-  const who=ru?a.who:en?a.en[0]:a.buyer;
+  const who=ru?a.who:en?a.en[0]:book.buyers[l][i-3];
   const subject=ru?a.scope:en?a.en[4]:a.source;
   const first=factors[Number(exhibits[id].order[0])-1];
   profile=who+' · '+item;

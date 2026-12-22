@@ -764,6 +764,116 @@ function mapFor(id,host,items,title){
  const accent=id==='water'?'#66dbff':id==='business'?'#ffd18a':id==='twinmind'?'#64f3cc':['#b7a5ff','#7ad6fc','#ffbb91','#8cf0cb'][Object.keys(layouts).indexOf(id)%4];
  const figure=doc.createElement('div');
  figure.className='rf-map';figure.style.setProperty('--signal',accent);
+ const captions={
+ "superagent": [
+  "Задача,Дубли,Контроль,Роли",
+  "Continuity,Overlap,Trace,Roles"
+ ],
+ "archi": [
+  "Мощность,Энергия,План,Резерв",
+  "Capacity,Energy,Plan,Resilience"
+ ],
+ "matrix": [
+  "Данные,Эксперты,История,Доступ",
+  "Exposure,Experts,Trace,Access"
+ ],
+ "decision": [
+  "Опыт,Повтор,Преемник,Подготовка",
+  "Expertise,Reuse,Continuity,Preparation"
+ ],
+ "cide": [
+  "Поставка,Затраты,Партнёры,Масштаб",
+  "Delivery,Cost,Partners,Scale"
+ ],
+ "tourism": [
+  "Выбор,Координация,Доверие,Каналы",
+  "Discovery,Coordination,Trust,Channels"
+ ],
+ "energy": [
+  "Потери,Приоритет,Измерение,Вложения",
+  "Losses,Priority,Measure,Investment"
+ ],
+ "role": [
+  "Роль,Развитие,Структура,Карьера",
+  "Role,Growth,Structure,Career"
+ ],
+ "aris": [
+  "Контекст,Задачи,Действия,Повторы",
+  "Context,Tasks,Action,Repetition"
+ ],
+ "cranio": [
+  "Комфорт,Динамика,Практика,Участие",
+  "Comfort,Tracking,Practice,Participation"
+ ],
+ "fiohpr": [
+  "Вопрос,Знания,Сравнение,Основания",
+  "Question,Knowledge,Compare,Evidence"
+ ],
+ "dam": [
+  "Данные,Приоритет,История,Ресурсы",
+  "Data,Priority,History,Resources"
+ ],
+ "kleos": [
+  "Навыки,Барьеры,Оценка,Устойчивость",
+  "Skills,Barriers,Review,Resilience"
+ ],
+ "vita": [
+  "Сегменты,Модель,Экономика,Тираж",
+  "Segments,Model,Economics,Replication"
+ ],
+ "nemt": [
+  "Рейсы,Нагрузка,Связь,Загрузка",
+  "Trips,Workload,Coordination,Utilization"
+ ],
+ "executive": [
+  "Контекст,Передача,Потери,Подготовка",
+  "Context,Transfer,Loss,Preparation"
+ ],
+ "discovery": [
+  "Связи,Узкие места,Резерв,Изменения",
+  "Links,Constraints,Capacity,Change"
+ ],
+ "ai-audit": [
+  "Риски,Приоритет,Задача,План",
+  "Risk,Priority,Need,Plan"
+ ],
+ "passport": [
+  "Применение,Пояснения,Конверсия,Согласование",
+  "Use,Explanation,Conversion,Consistency"
+ ],
+ "soma": [
+  "Сезонность,Модули,Совмещение,Доходы",
+  "Seasons,Modules,Integration,Revenue"
+ ],
+ "trainmind": [
+  "Навыки,Зависимость,Опыт,Наставники",
+  "Skills,Dependency,Practice,Trainers"
+ ],
+ "circular": [
+  "Ресурсы,Потери,Цикл,Экология",
+  "Resources,Losses,Loop,Impact"
+ ],
+ "duplication": [
+  "Стандарт,Автономия,Барьеры,Лицензия",
+  "Standard,Autonomy,Barriers,Licensing"
+ ]
+};
+ const styleFor={
+  matrix:'gate',archi:'stack',decision:'lens',cide:'gate',tourism:'route',energy:'pulse',role:'gate',aris:'route',cranio:'lens',fiohpr:'lens',dam:'stack',kleos:'stack',vita:'route',nemt:'route',executive:'lens',discovery:'gate','ai-audit':'stack',passport:'stack',soma:'gate',trainmind:'route',circular:'lens',duplication:'stack',superagent:'pulse'
+ };
+ const kind=styleFor[id];
+ if(kind){
+  figure.dataset.pattern=kind;
+  if(['ru','en'].includes(lang()))figure.classList.add('rf-named');
+ }
+ const shapes={
+  gate:'<rect x="-20" y="-15" width="40" height="30" rx="5"/>',
+  stack:'<path class="pad" d="M-21 0L-11 -16H11L21 0L11 16H-11Z"/>',
+  lens:'<circle r="20" opacity=".35"/><circle r="15"/>',
+  route:'<path class="pad" d="M0 23 Q-28 -2 -13 -13 A18 18 0 0 1 13 -13 Q28 -2 0 23Z"/>',
+  pulse:'<path class="pad" d="M0 -21L23 0L0 21L-23 0Z"/>'
+ };
+ const symbol=shapes[kind]||'<circle r="16"/>';
  const lines=edges.match(/../g).map(pair=>{
   const [a,b]=[...pair].map(n=>points[n]);
   return '<path data-edge="'+pair+'" d="M'+a+'L'+b+'"/>'
@@ -774,7 +884,7 @@ function mapFor(id,host,items,title){
   twinmind:'M0 81H48 Q142 -40 266 81 H320 M48 81 Q142 202 266 81 M0 58H26L48 81L26 104H0 M320 58H290L266 81L290 104H320',
   business:'M26 16V140H302 M123 85L292 16 M123 85L292 85 M123 85L292 130 M203 85V140 M271 34V140'
  }[id]||'M22 38V18H42 M278 18H298V38 M22 124V144H42 M278 144H298V124';
- figure.innerHTML='<svg viewBox="0 0 320 162" aria-hidden="true"><path class="rf-trace" d="'+landscape+'"/>'+lines+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="16"/><text y="4" text-anchor="middle">0'+(i+1)+'</text></g>').join('')+'</svg><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div>';
+ figure.innerHTML='<svg viewBox="0 0 320 162" aria-hidden="true"><path class="rf-trace" d="'+landscape+'"/>'+lines+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')">'+symbol+'<text y="4" text-anchor="middle">0'+(i+1)+'</text></g>').join('')+'</svg><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div>';
  const bar=figure.querySelector('.rf-steps'),caption=figure.lastElementChild;
  function choose(i){
   bar.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -784,6 +894,8 @@ function mapFor(id,host,items,title){
  }
  items.forEach((item,i)=>{
   const b=doc.createElement('button');b.type='button';b.textContent='0'+(i+1);
+  if(kind&&figure.classList.contains('rf-named'))b.textContent+=' '+captions[id][Number(lang()==='en')].split(',')[i];
+  if(kind&&!figure.classList.contains('rf-named'))b.title=item;
   if(ids.includes(id))b.textContent+=' '+story[lang()][ids.indexOf(id)].split(',')[i];
   b.setAttribute('aria-label',b.textContent+' · '+title+' '+(i+1)+' · '+item);
   b.onclick=()=>choose(i);bar.append(b)

@@ -90,3 +90,14 @@
 @media(max-width:640px){.rfs-flow ol,.rf-index{grid-template-columns:1fr;gap:.25rem}
 .rfs-flow li{display:flex;gap:.8rem;align-items:center;border-block-start:0;border-inline-start:2px solid #498f9b;margin:0}
 .rfs-flow li:before{margin:0}}
+
+.rf-map.rf-named .rf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rf-exhibit svg :is(rect,.pad){fill:var(--panel)}
+.rf-exhibit svg .lit :is(rect,.pad){fill:var(--signal)}
+.rf-exhibit[data-pattern="route"] svg{background:repeating-linear-gradient(140deg,transparent 0 20px,#85a8b522 20px 21px)}
+.rf-exhibit[data-pattern="gate"] svg{background:linear-gradient(90deg,#7794aa14 49%,#83b4cf45 50%,transparent 51%)}
+.rf-exhibit[data-pattern="lens"] svg{background:repeating-radial-gradient(circle at center,transparent 0 19px,#93aab735 19px 20px)}
+.rf-exhibit[data-pattern="stack"] svg{background:repeating-linear-gradient(0deg,transparent 0 17px,#8ca8bd30 17px 18px)}
+.rf-exhibit[data-pattern="pulse"] svg{background:linear-gradient(90deg,#74baba22 1px,transparent 1px) 0 0/22px 22px,linear-gradient(#74baba22 1px,transparent 1px) 0 0/22px 22px}
+.rf-exhibit[data-pattern="route"] path[data-edge]{stroke-dasharray:5 4}
+.rf-map .rf-steps button{min-width:0;white-space:normal}
