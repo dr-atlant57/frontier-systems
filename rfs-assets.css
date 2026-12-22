@@ -1,0 +1,14 @@
+.rfs-shell{border:1px solid #849cb566;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.rfs-shell:has(.rfs-good[hidden]),.rfs-shell[hidden]{display:none!important}
+.rfs-shell svg,.rf-page svg{width:100%;max-height:180px;stroke:currentColor;fill:none;stroke-width:2;background:linear-gradient(120deg,#49bbcc22,#7098eb11)}
+.rf-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.rf-actions :is(a,button),.rf-page button{cursor:pointer;background:transparent;color:inherit;border:1px solid #8195a8;border-radius:6px;padding:.7rem;font:inherit;min-height:44px;text-decoration:none}
+.rf-actions :is(a,button):hover,.rf-actions .buy{background:#a9ebdf;color:#102328}
+.rf-page{margin:auto;max-width:960px;padding:4vw;font:17px/1.6 system-ui;color:#edf5fa;background:#081521;overflow-wrap:anywhere}
+.rf-page.light{background:#fafafa;color:#122331}
+.rf-page a{color:inherit}
+.rf-page h1{font-size:clamp(2rem,6vw,4.6rem);line-height:1.05}
+.rf-page section{border-top:1px solid #809fb766;margin-top:2rem}
+.rf-page li{padding:.6rem;background:#84c9c518;margin:.3rem 0}
+.rf-page :focus-visible,.rf-actions :focus-visible{outline:3px solid #d69130}
+.rf-actions select{max-width:100%;padding:.65rem;font:inherit;color:inherit;background:transparent;border:1px solid #849cb5}.rf-actions option{background:Canvas;color:CanvasText}
