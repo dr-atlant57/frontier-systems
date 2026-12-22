@@ -26,3 +26,42 @@
 @media(max-width:600px){body:has(.rfs-store) [data-frontier-whatsapp]{position:static;display:flex;width:fit-content;margin:1rem auto}}
 
 .rfs-vector small{flex:none;white-space:nowrap}
+
+.rfs-shell{border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;background:linear-gradient(155deg,#709fc812,transparent)}
+.rfs-shell>small{font-size:.78rem;letter-spacing:.05em}
+.rfs-shell .rfs-good{border:0;width:100%}
+.rfs-shell .rfs-good summary{padding:4px 28px 4px 0;min-height:92px}
+.rfs-shell .rfs-good summary::after{right:4px;top:2px}
+.rfs-shell>.rf-actions{margin:auto 0 0;font-size:.87rem}
+.rfs-shell>.rf-actions a{background:#a9ebdf;color:#102328;box-sizing:border-box}
+.rf-map{border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#153947,transparent 75%),#071722;color:#effaff}
+.rf-map svg{display:block;width:100%;background:radial-gradient(#78c9eb30 .75px,transparent 1px) 0 0/14px 14px;max-height:240px;stroke:#7295a8;stroke-width:1.5;fill:none}
+.rf-map .rf-trace{stroke:var(--signal);opacity:.42;stroke-width:1}
+.rf-map svg circle{fill:#102634}
+.rf-map svg text{fill:#e9f9ff;stroke:none;font:600 12px monospace}
+.rf-map svg .lit{stroke:var(--signal);stroke-width:2}
+.rf-map .lit circle,.rf-map button[aria-pressed=true]{background:var(--signal);fill:var(--signal);color:#061722}
+.rf-map .lit text{fill:#061722}
+.rf-steps{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr;border-block:1px solid #517080}
+.rf-steps button{min-height:44px;color:#e8f3fa;background:#122837;border:0;border-radius:0;cursor:pointer;font:600 15px monospace}
+.rf-steps button:focus-visible{outline:3px solid white;outline-offset:-6px;box-shadow:inset 0 0 0 4px #102634}
+.rf-caption{padding:1rem;line-height:1.45;min-height:3em;font-size:1rem}
+.rf-jump{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.92rem;margin-block:1.5rem}
+.rf-jump a{text-underline-offset:5px}
+.rf-model{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));min-width:0;gap:1rem;border:1px solid #748b9a;border-radius:12px;padding:1.1rem;background:#6acebc10;margin:1.5rem 0}
+.rf-model legend,.rf-model output{font-weight:700}
+.rf-model input{display:block;width:100%;box-sizing:border-box;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;padding:.5rem;border-radius:6px}
+.rf-model output{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+ .rf-map path.lit{animation:rf-flow .42s ease-out}
+ .rf-map button{transition:background .18s}
+ .rfs-shell details[open] .rfs-good-body{animation:rf-open .23s ease-out}
+}
+@keyframes rf-flow{from{stroke-dasharray:320;stroke-dashoffset:320}to{stroke-dasharray:320;stroke-dashoffset:0}}
+@keyframes rf-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.rf-brief{border-inline-start:3px solid #439b92;padding:1rem;background:#77cbb615}
+.rf-brief p{margin:.3rem 0}
+.rf-map .rf-steps button{font-size:clamp(.77rem,1.1vw,.96rem);font-family:inherit;line-height:1.35;overflow-wrap:anywhere;padding:6px 3px}
+.rfs-shell:is([data-item=water],[data-item=twinmind],[data-item=business]) .rf-steps{grid-template-columns:1fr 1fr}
+@media(max-width:620px){.rf-page .rf-steps{grid-template-columns:1fr 1fr}}

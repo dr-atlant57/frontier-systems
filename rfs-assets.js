@@ -451,6 +451,229 @@ function controls(id,l){
  const t=labels[l];
  return '<div class="rf-actions">'+(pilots[id]?'<a href="'+url(id,l)+'">'+t[3]+'</a>':'')+'<button data-bookmark="'+id+'"></button><button data-copylink="'+id+'">'+t[6]+'</button><button data-sharelink="'+id+'">'+t[7]+'</button></div>'
 }
+// Coordinates describe four published value factors, not performance measurements.
+const story={
+ "ru": [
+  "Активы,Ремонт,Опыт,Бюджет",
+  "Знания,Процесс,Решения,Масштаб",
+  "Сценарии,Ошибки,Маржа,Капитал",
+  "Запросить состав материалов и условия",
+  "Схема сети и планирования работ",
+  "Карта решений и описание процесса",
+  "Структура модели и сценарии"
+ ],
+ "en": [
+  "Assets,Repairs,History,Budget",
+  "Knowledge,Workflow,Decisions,Scale",
+  "Scenarios,Errors,Margin,Capital",
+  "Request materials list and terms",
+  "Network and maintenance plan",
+  "Decision map and process specification",
+  "Model outline and scenarios"
+ ],
+ "de": [
+  "Anlagen,Wartung,Wissen,Budget",
+  "Wissen,Ablauf,Entscheide,Ausbau",
+  "Szenarien,Fehler,Marge,Kapital",
+  "Unterlagenliste und Konditionen anfragen",
+  "Netz- und Wartungsplan",
+  "Entscheidungskarte und Prozess",
+  "Modellstruktur und Szenarien"
+ ],
+ "es": [
+  "Activos,Obras,Memoria,Coste",
+  "Saber,Proceso,Decisión,Escala",
+  "Escenarios,Errores,Margen,Capital",
+  "Consultar lista de materiales y condiciones",
+  "Plan de red y mantenimiento",
+  "Mapa de decisiones y proceso",
+  "Estructura del modelo y escenarios"
+ ],
+ "fr": [
+  "Actifs,Travaux,Mémoire,Budget",
+  "Savoir,Processus,Décisions,Échelle",
+  "Scénarios,Erreurs,Marge,Capital",
+  "Demander la liste des supports et conditions",
+  "Plan du réseau et de maintenance",
+  "Carte des décisions et processus",
+  "Structure du modèle et scénarios"
+ ],
+ "pt": [
+  "Ativos,Obras,Memória,Custos",
+  "Saber,Processo,Decisões,Escala",
+  "Cenários,Erros,Margem,Capital",
+  "Solicitar lista de materiais e condições",
+  "Plano de rede e manutenção",
+  "Mapa de decisões e processo",
+  "Estrutura do modelo e cenários"
+ ],
+ "tr": [
+  "Varlık,Bakım,Bilgi,Bütçe",
+  "Bilgi,Süreç,Karar,Ölçek",
+  "Senaryo,Hata,Marj,Sermaye",
+  "Malzeme listesini ve koşulları sor",
+  "Ağ ve bakım planı",
+  "Karar haritası ve süreç",
+  "Model yapısı ve senaryolar"
+ ],
+ "ar": [
+  "أصول,صيانة,خبرة,ميزانية",
+  "معرفة,عملية,قرار,توسع",
+  "سيناريو,أخطاء,هامش,رأس المال",
+  "طلب قائمة المواد والشروط",
+  "خطة الشبكة والصيانة",
+  "خريطة القرارات ووصف العملية",
+  "هيكل النموذج والسيناريوهات"
+ ],
+ "zh": [
+  "资产,维修,经验,预算",
+  "知识,流程,决策,扩展",
+  "情景,错误,利润,资本",
+  "询问材料清单与条件",
+  "管网与维修规划",
+  "决策图谱和流程说明",
+  "模型框架与情景"
+ ],
+ "ja": [
+  "資産,保守,経験,予算",
+  "知識,工程,判断,拡張",
+  "想定,誤り,利益,資本",
+  "資料一覧と条件を問い合わせる",
+  "管網と保守計画",
+  "意思決定マップと手順",
+  "モデル構成とシナリオ"
+ ],
+ "ko": [
+  "자산,정비,경험,예산",
+  "지식,과정,결정,확장",
+  "시나리오,오류,마진,자본",
+  "자료 목록과 조건 문의",
+  "배관망 및 정비 계획",
+  "결정 지도와 절차 설명",
+  "모델 구조와 시나리오"
+ ],
+ "hi": [
+  "संपत्ति,मरम्मत,अनुभव,बजट",
+  "ज्ञान,प्रक्रिया,निर्णय,विस्तार",
+  "परिदृश्य,त्रुटि,मार्जिन,पूँजी",
+  "सामग्री सूची और शर्तें पूछें",
+  "नेटवर्क और रखरखाव योजना",
+  "निर्णय मानचित्र और प्रक्रिया",
+  "मॉडल संरचना और परिदृश्य"
+ ]
+};
+const layouts={
+ twinmind:'48 81 142 34 142 128 266 81|0113232031',
+ superagent:'160 82 58 37 262 37 160 136|010203122331',
+ archi:'65 102 128 68 191 102 254 68|01122302',
+ matrix:'64 41 64 121 256 41 256 121|01132302',
+ decision:'48 42 110 120 210 42 272 120|0112230213',
+ cide:'52 81 128 81 192 81 268 81|011223',
+ tourism:'44 112 117 38 203 111 276 46|011223',
+ energy:'48 125 117 71 203 91 272 32|01122303',
+ role:'55 40 55 122 265 40 265 122|02131203',
+ aris:'160 82 59 82 225 32 225 132|01020323',
+ cranio:'88 82 160 38 232 82 160 126|0112233013',
+ fiohpr:'50 81 160 32 270 81 160 130|01122330',
+ water:'45 51 135 51 135 119 264 119|011223',
+ dam:'70 126 130 92 190 58 250 28|011223',
+ kleos:'53 123 127 84 195 84 267 38|011223',
+ vita:'51 81 155 81 262 36 262 126|011213',
+ nemt:'52 122 52 41 268 41 268 122|011223',
+ executive:'53 82 143 82 241 33 241 131|01121323',
+ discovery:'58 37 160 126 262 37 160 73|011220031323',
+ 'ai-audit':'51 39 51 122 159 81 270 81|021223',
+ passport:'61 81 259 31 259 81 259 131|010203',
+ soma:'76 41 244 41 244 121 76 121|01122330',
+ business:'51 119 123 85 203 85 271 34|011223',
+ trainmind:'49 121 119 121 201 41 271 41|011223',
+ circular:'85 48 235 48 235 116 85 116|01122330',
+ duplication:'54 82 160 82 253 43 253 121|011213'
+};
+function mapFor(id,host,items,title){
+ const [coords,edges]=layouts[id].split('|'),v=coords.split(' ').map(Number);
+ const points=items.map((_,i)=>v.slice(i*2,i*2+2));
+ const accent=id==='water'?'#66dbff':id==='business'?'#ffd18a':id==='twinmind'?'#64f3cc':['#b7a5ff','#7ad6fc','#ffbb91','#8cf0cb'][Object.keys(layouts).indexOf(id)%4];
+ const figure=doc.createElement('div');
+ figure.className='rf-map';figure.style.setProperty('--signal',accent);
+ const lines=edges.match(/../g).map(pair=>{
+  const [a,b]=[...pair].map(n=>points[n]);
+  return '<path data-edge="'+pair+'" d="M'+a+'L'+b+'"/>'
+ }).join('');
+ const landscape={
+  water:'M0 139 Q40 115 80 139 T160 139 T240 139 T320 139 M0 150 Q40 126 80 150 T160 150 T240 150 T320 150 M22 51H45V98H0 M264 119V51H320 M264 74H298V0',
+  twinmind:'M0 81H48 Q142 -40 266 81 H320 M48 81 Q142 202 266 81 M0 58H26L48 81L26 104H0 M320 58H290L266 81L290 104H320',
+  business:'M26 16V140H302 M123 85L292 16 M123 85L292 85 M123 85L292 130 M203 85V140 M271 34V140'
+ }[id]||'M22 38V18H42 M278 18H298V38 M22 124V144H42 M278 144H298V124';
+ figure.innerHTML='<svg viewBox="0 0 320 162" aria-hidden="true"><path class="rf-trace" d="'+landscape+'"/>'+lines+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="16"/><text y="4" text-anchor="middle">0'+(i+1)+'</text></g>').join('')+'</svg><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div>';
+ const bar=figure.querySelector('.rf-steps'),caption=figure.lastElementChild;
+ function choose(i){
+  bar.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  figure.querySelectorAll('g').forEach((g,n)=>g.classList.toggle('lit',n===i));
+  figure.querySelectorAll('[data-edge]').forEach(p=>p.classList.toggle('lit',p.dataset.edge.includes(i)));
+  caption.textContent=items[i];
+ }
+ items.forEach((item,i)=>{
+  const b=doc.createElement('button');b.type='button';b.textContent='0'+(i+1);
+  if(ids.includes(id))b.textContent+=' '+story[lang()][ids.indexOf(id)].split(',')[i];
+  b.setAttribute('aria-label',b.textContent+' · '+title+' '+(i+1)+' · '+item);
+  b.onclick=()=>choose(i);bar.append(b)
+ });
+ choose(0);host.append(figure);
+}
+function explorePage(){
+ const main=doc.querySelector('.rf-page main');if(!main)return;
+ const id=main.querySelector('[data-bookmark]').dataset.bookmark;
+ const labels=[...main.querySelectorAll('li')].map(el=>el.textContent);
+ const hero=main.querySelector('svg'),host=doc.createElement('div');hero.replaceWith(host);
+ const h=[...main.querySelectorAll('section h2')],nav=doc.createElement('nav');nav.className='rf-jump';
+ h.forEach((el,i)=>{
+  el.id=['value','cost','ownership','next'][i];el.tabIndex=-1;
+  const a=doc.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;nav.append(a);
+ });
+ const words=story[lang()], actions=main.querySelector('.rf-actions'), brief=doc.createElement('aside');
+ brief.className='rf-brief';
+ const name=main.querySelector('h1').textContent;
+ const request=actions.querySelector('a').cloneNode(true);
+ request.className='';request.textContent=words[3];
+ const dest=new URL(request.href);dest.searchParams.set('product',name+' — '+words[3]);request.href=dest.href;
+ brief.innerHTML='<strong>'+words[4+ids.indexOf(id)]+'</strong><p>'+h[2].nextElementSibling.textContent+'</p>';
+ brief.append(main.querySelector('section small').cloneNode(true));
+ actions.before(brief);actions.append(request);
+ if(id==='water')actions.prepend(main.querySelector('a[href^="/water-utility/"]').cloneNode(true));
+ actions.after(nav);
+ mapFor(id,host,labels,h[0].textContent);
+ addModel(id,h[1]);
+ if(h.some(el=>'#'+el.id===location.hash))doc.getElementById(location.hash.slice(1)).scrollIntoView()
+}
+function addModel(id,heading){
+ const copy={
+ ru:'Ваш сценарий|Аварийные ремонты|Переплата за ремонт|Дополнительные затраты|Повторные поиски|Минут на поиск|Затрачено часов|Постоянные затраты|Вклад единицы|Безубыточность, шт.',
+ en:'Your scenario|Emergency repairs|Extra cost per repair|Excess cost|Repeated searches|Minutes per search|Hours spent|Fixed costs|Unit contribution|Break-even units',
+ de:'Ihr Szenario|Notreparaturen|Mehrkosten je Fall|Mehrkosten|Wiederholte Suchen|Minuten je Suche|Stunden|Fixkosten|Stückdeckungsbeitrag|Gewinnschwelle in Stück',
+ fr:'Votre scénario|Réparations urgentes|Surcoût unitaire|Surcoût total|Recherches répétées|Minutes par recherche|Heures passées|Coûts fixes|Marge unitaire|Seuil en unités',
+ es:'Tu escenario|Reparaciones urgentes|Sobrecoste por reparación|Sobrecoste total|Búsquedas repetidas|Minutos por búsqueda|Horas empleadas|Costes fijos|Margen unitario|Unidades de equilibrio',
+ pt:'Seu cenário|Reparos urgentes|Custo adicional unitário|Custo adicional total|Pesquisas repetidas|Minutos por pesquisa|Horas gastas|Custos fixos|Margem unitária|Unidades de equilíbrio',
+ ar:'سيناريو خاص بك|إصلاحات طارئة|زيادة لكل إصلاح|تكلفة إضافية|عمليات بحث متكررة|دقائق لكل بحث|الساعات المستغرقة|تكاليف ثابتة|هامش مساهمة الوحدة|وحدات التعادل',
+ tr:'Senaryonuz|Acil onarımlar|Onarım başına ek maliyet|Ek maliyet|Tekrarlanan aramalar|Arama başına dakika|Harcanan saat|Sabit gider|Birim katkı|Başabaş adedi',
+ hi:'आपका परिदृश्य|आपात मरम्मत|प्रति मरम्मत अतिरिक्त लागत|अतिरिक्त लागत|बार-बार खोज|प्रति खोज मिनट|कुल घंटे|स्थिर लागत|प्रति इकाई योगदान|लागत समता इकाइयाँ',
+ zh:'您的情景|紧急维修次数|每次额外费用|额外成本|重复搜索次数|每次搜索分钟数|总小时数|固定成本|单位贡献|盈亏平衡数量',
+ ja:'シナリオ入力|緊急修理件数|追加費用／件|追加費用合計|再検索回数|検索ごとの分数|合計時間|固定費|単位限界利益|損益分岐数量',
+ ko:'시나리오 입력|긴급 수리 횟수|건당 추가 비용|추가 비용 합계|반복 검색 횟수|회당 검색 시간(분)|총 시간|고정비|단위 공헌이익|손익분기 수량'
+ }[lang()].split('|');
+ const k=ids.indexOf(id)*3+1,box=doc.createElement('fieldset'),business=id==='business';
+ box.className='rf-model';box.innerHTML='<legend>'+copy[0]+'</legend><label>'+copy[k]+'<input type="number" min="0" step="'+(business?'any':'1')+'"></label><label>'+copy[k+1]+'<input type="number" min="0" step="any"></label><output></output>';
+ const [a,b]=box.querySelectorAll('input'),out=box.querySelector('output');
+ function calculate(){
+  const x=a.valueAsNumber,y=b.valueAsNumber;
+  const n=business?Math.ceil(Number((x/y).toPrecision(14))):id==='water'?x*y:x*y/60;
+  out.textContent=copy[k+2]+' · '+(a.validity.valid&&b.validity.valid&&(!business||y>0)&&Number.isFinite(n)&&n<=Number.MAX_SAFE_INTEGER?new Intl.NumberFormat(lang(),{maximumFractionDigits:3}).format(n):'—')
+ }
+ box.oninput=calculate;calculate();
+ if(business)heading.parentElement.nextElementSibling.querySelector('p').after(box);
+ else heading.nextElementSibling.after(box)
+}
+explorePage();
 function mount(){
  const l=lang(), t=labels[l],root=doc.querySelector('.rfs-store');
  if(!root){sync();return}
@@ -459,10 +682,10 @@ function mount(){
    const id=card.dataset.id, shell=doc.createElement('article'),i=ids.indexOf(id);
    shell.className='rfs-shell';shell.id='asset-'+id;shell.dataset.item=id;
    card.before(shell);shell.append(card);
-   if(i>=0){
-    shell.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 320 100"><path d="'+pilots[id][3]+'"/></svg>');
-    shell.insertAdjacentHTML('beforeend','<p>'+t[21+i*3]+'</p><small>'+card.querySelectorAll('p')[1].innerHTML+'</small><ul>'+card.querySelector('ul').innerHTML+'</ul>')
-   }
+   const value=card.querySelector('h4').textContent;
+   const field=card.querySelectorAll('p')[1].textContent.split(/[:：]/).pop().split('·')[0];
+   const badge=doc.createElement('small');badge.textContent=field;shell.prepend(badge);
+   mapFor(id,shell,[...card.querySelectorAll('li')].map(el=>el.textContent),value);
    shell.insertAdjacentHTML('beforeend',controls(id,l))
   });
   root.insertAdjacentHTML('afterbegin','<div class="rf-actions" id="collection"><a href="#collection" data-collection></a><a href="#catalog-all">'+t[20]+'</a><button data-compare>'+t[10]+'</button></div><div class="rf-actions"><select id="rf-audience" aria-label="'+t[18]+' / '+t[19]+'"><option value="">'+t[18]+' / '+t[19]+'</option><option value="portfolio">'+t[18]+'</option><option value="operator">'+t[19]+'</option></select><select id="rf-interest" aria-label="'+t[4]+' / '+t[5]+'"><option value="">'+t[4]+' / '+t[5]+'</option><option value="4">'+t[4]+'</option><option value="5">'+t[5]+'</option></select></div>')
