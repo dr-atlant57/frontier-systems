@@ -404,11 +404,11 @@ const labels={
   "M10 90L90 68L145 70L290 10M145 70L290 50M145 70L290 87"
  ]
 }, ids=Object.keys(pilots);
-const appearance=doc.getElementById('appearance');
+const appearance=document.getElementById('appearance');
 if(appearance){
  let mode='auto';try{mode=localStorage.getItem('frontier-theme')||mode}catch{}
- doc.body.classList.toggle('light',mode==='light'||mode==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);
- appearance.onclick=()=>{const light=doc.body.classList.toggle('light');try{localStorage.setItem('frontier-theme',light?'light':'dark')}catch{}}
+ document.body.classList.toggle('light',mode==='light'||mode==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);
+ appearance.onclick=()=>{const light=document.body.classList.toggle('light');try{localStorage.setItem('frontier-theme',light?'light':'dark')}catch{}}
 }
 const key='rfs.collection.v1', doc=document, html=doc.documentElement;
 const lang=()=>Object.hasOwn(labels,html.lang)?html.lang:'en';
@@ -456,7 +456,7 @@ function mount(){
    }
    shell.insertAdjacentHTML('beforeend',controls(id,l))
   });
-  root.insertAdjacentHTML('afterbegin','<nav class="rf-actions" id="collection"><a href="#collection" data-collection></a><a href="#catalog-all">'+t[20]+'</a><button data-compare>'+t[10]+'</button></nav><div class="rf-actions"><select id="rf-audience" aria-label="'+t[18]+' / '+t[19]+'"><option value="">'+t[18]+' / '+t[19]+'</option><option value="portfolio">'+t[18]+'</option><option value="operator">'+t[19]+'</option></select><select id="rf-interest" aria-label="'+t[4]+' / '+t[5]+'"><option value="">'+t[4]+' / '+t[5]+'</option><option value="4">'+t[4]+'</option><option value="5">'+t[5]+'</option></select></div>')
+  root.insertAdjacentHTML('afterbegin','<div class="rf-actions" id="collection"><a href="#collection" data-collection></a><a href="#catalog-all">'+t[20]+'</a><button data-compare>'+t[10]+'</button></div><div class="rf-actions"><select id="rf-audience" aria-label="'+t[18]+' / '+t[19]+'"><option value="">'+t[18]+' / '+t[19]+'</option><option value="portfolio">'+t[18]+'</option><option value="operator">'+t[19]+'</option></select><select id="rf-interest" aria-label="'+t[4]+' / '+t[5]+'"><option value="">'+t[4]+' / '+t[5]+'</option><option value="4">'+t[4]+'</option><option value="5">'+t[5]+'</option></select></div>')
   root.addEventListener('change',sync);
   root.addEventListener('input',sync);
   root.addEventListener('click',sync);

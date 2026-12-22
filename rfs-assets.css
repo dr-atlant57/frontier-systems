@@ -12,3 +12,4 @@
 .rf-page li{padding:.6rem;background:#84c9c518;margin:.3rem 0}
 .rf-page :focus-visible,.rf-actions :focus-visible{outline:3px solid #d69130}
 .rf-actions select{max-width:100%;padding:.65rem;font:inherit;color:inherit;background:transparent;border:1px solid #849cb5}.rf-actions option{background:Canvas;color:CanvasText}
+#collection,.rfs-shell,.rf-actions button{scroll-margin-block:120px}
