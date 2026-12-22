@@ -219,3 +219,17 @@
 .fi-reflect button[aria-pressed=true]{background:#16483d;color:white}
 .fi-reflect button:focus-visible{outline:3px solid #9c3707;outline-offset:2px}
 .fi-reflect p:last-child{font-size:1.35em;font-weight:600;min-height:3em}
+
+.rf-atlas{--ground:#102735;--letter:#fcf4e5;--on:#ffcf83;--reverse:#112832}
+:is([data-exemplar=matrix],[data-exemplar=decision],[data-exemplar=tourism],[data-exemplar=role],[data-exemplar=cranio],[data-exemplar=vita],[data-exemplar=passport],[data-exemplar=circular]) .rf-atlas{--ground:#fbf3e3;--letter:#193b45;--on:#145d57;--reverse:white}
+.rf-atlas .rf-steps.rf-compact{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rf-atlas .rf-guide{overflow-wrap:anywhere}
+.rf-atlas .rf-art{direction:ltr}
+@media(min-width:820px){
+ [data-spread] .rf-lead,[data-spread="1"] .rf-atlas,[data-spread="4"] .rf-atlas{display:grid;align-items:center;gap:1.4rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ [data-spread="1"] .rf-lead,[data-spread="4"] .rf-lead{display:block}
+ [data-spread="1"] .rf-atlas{grid-template-columns:3fr 2fr}
+ [data-spread="4"] .rf-atlas{grid-template-columns:2fr 3fr}
+ [data-spread="4"] .rf-atlas .rf-art{order:2}
+ [data-spread="4"] .rf-title{margin-top:1.6rem}
+}

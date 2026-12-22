@@ -984,16 +984,94 @@ function compose(main,id,host,actions,brief,nav){
   pair.append(a,b);lead.after(pair)
  }
 }
+// Concept illustrations. Each layer corresponds to a source factor, before display sorting.
+function atlas(id,active){
+ const dark=['archi','energy','dam','discovery','twinmind','ai-audit','executive','nemt'].includes(id);
+ const ink=dark?'#dcf2ef':'#193b45',sea=dark?'#39c6bf':'#147570',gold=dark?'#ffc46c':'#de642d',mist=dark?'#275060':'#bdd8cc',paper=dark?'#102735':'#fbf3e3';
+ const g=(a,s)=>'<g transform="'+a+'">'+s+'</g>',repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const p=(d,f='none',s=ink,w=5)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>',
+ r=(x,y,w,h,f=mist,b=8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" rx="'+b+'"/>',
+ c=(x,y,d,f=gold)=>'<circle cx="'+x+'" cy="'+y+'" r="'+d+'" fill="'+f+'"/>',
+ pin=(x,y)=>g('translate('+x+' '+y+')',p('M0 0Q-58 -70 0 -75Q58 -70 0 0',gold,paper,3)+c(0,-48,11,paper)),
+ check=(x,y)=>g('translate('+x+' '+y+')',c(0,0,27,sea)+p('M-13 0L-3 11L14 -10','none','#fff',6)),
+ doc=(x,y)=>g('translate('+x+' '+y+')',r(0,0,85,104,ink)+r(12,14,35,10,gold)+repeat(3,i=>r(12,39+i*16,60-i*7,5,paper))),
+ person=(x,y,f)=>c(x,y,18,f)+r(x-28,y+23,56,55,f,24),
+ arrow=(x,y)=>g('translate('+x+' '+y+')',p('M0 0h70m-20 -20 20 20 -20 20','none',gold,9));
+ let base='',a=[];
+ switch(id){
+ case 'twinmind':
+  base=p('M45 249H555M164 164H430','none',mist,13);
+  a=[doc(45,96)+doc(82,132),r(220,86,156,156,sea,34)+repeat(4,i=>r(239,109+i*31,115,12,paper)),arrow(396,164)+check(514,164),p('M296 246v44H81v-28M296 290H519v-28','none',gold,8)+repeat(3,i=>c(80+i*219,285,11))];break;
+ case 'archi':
+  base=p('M23 257L176 311L573 227L418 180Z',mist,mist);
+  a=[0,1,2,3].map(i=>g('translate('+(45+i*127)+' '+(109-i*22)+')',p('M0 0L44 -19L140 6L94 25Z',sea,ink,2)+p('M94 25L140 6V165L94 185Z',mist,ink,2)+r(0,25,94,160,ink,2)+repeat(i===active?6:4,j=>r(10,36+j*23,74,16,paper,2)+c(70,44+j*23,5,gold))));break;
+ case 'matrix':
+  base=c(206,171,142,mist)+c(397,171,142,sea)+p('M300 65Q219 171 300 277Q381 171 300 65',paper,paper);
+  a=[p('M252 56V285','none',ink,7)+doc(118,114),person(432,135,paper)+person(489,164,paper),r(266,156,68,55,gold)+p('M281 156v-19a19 19 0 0 1 38 0v19'),repeat(6,i=>c(191+i*43,300,8))];break;
+ case 'decision':
+  base=p('M56 250H225L362 77H536M225 250H533','none',mist,15);
+  a=[doc(48,132),person(218,150,sea),doc(375,31)+check(474,99),g('translate(401 249)',c(0,0,59,ink)+p('M-28 0L-5 20L28 -20','none',gold,12))];break;
+ case 'cide':
+  base=p('M0 258H600','none',ink,12)+repeat(12,i=>c(i*51+20,281,13,sea));
+  a=[0,1,2,3].map(i=>g('translate('+(22+i*145)+' '+(i===active?80:126)+')',p('M0 24L56 0L120 24V117L61 130L0 110Z',i===active?gold:mist,ink,4)+p('M0 24L61 45L120 24M61 45V130')+r(14,54,30,23,paper,2)+(i===active?check(98,0):'')));break;
+ case 'tourism':
+  base=c(444,93,65,'#f4bb57')+p('M0 230L118 52L260 235L354 128L600 266V340H0Z',mist,mist)+p('M0 282Q96 185 267 264T600 219V340H0Z',sea,sea);
+  a=[pin(86,211),p('M85 209Q154 125 240 236T499 210','none',paper,10),r(376,163,133,81,ink)+p('M350 164L443 103L530 164Z',gold,gold)+r(425,193,31,51,paper),check(512,129)];break;
+ case 'energy':
+  base=repeat(7,i=>p('M51 '+(42+i*42)+'H557','none',mist,2))+p('M50 268L139 196L218 232L321 72L416 162L546 81','none',ink,7);
+  a=[p('M219 229L322 72L415 162Z',gold,gold),c(322,71,24)+p('M334 86L386 140','none',gold,15),p('M49 269L142 244L218 236L316 188L412 189L545 137','none',sea,10),p('M544 81v56m-15 -56h30m-30 56h30','none',gold,7)];break;
+ case 'role':
+  base=p('M85 287H528M130 287V207H265V144H391V72H520','none',mist,19);
+  a=[person(127,130,ink),person(265,67,sea),p('M122 83Q231 -13 372 42M349 14L372 42L340 53','none',gold,9),check(440,67)];break;
+ case 'aris':
+  base=r(56,44,456,260,ink,23)+r(69,98,430,191,paper)+repeat(6,i=>r(101+i*68,25,14,44,gold));
+  a=[r(89,120,181,36,sea),r(168,176,207,36,mist),r(267,229,194,36,gold),c(473,196,81,ink)+c(473,196,69,paper)+p('M473 148V196L517 217','none',sea,10)];break;
+ case 'cranio':
+  base=p('M39 67Q171 30 300 88Q430 30 561 67V287Q422 250 300 310Q170 250 39 287Z',mist,ink)+p('M300 88V310');
+  a=[c(167,145,59,paper)+p('M139 150q29 38 57 0')+c(146,130,5,ink)+c(187,130,5,ink),p('M342 162q48 -45 86 -2t87 -23','none',sea,9),repeat(3,i=>r(346,197+i*19,155-i*23,7,ink)),p('M232 51V239L253 214L272 240V61Z',gold,gold)];break;
+ case 'dam':
+  base=p('M0 105H287V340H0Z',sea,sea)+p('M0 322L211 292L598 304V340H0Z',mist,mist)+p('M256 41H320L447 299H226Z',ink,ink)+p('M341 167L448 289H600','none',sea,20);
+  a=[repeat(4,i=>p('M20 '+(138+i*40)+'h155','none',paper,4)),pin(295,167),p('M359 75L451 246M354 99L359 75L383 80','none',gold,9),doc(465,40)];break;
+ case 'kleos':
+  base=p('M42 163H552M310 163V234','none',mist,15);
+  a=[p('M260 75L300 165L260 250M357 75L317 165L357 250','none',gold,12),person(86,106,sea)+person(178,106,ink),repeat(3,i=>r(393+i*48,225-i*38,32,54+i*38,sea)),check(458,77)];break;
+ case 'vita':
+  base=c(300,280,27,ink);
+  a=[0,1,2,3].map(i=>g('rotate('+((i-1.5)*37)+' 300 275)',r(244,56,112,218,[sea,ink,gold,'#875281'][i],20)+c(300,100,24,paper)+repeat(3,j=>r(265,148+j*22,69-12*j,7,paper))));break;
+ case 'nemt':
+  base=repeat(5,i=>p('M'+(40+123*i)+' 0l80 340M0 '+(10+i*80)+'h600','none',mist,13));
+  a=[pin(94,169),p('M94 169H240L265 250H525','none',gold,12),g('translate('+(active===2?308:178)+' 180)',r(0,0,132,64,ink)+r(91,10,30,26,sea)+c(24,66,16,paper)+c(105,66,16,paper)),pin(525,250)+check(501,128)];break;
+ case 'executive':
+  base=p('M39 171H553','none',mist,6)+repeat(58,i=>r(46+i*9,171-(i*47%63),5,2*(i*47%63),sea));
+  a=[c(103,80,27,gold)+r(99,102,8,116,gold),r(190,48,13,248,ink)+r(195,48,45,10,ink),doc(323,145),person(495,115,ink)+check(527,210)];break;
+ case 'discovery':
+  base=repeat(5,i=>p('M20 '+(42+i*63)+'C235 '+(42+i*63)+' 209 172 294 172S427 '+(42+i*63)+' 576 '+(42+i*63),'none',mist,18));
+  a=[c(299,171,57,gold)+c(299,171,39,paper)+p('M339 210l73 73','none',gold,20),repeat(5,i=>c(54,42+i*63,14,ink)),p('M99 44Q291 -11 516 44','none',sea,10),arrow(488,170)];break;
+ case 'ai-audit':
+  base=r(46,44,492,253,mist,18)+repeat(4,i=>r(77,76+i*54,224-i*34,17,ink));
+  a=[r(68,60,248,48,gold),p('M403 62L516 251H290Z',gold,ink,6)+r(396,130,14,63,paper)+c(403,216,9,paper),p('M78 272H251V191H317','none',sea,9),check(515,74)];break;
+ case 'passport':
+  base=g('rotate(-9 267 172)',r(84,39,327,254,sea,18)+r(102,53,280,226,paper)+repeat(21,i=>r(135+i*9,200,i%3+2,47,ink)));
+  a=[c(197,132,54,mist)+p('M153 130h87M195 77Q140 124 195 185Q255 124 195 77','none',sea),doc(294,98),check(444,97),arrow(428,220)];break;
+ case 'trainmind':
+  base=r(36,34,418,252,ink,15)+r(51,74,390,194,paper)+repeat(3,i=>c(62+i*23,54,6,gold));
+  a=[r(77,108,170,28,gold),repeat(3,i=>r(76,160+i*27,206-i*31,11,mist)),p('M306 90H562V219H420L372 256V219H306Z',sea,sea)+person(421,120,paper),check(191,192)];break;
+ case 'circular':
+  base=c(300,170,147,mist)+c(300,170,107,paper)+p('M300 89Q194 236 300 242Q406 236 300 89',sea,sea);
+  a=[p('M0 169H173Q174 46 299 43','none',ink,15),p('M299 43Q426 43 427 169H594','none',gold,15),p('M427 169Q426 295 301 297','none',ink,15),p('M301 297Q173 295 173 169M146 200L173 169L201 200','none',sea,15)];break;
+ case 'duplication':
+  base=p('M142 169H296V72H494M296 169V271H494','none',mist,18);
+  a=[[47,124],[243,125],[421,25],[421,216]].map(([x,y],i)=>g('translate('+x+' '+y+')',r(0,23,104,70,i===active?gold:sea)+p('M-6 28L8 0H96L111 28Z',ink,ink)+r(15,44,26,49,paper)+r(53,44,34,32,paper)));break;
+ }
+ return r(0,0,600,340,paper,0)+base+a.map((part,i)=>'<g opacity="'+(i===active?1:.54)+'">'+part+'</g>').join('')+
+ '<g transform="translate(18 20)">'+repeat(4,i=>r(i*24,0,18,6,i===active?gold:mist))+'</g>'
+}
+
+const spread={archi:1,matrix:2,decision:3,cide:4,tourism:2,energy:1,role:3,aris:4,cranio:2,dam:1,kleos:4,vita:3,nemt:1,executive:2,discovery:4,'ai-audit':3,passport:2,trainmind:4,circular:3,duplication:1,twinmind:2};
 function mapFor(id,host,items,title){
- const [coords,edges]=layouts[id].split('|'),v=coords.split(' ').map(Number);
- const exhibit=exhibits[id];
- const sequence=exhibit?[...exhibit.order].map(n=>Number(n)-1):[0,1,2,3];
+ const sequence=exhibits[id]?[...exhibits[id].order].map(n=>Number(n)-1):[0,1,2,3];
  items=sequence.map(n=>items[n]);
  if(five.includes(id))return feature(id,host,items,title);
- const points=items.map((_,i)=>v.slice(i*2,i*2+2));
- const accent=id==='water'?'#66dbff':id==='business'?'#ffd18a':id==='twinmind'?'#64f3cc':['#b7a5ff','#7ad6fc','#ffbb91','#8cf0cb'][Object.keys(layouts).indexOf(id)%4];
- const figure=doc.createElement('div');
- figure.className='rf-map';figure.style.setProperty('--signal',accent);
  const captions={
  "superagent": [
   "Задача,Дубли,Контроль,Роли",
@@ -1088,49 +1166,26 @@ function mapFor(id,host,items,title){
   "Standard,Autonomy,Barriers,Licensing"
  ]
 };
- const styleFor={
-  matrix:'gate',archi:'stack',decision:'lens',cide:'gate',tourism:'route',energy:'pulse',role:'gate',aris:'route',cranio:'lens',fiohpr:'lens',dam:'stack',kleos:'stack',vita:'route',nemt:'route',executive:'lens',discovery:'gate','ai-audit':'stack',passport:'stack',soma:'gate',trainmind:'route',circular:'lens',duplication:'stack',superagent:'pulse'
- };
- const kind=styleFor[id];
- if(kind){
-  figure.dataset.pattern=kind;
-  if(['ru','en'].includes(lang()))figure.classList.add('rf-named');
- }
- const shapes={
-  gate:'<rect x="-20" y="-15" width="40" height="30" rx="5"/>',
-  stack:'<path class="pad" d="M-21 0L-11 -16H11L21 0L11 16H-11Z"/>',
-  lens:'<circle r="20" opacity=".35"/><circle r="15"/>',
-  route:'<path class="pad" d="M0 23 Q-28 -2 -13 -13 A18 18 0 0 1 13 -13 Q28 -2 0 23Z"/>',
-  pulse:'<path class="pad" d="M0 -21L23 0L0 21L-23 0Z"/>'
- };
- const symbol=shapes[kind]||'<circle r="16"/>';
- const lines=edges.match(/../g).map(pair=>{
-  const [a,b]=[...pair].map(n=>points[n]);
-  return '<path data-edge="'+pair+'" d="M'+a+'L'+b+'"/>'
- }).join('');
- if(exhibit){figure.style.setProperty('--panel',exhibit.bg);figure.style.setProperty('--signal',exhibit.ink);figure.classList.add('rf-exhibit');if(exhibit.bg[1]==='e'||exhibit.bg[1]==='f')figure.classList.add('rf-ivory')}
- const landscape=exhibit?.trace||{
-  water:'M0 139 Q40 115 80 139 T160 139 T240 139 T320 139 M0 150 Q40 126 80 150 T160 150 T240 150 T320 150 M22 51H45V98H0 M264 119V51H320 M264 74H298V0',
-  twinmind:'M0 81H48 Q142 -40 266 81 H320 M48 81 Q142 202 266 81 M0 58H26L48 81L26 104H0 M320 58H290L266 81L290 104H320',
-  business:'M26 16V140H302 M123 85L292 16 M123 85L292 85 M123 85L292 130 M203 85V140 M271 34V140'
- }[id]||'M22 38V18H42 M278 18H298V38 M22 124V144H42 M278 144H298V124';
- figure.innerHTML='<svg viewBox="0 0 320 162" aria-hidden="true"><path class="rf-trace" d="'+landscape+'"/>'+lines+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')">'+symbol+'<text y="4" text-anchor="middle">0'+(i+1)+'</text></g>').join('')+'</svg><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div>';
- const bar=figure.querySelector('.rf-steps'),caption=figure.lastElementChild;
+ const panel=doc.createElement('div');
+ panel.className='rf-feature rf-atlas';
+ host.dataset.exemplar=id;
+ panel.innerHTML='<div class="rf-art"><svg viewBox="0 0 600 340" aria-hidden="true"></svg></div><div class="rf-guide"><div class="rf-steps"></div><div class="rf-caption" aria-live="polite"></div></div>';
+ const bar=panel.querySelector('.rf-steps'),caption=panel.querySelector('.rf-caption'),svg=panel.querySelector('svg');
+ const names=id==='twinmind'?story[lang()][ids.indexOf(id)]:captions[id]?.[{ru:0,en:1}[lang()]];
+ if(!names)bar.classList.add('rf-compact');
  function choose(i){
-  bar.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-  figure.querySelectorAll('g').forEach((g,n)=>g.classList.toggle('lit',n===i));
-  figure.querySelectorAll('[data-edge]').forEach(p=>p.classList.toggle('lit',p.dataset.edge.includes(i)));
+  svg.innerHTML=atlas(id,sequence[i]);
   caption.textContent=items[i];
+  bar.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
  }
  items.forEach((item,i)=>{
-  const b=doc.createElement('button');b.type='button';b.textContent='0'+(i+1);
-  if(kind&&figure.classList.contains('rf-named'))b.textContent+=' '+captions[id][Number(lang()==='en')].split(',')[i];
-  if(kind&&!figure.classList.contains('rf-named'))b.title=item;
-  if(ids.includes(id))b.textContent+=' '+story[lang()][ids.indexOf(id)].split(',')[i];
-  b.setAttribute('aria-label',b.textContent+' · '+title+' '+(i+1)+' · '+item);
+  const b=doc.createElement('button');b.type='button';
+  b.textContent=names?names.split(',')[i]:'0'+(i+1);
+  b.title=item;b.setAttribute('aria-label',b.textContent+' · '+title+' · '+item);
   b.onclick=()=>choose(i);bar.append(b)
  });
- choose(0);host.append(figure);
+ choose(0);
+ if(host.classList.contains('rfs-shell')&&spread[id]%2===0)host.prepend(panel);else host.append(panel)
 }
 function explorePage(){
  const main=doc.querySelector('.rf-page main');if(!main)return;
@@ -1156,7 +1211,13 @@ function explorePage(){
  actions.after(nav);
  mapFor(id,host,labels,h[0].textContent);
  if(pilots[id])addModel(id,h[1]);
- if(five.includes(id))compose(main,id,host,actions,brief,nav);
+ compose(main,id,host,actions,brief,nav);
+ if(spread[id]){
+  main.dataset.spread=spread[id];
+  if(spread[id]===2||spread[id]===4)host.parentElement.prepend(host);
+  if(spread[id]===3)main.querySelector('.rf-title').append(brief);
+  if(spread[id]===1)main.querySelector('.rf-title').append(nav);
+ }
  if(h.some(el=>'#'+el.id===location.hash))doc.getElementById(location.hash.slice(1)).scrollIntoView()
 }
 function addModel(id,heading){
