@@ -245,3 +245,13 @@
 .fi-bar,.fi-vector svg,.fi-canopy{direction:ltr}
 .fi :is(p,summary,h2,a,label){overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.rf-study *,.rfs-shell *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* At narrow widths keep the concept illustration next to its headline. */
+@media(max-width:819px){
+ .rf-study:is([data-spread="3"],[data-exemplar="superagent"]) .rf-lead{display:flex;flex-direction:column}
+ .rf-study:is([data-spread="3"],[data-exemplar="superagent"]) .rf-title{display:contents}
+ .rf-study:is([data-spread="3"],[data-exemplar="superagent"]) .rf-title>.rf-brief{order:2;margin-top:1rem}
+}
+@media(max-width:819px){
+ .rf-study:is([data-spread="3"],[data-exemplar="superagent"]) .rf-title>.rfs-flow{order:1}
+}
