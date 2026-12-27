@@ -108,3 +108,16 @@ const boot=()=>{injectStyles();if(!/^\/contact(?:\/|$)/.test(location.pathname))
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 window.FrontierRuntime={version:"1.1",supportedLanguages:supported,detectLanguage:detect,setLanguage,applyTheme,currentTheme};
 })();
+if(/^\/(?:home\/[a-z]{2}\/?)?(?:index\.html)?$/.test(location.pathname)){
+ const names={"en":"My collection","ru":"Моя коллекция","de":"Meine Sammlung","fr":"Ma collection","es":"Mi colección","pt":"Minha coleção","tr":"Koleksiyonum","zh":"我的收藏","ja":"マイコレクション","ko":"내 컬렉션","ar":"مجموعتي","hi":"मेरा संग्रह"};
+ function collectionLink(){
+ const l=document.documentElement.lang;
+ const a=document.getElementById('rf-home-saved')||document.createElement('a');
+ a.id='rf-home-saved';a.textContent='♡ '+(names[l]||names.en);
+ a.href='/project-lab/?lang='+encodeURIComponent(l)+'#collection';
+ a.style.cssText='display:block;color:inherit;padding:1.2rem;text-align:center';
+ if(!a.isConnected)(document.querySelector('main')||document.body).prepend(a)
+ }
+ document.addEventListener('DOMContentLoaded',collectionLink);
+ document.addEventListener('frontier:language',collectionLink)
+}
