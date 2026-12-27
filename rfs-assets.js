@@ -1107,7 +1107,10 @@ function exercise(id,panel,svg){
   b.onclick=()=>{pos=(pos+1)%4;next()};next()
  }else{
   const a=input('checkbox',words[10]),b=input('checkbox',words[11]);
-  a.onchange=b.onchange=()=>{const ok=a.checked&&b.checked;render(ok?3:a.checked?1:0,words[ok?13:12],i=>i===0||ok||(i===1&&a.checked))};
+  a.onchange=b.onchange=()=>{const ok=a.checked&&b.checked;
+   const partial=a.checked!==b.checked;
+   const hint=partial?'1 / 2 · '+words[12]+' (+ '+words[a.checked?11:10]+')':words[ok?13:12];
+   render(ok?3:partial?1:0,hint,i=>i===0||ok||(i===1&&partial))};
   a.onchange()
  }
  box.append(out)

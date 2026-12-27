@@ -2310,7 +2310,7 @@ tree.append(el('small',L(31,t('Примерочная ролей · Цвет и 
  });
  function renderQuestions(){
   const order=backward?tabs.slice().reverse():tabs;
-  direction.textContent=(backward?'→ ':'← ')+(backward?forward:reverse);
+  direction.textContent=((backward!==(lang==='ar'))?'→ ':'← ')+(backward?forward:reverse);
   strip.replaceChildren(...order);order[0].click()
  }
  direction.onclick=()=>{backward=!backward;renderQuestions()};
