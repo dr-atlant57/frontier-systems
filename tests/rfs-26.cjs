@@ -21,6 +21,8 @@ await p.route('**/*',r=>{
 });
 const go=async path=>{await p.goto('https://test.local'+path,{waitUntil:'domcontentloaded'});await p.waitForTimeout(30)};
 files['contact/ru/index.html']=fs.readFileSync('contact/ru/index.html');
+await p.setViewportSize({width:1366,height:900});
+fs.mkdirSync('aris-mobile',{recursive:true});
 const focusPath='/project-lab/human-potential/ru/';
 await go(focusPath);
 const fruit=p.locator('.fruit');assert.equal(await fruit.count(),86);
@@ -62,9 +64,25 @@ for(const lang of 'ru en ar de pt ja zh es tr hi ko fr'.split(' ')){
  if(!await p.evaluate(()=>[...document.querySelectorAll('.rfs-shell')].every(s=>[...s.querySelectorAll('.rf-steps button')].every(b=>{b.click();return b.getAttribute('aria-label').endsWith(s.querySelector('.rf-caption').textContent)&&(s.querySelector('.rf-feature')?s.querySelector('.rf-art').getAnimations({subtree:true}).length===0:getComputedStyle(s.querySelector('path.lit')).animationName==='none')}))))issues.push(lang+' factors');
  for(const path of links){
  await go(path);
+ if(lang==='ru'){
+  const id=await p.locator('main').getAttribute('data-exemplar');
+  await p.screenshot({path:'aris-mobile/'+id+'.jpg',quality:84,animations:'disabled'});
+  await p.setViewportSize({width:1366,height:900});
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:390,height:844});
+ }
+ const factor=p.locator('.rf-steps button').nth(1);
+ await factor.press('Enter');
+ assert.equal(await factor.getAttribute('aria-pressed'),'true');
+ assert(await p.evaluate(()=>document.activeElement===document.querySelectorAll('.rf-steps button')[1]&&document.querySelector('.rf-art').getAnimations({subtree:true}).length===0));
  const ok=await p.evaluate(l=>{
  const all=s=>[...document.querySelectorAll(s)],one=s=>document.querySelector(s);
- const checks=[!one('[data-bookmark=fiohpr]')||all('.fruit').length===86,all('.rf-index button').every((b,i)=>{b.click();return b.getAttribute('aria-pressed')==='true'&&one('.rf-caption').textContent===b.textContent.slice(4)}),document.documentElement.lang===l,new URL(one('[rel=canonical]').href).pathname===location.pathname,all('link[hreflang]').length===13,document.documentElement.scrollWidth<=innerWidth,all('.rfs-flow li').length===3,all('.rf-index button').length===4,all('.rf-jump a').length===4,all('.buy').length>0&&all('.buy').every(a=>new URL(a.href).searchParams.get('product').includes(one('h1').textContent)),!document.body.innerText.includes('undefined')];
+ const theme=one('#appearance'),old=document.body.classList.contains('light');
+ const fit=()=>document.documentElement.scrollWidth<=innerWidth;
+ const first=fit();theme.click();
+ const second=fit()&&old!==document.body.classList.contains('light')&&theme.getAttribute('aria-pressed')===String(!old);
+ const checks=[first,second,(!one('.rf-title>.rfs-flow')||one('.rf-art').getBoundingClientRect().top<one('.rfs-flow').getBoundingClientRect().top),all('.rf-jump a').every(a=>document.getElementById(a.hash.slice(1))),
+ all('button').every(b=>(b.textContent.trim()||b.getAttribute('aria-label')||b.title)),!one('[data-bookmark=fiohpr]')||all('.fruit').length===86,all('.rf-index button').every((b,i)=>{b.click();return b.getAttribute('aria-pressed')==='true'&&one('.rf-caption').textContent===b.textContent.slice(4)}),document.documentElement.lang===l,new URL(one('[rel=canonical]').href).pathname===location.pathname,all('link[hreflang]').length===13,document.documentElement.scrollWidth<=innerWidth,all('.rfs-flow li').length===3,all('.rf-index button').length===4,all('.rf-jump a').length===4,all('.buy').length>0&&all('.buy').every(a=>new URL(a.href).searchParams.get('product').includes(one('h1').textContent)),!document.body.innerText.includes('undefined')];
  if(one('[data-bookmark=fiohpr]')){
  const buttons=all('#reflection div button');
  const last=buttons.at(-1).textContent;one('#reflection>button').click();
@@ -73,9 +91,10 @@ for(const lang of 'ru en ar de pt ja zh es tr hi ko fr'.split(' ')){
  return checks.indexOf(false)
  },lang);rows.push([lang,path,ok]);if(ok!==-1)issues.push([path,ok]);n++
  }
- fs.writeFileSync('matrix26.json',JSON.stringify({rows,errors,issues}));console.log(lang,n,issues.length)
+ fs.writeFileSync('final312.json',JSON.stringify({rows,errors,issues}));console.log(lang,n,issues.length)
 }
 console.log('result',n,issues.slice(0,8),errors.slice(0,4));if(n!==312||issues.length||errors.length)throw Error('check');
+
 
 
 }finally{await browser.close()}
